@@ -51830,12 +51830,6 @@
   "motiv_loc": "loc_neeligibil",
   "motiv_ent": "ent_nenotabila"
  },
- "af4e9662b1da3e57": {
-  "miss": true,
-  "v": 3,
-  "motiv_loc": "loc_neeligibil",
-  "motiv_ent": "ent_nenotabila"
- },
  "ba6e4d3730f0a7a6": {
   "miss": true,
   "v": 3,
@@ -51959,6 +51953,156 @@
   "motiv_ent": "ent_fara_entitati"
  },
  "5e3c34a4daeadd2f": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "78633e0a35d515c7": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_exclus_tematic",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "10d00bda6bdd743a": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_respinsa_de_judecator"
+ },
+ "33fba6cb4019141e": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "7be323e2e7aa63dc": {
+  "cover": "leads/adrian-tutuianu.c.jpg",
+  "art": "leads/adrian-tutuianu.jpg",
+  "webp": "leads/adrian-tutuianu.webp",
+  "artist": "MAPN",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:AdrianTutuianu.jpg",
+  "name": "Adrian Țuțuianu",
+  "kind": "entity"
+ },
+ "fbef6c4be1148e10": {
+  "cover": "leads/benjamin-netanyahu.c.jpg",
+  "art": "leads/benjamin-netanyahu.jpg",
+  "webp": "leads/benjamin-netanyahu.webp",
+  "artist": "Avi Ohayon",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Benjamin_Netanyahu,_February_2023.jpg",
+  "name": "Benjamin Netanyahu",
+  "kind": "entity"
+ },
+ "d2674bf99c93ef85": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "b72d60f11c9ab33b": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "7f90333031121576": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "d938da307520597b": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "9a8e6d498a02d41c": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "7fca425e1546eced": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "0b55b5540cb1fae8": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "f8153a0be7ff84d4": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "2578621edf8c03b3": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "60375ba19b3272d6": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "b00d925768845eaf": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "eecd5cc50193eb39": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "581ceb1c34b83750": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "44bb2594c3de61ab": {
+  "cover": "leads/loc-Q1653578.c.jpg",
+  "art": "leads/loc-Q1653578.jpg",
+  "webp": "leads/loc-Q1653578.webp",
+  "artist": "Andrei Stroe",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:RO_IF_Dobroesti_panorama.jpg",
+  "name": "Dobroești",
+  "kind": "locality",
+  "qid": "Q1653578"
+ },
+ "a90501c7bcd1e3ee": {
+  "cover": "leads/loc-Q1653578.c.jpg",
+  "art": "leads/loc-Q1653578.jpg",
+  "webp": "leads/loc-Q1653578.webp",
+  "artist": "Andrei Stroe",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:RO_IF_Dobroesti_panorama.jpg",
+  "name": "Dobroești",
+  "kind": "locality",
+  "qid": "Q1653578"
+ },
+ "eb0dbf2a374ac186": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "0577208c94d05455": {
   "miss": true,
   "v": 3,
   "motiv_loc": "loc_negasit_sau_fara_imagine",
