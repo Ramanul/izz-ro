@@ -98,6 +98,8 @@ jobs:
         if: env.HAS_KEY == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Hydrogen întâi (cerut de proprietar, 29 nov. 2026); tools/gemini_chat.py cade pe flash-lite-latest.
+          GEMINI_CHAT_MODEL: gemini-4-hydrogen
         run: |
           set -euo pipefail
           MODEL="$(python tools/gemini_chat.py /tmp/gemini-bot/task.md /tmp/gemini-bot/raspuns.md)"
