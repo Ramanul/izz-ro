@@ -92,7 +92,7 @@ izz.ro este un program. Adună titluri din publicații, le grupează pe același
 
 Are limite pe care le spunem direct: poate greși un nume, o cifră sau un context; vede doar sursele pe care le urmărește; nu are aprobare umană înainte de publicare. De aceea fiecare rezumat trimite la sursele lui, iar greșelile găsite se corectează la vedere.
 
-Când un titlu vorbește despre moarte sau violență asupra oamenilor, programul îl scrie sobru, cu faptul literal, fără cuvinte menite să șocheze. Titlurile cu violență folosită ca imagine („a spulberat", „devastator") se numără intern, ca să le putem reduce.
+Când un titlu vorbește despre moarte sau violență asupra oamenilor, programul îl scrie sobru, cu faptul literal, fără cuvinte menite să șocheze. Regula le cere modelelor să evite violența folosită ca imagine („a spulberat", „devastator"); titlurile care trec totuși de ea le numărăm cu o unealtă de verificare, rulată la cerere, nu la fiecare publicare.
 
 ## Transparență scurtă: drepturi și conținut
 
