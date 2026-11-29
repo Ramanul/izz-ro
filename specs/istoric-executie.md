@@ -2082,3 +2082,5 @@ Contra-verificate cap-coada, ca sa nu fie re-masurate:
 - Do not treat retired static-host origins as live origins; Worker origin is the fallback path.
 - Use current handoff for coordination; every measurement needs its window and command [IZZ-0367].
 - No live/GitHub/Cloudflare claim without proof. Capacity: `docs/cloudflare-free-capacity.md`.
+
+- **2026-11-29 — botul @gemini pe 4 chei (#607 merged, #612 merged):** `gemini-chat.yml` cere `gemini-4-hydrogen` întâi; `tools/gemini_chat.py` încearcă `GEMINI_API_KEY` și `_2.._4` pe rând (429 → cheia următoare), cu buget 300 s pentru modelul principal și 150 s pentru rezerva `gemini-flash-lite-latest`. Motiv: #611 a căzut pe rezervă după 429 pe cheia 1. 503 „high demand” rămâne nerezolvabil din chei.
