@@ -8,6 +8,8 @@ coduri tranzitorii, fără `thinkingConfig` — respins de Gemini 3.x, IZZ-0075)
 e text liber, nu JSON: răspunsul merge ca comentariu GitHub, nu prin poarta de
 falsificabilitate. Cheia e aceeași deja probată live de gemini-review.yml.
 Contract: jurnalele -> stderr, `model=<slug>` -> stdout, răspunsul -> fișierul din argv[2].
+Cheile: GEMINI_API_KEY și GEMINI_API_KEY_2..4 (conturi diferite). Pentru fiecare model se încearcă
+toate cheile înainte de modelul următor; un 429 (cotă) trece imediat la cheia următoare.
 """
 import json
 import os
@@ -28,48 +30,69 @@ TRANZITORII = {429, 500, 502, 503, 504}
 PAUZE = [4, 12, 30]
 
 
-def _intreaba(key: str, prompt: str) -> tuple[str, str] | None:
-    """(model, text) sau None. Corpul erorii se tipărește mereu (IZZ-0074)."""
+def _chei() -> list[str]:
+    """Cheile nevide, fără duplicate, în ordinea GEMINI_API_KEY, _2, _3, _4."""
+    chei: list[str] = []
+    for nume in ("GEMINI_API_KEY", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY_4"):
+        k = (os.getenv(nume) or "").strip()
+        if k and k not in chei:
+            chei.append(k)
+    return chei
+
+
+def _intreaba(chei: list[str] | str, prompt: str) -> tuple[str, str] | None:
+    """(model, text) sau None. Corpul erorii se tipărește mereu (IZZ-0074); cheia nu se tipărește."""
+    if isinstance(chei, str):
+        chei = [chei]
     for model in MODELS:
-        for incercare, pauza in enumerate([0] + PAUZE):
-            if pauza:
-                print(f">> aștept {pauza}s și reîncerc ({model})", file=sys.stderr)
-                time.sleep(pauza)
-            body = json.dumps({
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0, "maxOutputTokens": 4096},
-            }).encode("utf-8")
-            req = urllib.request.Request(ENDPOINT.format(model=model, key=key), data=body,
-                                         headers={"Content-Type": "application/json"})
-            try:
-                with urllib.request.urlopen(req, timeout=120) as r:
-                    data = json.load(r)
-                candidat = (data.get("candidates") or [{}])[0]
-                text = "".join(p.get("text", "") for p in (candidat.get("content") or {}).get("parts", []))
-                if text.strip():
-                    print(f">> model folosit: {model}", file=sys.stderr)
-                    return model, text
-                print(f">> {model}: răspuns gol (finishReason={candidat.get('finishReason')})",
-                      file=sys.stderr)
-            except urllib.error.HTTPError as e:
-                detail = e.read().decode("utf-8", "replace")[:200].replace("\n", " ")
-                print(f">> {model} -> HTTP {e.code}: {detail}", file=sys.stderr)
-                if e.code not in TRANZITORII:
-                    break  # 400/403/404 nu se repară așteptând -> modelul următor
-            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
-                print(f">> {model} -> {type(e).__name__}: {e}", file=sys.stderr)
+        for nr, key in enumerate(chei, start=1):
+            rezultat = _intreaba_cu_cheie(model, nr, key, prompt)
+            if rezultat is not None:
+                return rezultat
+    return None
+
+
+def _intreaba_cu_cheie(model: str, nr: int, key: str, prompt: str) -> tuple[str, str] | None:
+    for pauza in [0] + PAUZE:
+        if pauza:
+            print(f">> aștept {pauza}s și reîncerc ({model}, cheia #{nr})", file=sys.stderr)
+            time.sleep(pauza)
+        body = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0, "maxOutputTokens": 4096},
+        }).encode("utf-8")
+        req = urllib.request.Request(ENDPOINT.format(model=model, key=key), data=body,
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = json.load(r)
+            candidat = (data.get("candidates") or [{}])[0]
+            text = "".join(p.get("text", "") for p in (candidat.get("content") or {}).get("parts", []))
+            if text.strip():
+                print(f">> model folosit: {model} (cheia #{nr})", file=sys.stderr)
+                return model, text
+            print(f">> {model}: răspuns gol (finishReason={candidat.get('finishReason')})",
+                  file=sys.stderr)
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:200].replace("\n", " ")
+            print(f">> {model} (cheia #{nr}) -> HTTP {e.code}: {detail}", file=sys.stderr)
+            if e.code == 429 or e.code not in TRANZITORII:
+                return None  # cotă epuizată sau eroare permanentă -> cheia/modelul următor
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            print(f">> {model} (cheia #{nr}) -> {type(e).__name__}: {e}", file=sys.stderr)
     return None
 
 
 def main() -> int:
     if len(sys.argv) < 3:
         raise SystemExit("Utilizare: gemini_chat.py <prompt.md> <raspuns.md>")
-    key = os.getenv("GEMINI_API_KEY")
-    if not key:
+    chei = _chei()
+    if not chei:
         print("GEMINI_API_KEY lipsește.", file=sys.stderr)
         return 1
+    print(f">> chei disponibile: {len(chei)}", file=sys.stderr)
     prompt = open(sys.argv[1], encoding="utf-8").read()
-    rezultat = _intreaba(key, prompt)
+    rezultat = _intreaba(chei, prompt)
     if rezultat is None:
         print("Toate modelele Gemini au eșuat după reîncercări.", file=sys.stderr)
         return 1
