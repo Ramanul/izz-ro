@@ -71,3 +71,21 @@ def test_cheile_goale_si_duplicate_sunt_ignorate(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY_3", "A")
     monkeypatch.setenv("GEMINI_API_KEY_4", "B")
     assert gc._chei() == ["A", "B"]
+
+
+def test_bugetul_de_timp_lasa_loc_rezervei(monkeypatch):
+    """Hydrogen care nu răspunde deloc nu are voie să consume tot jobul (Codex P2, #612)."""
+    ceas = [0.0]
+    monkeypatch.setattr(gc.time, "monotonic", lambda: ceas[0])
+    monkeypatch.setattr(gc.time, "sleep", lambda s: ceas.__setitem__(0, ceas[0] + s))
+    monkeypatch.setattr(gc, "MODELS", ["gemini-4-hydrogen", "gemini-flash-lite-latest"])
+
+    def urlopen(req, timeout=0):
+        model = req.full_url.split("/models/")[1].split(":")[0]
+        if model == "gemini-4-hydrogen":
+            ceas[0] += timeout  # fiecare cerere așteaptă până la timeout
+            raise TimeoutError("timed out")
+        return _ok("rezerva")
+    monkeypatch.setattr(gc.urllib.request, "urlopen", urlopen)
+    assert gc._intreaba(["K1", "K2", "K3", "K4"], "q") == ("gemini-flash-lite-latest", "rezerva")
+    assert ceas[0] <= gc.BUGET_PRINCIPAL

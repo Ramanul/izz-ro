@@ -28,6 +28,10 @@ MODELS = [os.getenv("GEMINI_CHAT_MODEL") or "gemini-flash-latest", "gemini-flash
 # Coduri pe care API-ul însuși le declară temporare (aceeași listă probată în pr_review_gemini.py).
 TRANZITORII = {429, 500, 502, 503, 504}
 PAUZE = [4, 12, 30]
+# Bugete de timp (secunde): jobul are 10 minute în total, deci modelul principal, oricâte chei ar fi,
+# nu are voie să consume timpul rezervei și al publicării răspunsului (Codex P2, PR #612).
+BUGET_PRINCIPAL = 300
+BUGET_REZERVA = 150
 
 
 def _chei() -> list[str]:
@@ -44,16 +48,23 @@ def _intreaba(chei: list[str] | str, prompt: str) -> tuple[str, str] | None:
     """(model, text) sau None. Corpul erorii se tipărește mereu (IZZ-0074); cheia nu se tipărește."""
     if isinstance(chei, str):
         chei = [chei]
-    for model in MODELS:
+    for i, model in enumerate(MODELS):
+        termen = time.monotonic() + (BUGET_PRINCIPAL if i == 0 else BUGET_REZERVA)
         for nr, key in enumerate(chei, start=1):
-            rezultat = _intreaba_cu_cheie(model, nr, key, prompt)
+            if time.monotonic() >= termen:
+                print(f">> bugetul de timp pentru {model} s-a terminat", file=sys.stderr)
+                break
+            rezultat = _intreaba_cu_cheie(model, nr, key, prompt, termen)
             if rezultat is not None:
                 return rezultat
     return None
 
 
-def _intreaba_cu_cheie(model: str, nr: int, key: str, prompt: str) -> tuple[str, str] | None:
+def _intreaba_cu_cheie(model: str, nr: int, key: str, prompt: str,
+                       termen: float = float("inf")) -> tuple[str, str] | None:
     for pauza in [0] + PAUZE:
+        if time.monotonic() + pauza >= termen:
+            return None  # nu mai e timp nici de pauză, nici de încercare
         if pauza:
             print(f">> aștept {pauza}s și reîncerc ({model}, cheia #{nr})", file=sys.stderr)
             time.sleep(pauza)
@@ -64,7 +75,8 @@ def _intreaba_cu_cheie(model: str, nr: int, key: str, prompt: str) -> tuple[str,
         req = urllib.request.Request(ENDPOINT.format(model=model, key=key), data=body,
                                      headers={"Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=120) as r:
+            ramas = termen - time.monotonic()
+            with urllib.request.urlopen(req, timeout=max(5, min(120, ramas))) as r:
                 data = json.load(r)
             candidat = (data.get("candidates") or [{}])[0]
             text = "".join(p.get("text", "") for p in (candidat.get("content") or {}).get("parts", []))
