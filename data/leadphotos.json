@@ -52236,12 +52236,6 @@
   "motiv_loc": "loc_dimensiune_sau_format",
   "motiv_ent": "ent_fara_entitati"
  },
- "7ac34b53f6cebdf8": {
-  "miss": true,
-  "v": 3,
-  "motiv_loc": "loc_exclus_tematic",
-  "motiv_ent": "ent_fara_entitati"
- },
  "eec69ca87fb30ddd": {
   "miss": true,
   "v": 3,
@@ -52355,6 +52349,159 @@
   "motiv_ent": "ent_fara_entitati"
  },
  "2462f47a230da4a1": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "3a2ab8ab856477c9": {
+  "cover": "leads/cesc-fabregas.c.jpg",
+  "art": "leads/cesc-fabregas.jpg",
+  "webp": "leads/cesc-fabregas.webp",
+  "artist": "Web Summit",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_-_Cesc_Fabregas_(cropped).jpg",
+  "name": "Cesc Fabregas",
+  "kind": "entity"
+ },
+ "dfb45a173b829ddf": {
+  "cover": "leads/elon-musk.c.jpg",
+  "art": "leads/elon-musk.jpg",
+  "webp": "leads/elon-musk.webp",
+  "artist": "Gage Skidmore",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Elon_Musk_(54816836217)_(cropped_2)_(b).jpg",
+  "name": "Elon Musk",
+  "kind": "entity"
+ },
+ "c3ceeb6ecd64cec3": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "bbb6b4988a0b8d6d": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "f484631256c1e059": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "2be461b59902f273": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "d6d0c7c51a926808": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "0df10391b2d8e334": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_licenta_sau_format"
+ },
+ "532f89609491a65b": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "e554b2639a429f33": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_licenta_sau_format"
+ },
+ "08f8fb063b2e8f1e": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "34f407e3baac803f": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "50be9425991d0d09": {
+  "cover": "leads/vladimir-putin.c.jpg",
+  "art": "leads/vladimir-putin.jpg",
+  "webp": "leads/vladimir-putin.webp",
+  "artist": "Пресс-служба Президента России",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Putin_V_2026_08_10.png",
+  "name": "Vladimir Putin",
+  "kind": "entity"
+ },
+ "c5b181dc6719a798": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "d18b476fb3d009c1": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "a596c3b9169faa29": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "1ba6c931d6cbf87e": {
+  "cover": "leads/loc-Q837960.c.jpg",
+  "art": "leads/loc-Q837960.jpg",
+  "webp": "leads/loc-Q837960.webp",
+  "artist": "Aisano",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:N%C4%83vodari,_Buna_Vestire,_1.jpeg",
+  "name": "Năvodari",
+  "kind": "locality"
+ },
+ "e40017aa4d4f9047": {
+  "cover": "leads/loc-Q226000.c.jpg",
+  "art": "leads/loc-Q226000.jpg",
+  "webp": "leads/loc-Q226000.webp",
+  "artist": "Radufan",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Statuia_Sf._Florian_Jimbolia.jpg",
+  "name": "Jimbolia",
+  "kind": "locality",
+  "qid": "Q226000"
+ },
+ "4b15a313f7e8f1a3": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "806384cdfc0404df": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "d1268321dd812a7f": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f962b5b8895d8d34": {
   "miss": true,
   "v": 3,
   "motiv_loc": "loc_negasit_sau_fara_imagine",
