@@ -209,3 +209,18 @@ def test_probe_pipeline_models_all_keys_order_dup_and_deadline(monkeypatch, caps
     # Deadline 0 -> celulele sunt sarite
     res_skip = check.probe_pipeline_models_all_keys(models=models, pause=0, deadline_s=0, sleep=lambda _s: None)
     assert res_skip[(1, "gemini-4-hydrogen")] == "skipped"
+
+
+def test_probe_sends_thinking_low_only_for_supported_models():
+    sent = []
+
+    def opener(request, timeout):
+        sent.append(json.loads(request.data.decode("utf-8"))["generationConfig"])
+        return Response({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": '{"ok": true}'}]}}]})
+
+    assert check.probe("k", "gemini-4-hydrogen", opener)["http"] == 200
+    assert check.probe("k", "gemini-3.8-flash", opener)["http"] == 200
+    assert check.probe("k", "gemini-3.5-flash-lite", opener)["http"] == 200
+    assert sent[0]["thinkingConfig"] == {"thinkingLevel": "low"}
+    assert sent[1]["thinkingConfig"] == {"thinkingLevel": "low"}
+    assert "thinkingConfig" not in sent[2]
