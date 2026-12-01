@@ -62,6 +62,23 @@ MODEL_400_LIMIT = 3
 MODEL_EXHAUSTED_LIMIT = 2
 # Modelele oprite in rularea curenta, cu motivul (main.py / jurnalul de triaj le pot citi).
 MODELE_OPRITE: dict = {}
+_COD_ORDINE = ("429", "500", "502", "503", "504", "timeout", "network")
+
+
+def _failure_label(exc) -> str:
+    """Eticheta fixa de esec (fara text brut/chei) pentru diagnosticarea epuizarii."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return str(exc.code)
+    reason = getattr(exc, "reason", None)
+    if isinstance(exc, (TimeoutError, socket.timeout)) or isinstance(
+        reason, (TimeoutError, socket.timeout)
+    ):
+        return "timeout"
+    return "network"
+
+
+def _format_codes(counts: dict) -> str:
+    return ",".join(f"{c}={counts[c]}" for c in _COD_ORDINE if counts.get(c))
 
 
 def _keys() -> list:
@@ -84,6 +101,7 @@ class GeminiProvider(Provider):
         self._disabled: set = set()
         self._strikes_400: dict = {}
         self._strikes_exhausted: dict = {}
+        self._codes_exhausted: dict[str, dict[str, int]] = {}
 
     def _active_models(self) -> list:
         active = [m for m in MODELS if m not in self._disabled]
@@ -97,6 +115,7 @@ class GeminiProvider(Provider):
                     MODELE_OPRITE.pop(model, None)
             self._strikes_400.clear()
             self._strikes_exhausted.clear()
+            self._codes_exhausted.clear()
             active = [m for m in MODELS if m not in self._disabled]
         return active or list(MODELS)
 
@@ -107,7 +126,7 @@ class GeminiProvider(Provider):
         MODELE_OPRITE[model] = reason
         print(f"   Gemini: modelul {model} oprit pentru restul rularii ({reason})")
 
-    def _record_failure(self, model: str, code) -> None:
+    def _record_failure(self, model: str, code, codes: dict | None = None) -> None:
         if code == 404:
             self._disable(model, "404")
         elif code == 400:
@@ -115,9 +134,15 @@ class GeminiProvider(Provider):
             if self._strikes_400[model] >= MODEL_400_LIMIT:
                 self._disable(model, f"400 x{MODEL_400_LIMIT}")
         else:
+            if codes:
+                acc = self._codes_exhausted.setdefault(model, {})
+                for label, count in codes.items():
+                    acc[label] = acc.get(label, 0) + count
             self._strikes_exhausted[model] = self._strikes_exhausted.get(model, 0) + 1
             if self._strikes_exhausted[model] >= MODEL_EXHAUSTED_LIMIT:
-                self._disable(model, f"toate cheile epuizate x{MODEL_EXHAUSTED_LIMIT}")
+                detail = _format_codes(self._codes_exhausted.pop(model, {}))
+                suffix = f" ({detail})" if detail else ""
+                self._disable(model, f"toate cheile epuizate x{MODEL_EXHAUSTED_LIMIT}{suffix}")
 
     def available(self) -> bool:
         return bool(self._keys)
@@ -157,9 +182,11 @@ class GeminiProvider(Provider):
         for model in self._active_models():
             model_rejected = False
             rejected_code = None
+            counts: dict[str, int] = {}
             for _ in range(len(self._keys)):
                 key = self._keys[self._idx]
                 url = ENDPOINT.format(model=model)
+                key_label: str | None = None  # rezultat terminal per cheie per trecere, nu per retry
                 for attempt in range(RETRIES_PER_KEY):
                     try:
                         req = urllib.request.Request(
@@ -174,6 +201,7 @@ class GeminiProvider(Provider):
                         MOTIVE_OPRIRE[motiv] = MOTIVE_OPRIRE.get(motiv, 0) + 1
                         self._strikes_400.pop(model, None)
                         self._strikes_exhausted.pop(model, None)
+                        self._codes_exhausted.pop(model, None)
                         return data["candidates"][0]["content"]["parts"][0]["text"].strip()
                     except urllib.error.HTTPError as exc:
                         try:
@@ -184,6 +212,7 @@ class GeminiProvider(Provider):
                             exc.msg = f"{exc.msg} | {detail}"
                         last_exc = exc
                         if exc.code in (429, 500, 502, 503, 504):
+                            key_label = _failure_label(exc)
                             if attempt < RETRIES_PER_KEY - 1:
                                 time.sleep(2 ** (attempt + 1))
                                 continue
@@ -195,9 +224,12 @@ class GeminiProvider(Provider):
                         raise
                     except (urllib.error.URLError, TimeoutError, socket.timeout) as exc:
                         last_exc = exc
+                        key_label = _failure_label(exc)
                         break  # timeout/rețea: încearcă următoarea cheie/model
+                if key_label and not model_rejected:
+                    counts[key_label] = counts.get(key_label, 0) + 1
                 self._idx = (self._idx + 1) % len(self._keys)
                 if model_rejected:
                     break
-            self._record_failure(model, rejected_code)
+            self._record_failure(model, rejected_code, counts)
         raise last_exc

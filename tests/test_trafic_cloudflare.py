@@ -69,3 +69,72 @@ def test_garda_lasa_endpointul_real_sa_treaca(monkeypatch):
         assert "nu ajunge aici" in str(exc)   # a trecut de garda, a ajuns la apel
     except ValueError:
         raise AssertionError("garda a respins endpointul real") from None
+
+
+def test_ai_gateway_respinge_cont_invalid_fara_ecou():
+    out = tc.interogheaza_ai_gateway("tok", "../secret/x\n")
+    assert out == {"errors": [{"code": "account-id", "message": "id de cont invalid"}]}
+    assert "secret" not in str(out)
+
+
+def test_ai_gateway_prinde_eroare_retea_si_token_cu_newline(monkeypatch, capsys):
+    import urllib.error
+
+    def raise_url(*_a, **_k):
+        raise urllib.error.URLError("dns")
+
+    monkeypatch.setattr(tc.urllib.request, "urlopen", raise_url)
+    assert tc.interogheaza_ai_gateway("tok", "acc_1") == {
+        "errors": [{"code": "network", "message": "URLError"}]
+    }
+
+    def raise_val(*_a, **_k):
+        raise ValueError("Invalid header value b'Bearer SECRET-TOK-LEAK\\n'")
+
+    monkeypatch.setattr(tc.urllib.request, "urlopen", raise_val)
+    tc._sectiune_ai_gateway("SECRET-TOK-LEAK\n", "acc_1")
+    out = capsys.readouterr().out
+    assert "SECRET-TOK-LEAK" not in out
+    assert "ValueError" in out
+
+
+def test_ai_gateway_neutralizeaza_workflow_command_din_httperror(monkeypatch, capsys):
+    import io
+    import json
+    import urllib.error
+
+    def raise_http(req, timeout=30):
+        body = json.dumps({"errors": [{"code": 10000, "message": "::error::Authentication\nerror"}]}).encode()
+        raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(body))
+
+    monkeypatch.setattr(tc.urllib.request, "urlopen", raise_http)
+    tc._sectiune_ai_gateway("tok", "acc_1")
+    out = capsys.readouterr().out
+    assert "::" not in out
+    assert "10000: errorAuthentication error" in out
+
+
+def test_rezuma_ai_gateway_tolerant_si_pozitiv():
+    assert tc.rezuma_ai_gateway({"result": "corrupt"}) == {"total": 0, "gateways": []}
+    ok = tc.rezuma_ai_gateway({
+        "success": True,
+        "result_info": {"total_count": 2},
+        "result": [
+            {"id": "izz-gw", "authentication": True, "collect_logs": False, "secret_key": "never"},
+            {"id": "bad/id", "authentication": "x"},
+        ],
+    })
+    assert ok == {
+        "total": 2,
+        "gateways": [
+            {"id": "izz-gw", "authentication": True, "collect_logs": False},
+            {"id": "?", "authentication": None, "collect_logs": None},
+        ],
+    }
+
+
+def test_sectiune_ai_gateway_gestioneaza_success_false_fara_erori(monkeypatch, capsys):
+    monkeypatch.setattr(tc, "interogheaza_ai_gateway", lambda *_a: {"success": False, "errors": []})
+    tc._sectiune_ai_gateway("tok", "acc_1")
+    out = capsys.readouterr().out
+    assert "success=false" in out

@@ -278,4 +278,56 @@ def test_breaker_reset_keeps_404_models_off(monkeypatch):
     assert gemini.MODELE_OPRITE == {"gemini-4-new": "404"}
     provider._record_failure("gemini-3.8-flash", None)
     provider._record_failure("gemini-3.8-flash", None)
-    assert "gemini-3.8-flash" in gemini.MODELE_OPRITE  # breaker-ul lucrează din nou
+    assert gemini.MODELE_OPRITE["gemini-3.8-flash"] == "toate cheile epuizate x2"
+
+
+def test_breaker_reports_ordered_failure_codes_and_redacts_secrets(monkeypatch, capsys):
+    models = ["gemini-4-new", "gemini-3.8-flash"]
+    _breaker_setup(monkeypatch, models, keys="secret-k1,secret-k2")
+    monkeypatch.setattr(gemini, "RETRIES_PER_KEY", 2)
+    monkeypatch.setattr(gemini.time, "sleep", lambda _s: None)
+    seq = iter([503, 503, 429, 429, 429, 429, 503, 503])
+
+    def fake_urlopen(request, timeout):
+        model = _model_from_url(request.full_url, models)
+        if model == "gemini-4-new":
+            code = next(seq)
+            raise urllib.error.HTTPError(
+                request.full_url, code, f"HTTP {code}", hdrs=None,
+                fp=io.BytesIO(b"secret-k1 raw body leak"),
+            )
+        return _Response("ok")
+
+    monkeypatch.setattr(gemini.urllib.request, "urlopen", fake_urlopen)
+    provider = gemini.GeminiProvider()
+    assert provider._complete("s", "u") == "ok"
+    assert provider._complete("s", "u") == "ok"
+    assert gemini.MODELE_OPRITE["gemini-4-new"] == "toate cheile epuizate x2 (429=2,503=2)"
+    out = capsys.readouterr().out
+    assert "secret-k1" not in out
+    assert "raw body leak" not in out
+
+
+def test_breaker_labels_urlerror_timeout_and_resets_counts_on_success(monkeypatch):
+    models = ["gemini-4-new", "gemini-3.8-flash"]
+    _breaker_setup(monkeypatch, models, keys="k1")
+    step = {"n": 0}
+
+    def fake_urlopen(request, timeout):
+        model = _model_from_url(request.full_url, models)
+        if model == "gemini-4-new":
+            step["n"] += 1
+            if step["n"] == 1:
+                raise urllib.error.URLError(TimeoutError("connect timed out"))
+            if step["n"] == 2:
+                return _Response("recovered")
+            raise _http_error(request, 429)
+        return _Response("fallback")
+
+    monkeypatch.setattr(gemini.urllib.request, "urlopen", fake_urlopen)
+    provider = gemini.GeminiProvider()
+    assert provider._complete("s", "u") == "fallback"   # strike 1: timeout=1
+    assert provider._complete("s", "u") == "recovered"  # 200 resets strike & timeout count
+    assert provider._complete("s", "u") == "fallback"   # strike 1: 429=1
+    assert provider._complete("s", "u") == "fallback"   # strike 2: 429=2
+    assert gemini.MODELE_OPRITE["gemini-4-new"] == "toate cheile epuizate x2 (429=2)"
