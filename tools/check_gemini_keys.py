@@ -36,6 +36,17 @@ PROBE_DEADLINE_S = 300.0
 NEW_MAX = 30
 
 
+def _pipeline_models():
+    configured = (os.getenv("GEMINI_MODELS") or os.getenv("GEMINI_MODEL") or "").strip()
+    if not configured:
+        return PIPELINE_MODELS
+    models = []
+    for model in re.split(r"[,\s]+", configured):
+        if model and model not in models:
+            models.append(model)
+    return tuple(models) or PIPELINE_MODELS
+
+
 def _key_for(number):
     name = "GEMINI_API_KEY" if number == 1 else f"GEMINI_API_KEY_{number}"
     tokens = [part for part in re.split(r"[,\s]+", os.getenv(name, "").strip()) if part]
@@ -245,17 +256,19 @@ def probe_hydrogen_all_keys(opener=urllib.request.urlopen):
 
 
 def probe_pipeline_models_all_keys(
-    models=PIPELINE_MODELS,
+    models=None,
     opener=urllib.request.urlopen,
     pause=PROBE_PAUSE,
     deadline_s=PROBE_DEADLINE_S,
     sleep=time.sleep,
 ):
     """Probeaza matricea chei x modele pipeline in ordine key-major, cu vocabular fix."""
+    models = tuple(models) if models is not None else _pipeline_models()
     enabled = os.getenv("GEMINI_EXTRA_KEYS_ENABLED", "true").strip().lower() == "true"
     print(f"Matrice Gemini ({len(models)} modele x 4 chei, extra_keys={enabled}):")
     start = time.monotonic()
     seen_keys = {}
+    seen_results = {}
     results = {}
     summary_rows = []
     did_call = False
@@ -270,20 +283,27 @@ def probe_pipeline_models_all_keys(
         dup_of = seen_keys.get(key)
         if dup_of is None:
             seen_keys[key] = number
+            seen_results[number] = {}
         same_suffix = f"; same_as={dup_of}" if dup_of is not None else ""
         row_cells = []
         for model in models:
-            if (time.monotonic() - start) >= deadline_s:
+            if dup_of is not None and model in seen_results.get(dup_of, {}):
+                result = dict(seen_results[dup_of][model])
+                fields = "; ".join(f"{k}={v}" for k, v in result.items())
+                print(f"  cheia {number}: model={model}; {fields}{same_suffix} (cached)")
+            elif (time.monotonic() - start) >= deadline_s:
                 results[(number, model)] = "skipped"
                 print(f"  cheia {number}: model={model}; http=skipped{same_suffix}")
                 row_cells.append("skipped")
                 continue
-            if did_call and pause > 0:
-                sleep(pause)
-            result = probe(key, model, opener)
-            did_call = True
-            fields = "; ".join(f"{k}={v}" for k, v in result.items())
-            print(f"  cheia {number}: model={model}; {fields}{same_suffix}")
+            else:
+                if did_call and pause > 0:
+                    sleep(pause)
+                result = probe(key, model, opener)
+                did_call = True
+                seen_results[number][model] = dict(result)
+                fields = "; ".join(f"{k}={v}" for k, v in result.items())
+                print(f"  cheia {number}: model={model}; {fields}{same_suffix}")
             code = result.get("http")
             results[(number, model)] = code
             cell = str(code)
@@ -324,5 +344,6 @@ def _append_step_summary(summary_path, models, summary_rows):
 
 
 if __name__ == "__main__":
-    main(skip_probe_models=set(PIPELINE_MODELS))
-    probe_pipeline_models_all_keys()
+    active_models = _pipeline_models()
+    main(skip_probe_models=set(active_models))
+    probe_pipeline_models_all_keys(models=active_models)

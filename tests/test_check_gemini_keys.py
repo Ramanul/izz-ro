@@ -191,15 +191,20 @@ def test_probe_pipeline_models_all_keys_order_dup_and_deadline(monkeypatch, caps
     monkeypatch.setattr(check, "probe", fake_probe)
     models = ("gemini-4-hydrogen", "gemini-3.8-flash")
     res = check.probe_pipeline_models_all_keys(models=models, pause=0, deadline_s=60, sleep=lambda _s: None)
+    # Cheia 3 e duplicat al cheii 1 -> reutilizeaza rezultatele fara apeluri suplimentare.
     assert seen == [
         ("secret-a", "gemini-4-hydrogen"), ("secret-a", "gemini-3.8-flash"),
         ("secret-b", "gemini-4-hydrogen"), ("secret-b", "gemini-3.8-flash"),
-        ("secret-a", "gemini-4-hydrogen"), ("secret-a", "gemini-3.8-flash"),
     ]
+    assert res[(3, "gemini-4-hydrogen")] == 429
     assert res[(4, "gemini-4-hydrogen")] == "missing"
     out = capsys.readouterr().out
     assert "same_as=1" in out
     assert "secret-a" not in out and "secret-b" not in out
+
+    # Respecta GEMINI_MODELS din mediu cand e setat.
+    monkeypatch.setenv("GEMINI_MODELS", "m-one, m-two m-one")
+    assert check._pipeline_models() == ("m-one", "m-two")
 
     # Deadline 0 -> celulele sunt sarite
     res_skip = check.probe_pipeline_models_all_keys(models=models, pause=0, deadline_s=0, sleep=lambda _s: None)
