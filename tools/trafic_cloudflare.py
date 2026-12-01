@@ -19,8 +19,10 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
@@ -192,11 +194,82 @@ def rezuma_cai(raspuns: dict) -> dict:
     return {"total": total, "pe_tema": pe_tema, "pe_tara": pe_tara}
 
 
-def main() -> int:
-    token, cont = os.environ.get("CLOUDFLARE_API_TOKEN"), os.environ.get("CLOUDFLARE_ACCOUNT_ID")
-    if not token or not cont:
-        print("LIPSA: CLOUDFLARE_API_TOKEN si/sau CLOUDFLARE_ACCOUNT_ID nu sunt in mediu.")
-        return 2
+def _curat(valoare: object, limita: int = 200) -> str:
+    """Normalizeaza un sir extern pentru log: fara newline, fara secventa ::, trunchiat."""
+    text = " ".join(str(valoare or "").split()).replace("::", "")
+    return text[:limita]
+
+
+def interogheaza_ai_gateway(token: str, cont: str) -> dict:
+    """Lista gateway-urilor Cloudflare AI Gateway (read-only, non-fatal)."""
+    cont_curat = (cont or "").strip()
+    if not cont_curat or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", cont_curat):
+        return {"errors": [{"code": "account-id", "message": "id de cont invalid"}]}
+    url = (
+        "https://api.cloudflare.com/client/v4/accounts/"
+        f"{urllib.parse.quote(cont_curat, safe='')}/ai-gateway/gateways"
+    )
+    if not url.startswith("https://api.cloudflare.com/client/v4/accounts/"):
+        raise ValueError("endpoint neasteptat")
+    cerere = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+    try:
+        with urllib.request.urlopen(cerere, timeout=30) as r:  # noqa: S310 - garda de mai sus
+            date_ = json.loads(r.read(65536))
+            return date_ if isinstance(date_, dict) else {"errors": [{"code": "json", "message": "raspuns non-obiect"}]}
+    except urllib.error.HTTPError as exc:
+        try:
+            corp = json.loads(exc.read(8192))
+            if isinstance(corp, dict):
+                return corp
+        except (OSError, ValueError, AttributeError):
+            pass
+        return {"errors": [{"code": exc.code, "message": _curat(exc.reason)}]}
+    except Exception as exc:
+        return {"errors": [{"code": "network", "message": type(exc).__name__}]}
+
+
+def rezuma_ai_gateway(raspuns: dict) -> dict:
+    """Extrage metadatele sigure ale gateway-urilor (fara chei sau secrete)."""
+    raw = (raspuns or {}).get("result")
+    items = raw if isinstance(raw, list) else []
+    info = (raspuns or {}).get("result_info")
+    total_info = info.get("total_count") if isinstance(info, dict) else None
+    total = total_info if isinstance(total_info, int) and not isinstance(total_info, bool) else len(items)
+    gateways = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        raw_id = item.get("id")
+        gid = raw_id if isinstance(raw_id, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,64}", raw_id) else "?"
+        auth = item.get("authentication")
+        logs = item.get("collect_logs")
+        gateways.append({
+            "id": gid,
+            "authentication": auth if isinstance(auth, bool) else None,
+            "collect_logs": logs if isinstance(logs, bool) else None,
+        })
+    return {"total": total, "gateways": gateways}
+
+
+def _sectiune_ai_gateway(token: str, cont: str) -> None:
+    print("\n-- Cloudflare AI Gateway (read-only) --")
+    raspuns_gw = interogheaza_ai_gateway(token, cont)
+    mesaje_gw = erori(raspuns_gw)
+    if mesaje_gw or raspuns_gw.get("success") is False:
+        print("  sonda AI Gateway a refuzat; mesajul API:")
+        for m in mesaje_gw or ["raspuns success=false fara detalii"]:
+            print(f"  - {_curat(m)}")
+        print("  (daca codul e 403/10000, tokenul nu are probabil permisiunea Account -> AI Gateway: Read)")
+        return
+    rezumat = rezuma_ai_gateway(raspuns_gw)
+    print(f"  total gateway-uri: {rezumat['total']}")
+    for gw in rezumat["gateways"]:
+        auth_txt = str(gw["authentication"]) if gw["authentication"] is not None else "?"
+        logs_txt = str(gw["collect_logs"]) if gw["collect_logs"] is not None else "?"
+        print(f"  - id={gw['id']} auth={auth_txt} collect_logs={logs_txt}")
+
+
+def _raport_baza(token: str, cont: str) -> int:
     raspuns = interogheaza(token, cont)
     if (mesaje := erori(raspuns)):
         print("API-ul a refuzat. Mesajul EXACT, ca sa nu se deduca permisiunea lipsa:")
@@ -237,6 +310,16 @@ def main() -> int:
             for tara, cereri in sorted(agregat["pe_tara"].items(), key=lambda kv: -kv[1])[:8]:
                 print(f"    {tara:<18} {cereri:>8,}")
     return 0
+
+
+def main() -> int:
+    token, cont = os.environ.get("CLOUDFLARE_API_TOKEN"), os.environ.get("CLOUDFLARE_ACCOUNT_ID")
+    if not token or not cont:
+        print("LIPSA: CLOUDFLARE_API_TOKEN si/sau CLOUDFLARE_ACCOUNT_ID nu sunt in mediu.")
+        return 2
+    rc = _raport_baza(token, cont)
+    _sectiune_ai_gateway(token, cont)
+    return rc
 
 
 if __name__ == "__main__":
