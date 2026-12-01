@@ -159,11 +159,21 @@ def new_models(catalog):
     return sorted(n for n in catalog if n.startswith("gemini-") and n not in MODELS)
 
 
+def _supports_thinking_low(model):
+    m = (model or "").strip().lower().removeprefix("models/")
+    return m.startswith(("gemini-4-", "gemini-3.8-", "gemini-3.6-")) and not any(
+        tag in m for tag in ("lite", "tts", "image", "live", "audio", "embedding")
+    )
+
+
 def probe(key, model, opener=urllib.request.urlopen):
     """Un apel minimal; intoarce doar campuri fixe (fara text, fara detalii de eroare)."""
+    gen_config = {"maxOutputTokens": 1024, "responseMimeType": "application/json"}
+    if _supports_thinking_low(model):
+        gen_config["thinkingConfig"] = {"thinkingLevel": "low"}
     body = json.dumps({
         "contents": [{"parts": [{"text": 'Raspunde exact cu JSON-ul {"ok": true}'}]}],
-        "generationConfig": {"maxOutputTokens": 1024, "responseMimeType": "application/json"},
+        "generationConfig": gen_config,
     }).encode("utf-8")
     request = urllib.request.Request(
         f"{ENDPOINT}/{urllib.parse.quote(model)}:generateContent", data=body,
