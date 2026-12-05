@@ -2084,3 +2084,4 @@ Contra-verificate cap-coada, ca sa nu fie re-masurate:
 - No live/GitHub/Cloudflare claim without proof. Capacity: `docs/cloudflare-free-capacity.md`.
 
 - **2026-11-29 — botul @gemini pe 4 chei (#607 merged, #612 merged):** `gemini-chat.yml` cere `gemini-4-hydrogen` întâi; `tools/gemini_chat.py` încearcă `GEMINI_API_KEY` și `_2.._4` pe rând (429 → cheia următoare), cu buget 300 s pentru modelul principal și 150 s pentru rezerva `gemini-flash-lite-latest`. Motiv: #611 a căzut pe rezervă după 429 pe cheia 1. 503 „high demand” rămâne nerezolvabil din chei.
+- **2026-12-05 — mutat din STATE.md (încheiat):** **Encoding la `subprocess` [#549 merged 7 nov, `2c1aa33`]:** 32 de apeluri `text=True` primesc `encoding="utf-8", errors="replace"`; CI și live verificate 7 nov.
