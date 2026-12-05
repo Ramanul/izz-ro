@@ -6,7 +6,9 @@ nu trebuie confundata cu „configurare goala".
 """
 import json
 import os
+import re
 from datetime import datetime, timezone, timedelta
+from urllib.parse import urlsplit
 
 import yaml
 
@@ -88,6 +90,17 @@ def _validate(mod: dict) -> dict:
             raise ModerationConfigCorrupt(
                 f"{MOD_PATH}:takedowns[{url!r}] cere motiv ne-gol — un takedown fara motiv nu intra in audit trail."
             )
+        parti = urlsplit(url.strip())
+        if parti.scheme.lower() not in ("http", "https") or not parti.hostname:
+            raise ModerationConfigCorrupt(
+                f"{MOD_PATH}:takedowns[{url!r}] nu e un link complet (http/https + gazda) — "
+                "n-ar potrivi niciun articol, deci refuz publicarea."
+            )
+        if _pe_izz(url) and not pagina_izz(url):
+            raise ModerationConfigCorrupt(
+                f"{MOD_PATH}:takedowns[{url!r}] e o adresa izz.ro, dar nu a unei pagini de articol "
+                "(https://izz.ro/<rubrica>/<slug>/) — n-ar retrage nimic, deci refuz publicarea."
+            )
     if not isinstance(mod["hold_important"], bool):
         raise ModerationConfigCorrupt(f"{MOD_PATH}:hold_important trebuie sa fie boolean.")
 
@@ -115,18 +128,113 @@ def _takedown_log_path() -> str:
     return os.path.join(config.ROOT, "data", "takedown_log.jsonl")
 
 
+_SLUG = re.compile(r"[a-z0-9][a-z0-9-]*")
+
+
+def _pe_izz(url: str) -> bool:
+    # `hostname` ignora portul si e deja lowercase; `www.` il scoate `normalize_url`.
+    parti = urlsplit(normalize_url(url))
+    return parti.scheme in ("http", "https") and parti.hostname == "izz.ro"
+
+
+def pagina_izz(url: str) -> str | None:
+    """`/<categorie>/<slug>/` cand cheia de retragere e chiar pagina izz.ro, altfel None.
+
+    Retragerea se poate cere si pe adresa izz.ro (articol iesit deja din stare); fara asta,
+    cheia n-ar opri randarea si oglinda ar pastra pagina. Conteaza doar calea: query-ul si
+    fragmentul se ignora. Slugul din stare e deja cel final (`render.assign_slugs` ruleaza
+    inainte de `state.save`), deci pagina din jurnal e adresa publicata.
+    """
+    if not _pe_izz(url):
+        return None
+    parti = [p for p in urlsplit(normalize_url(url)).path.split("/") if p]
+    if (len(parti) != 2 or parti[0] not in config.CATEGORIES or parti[1].isdigit()
+            or not _SLUG.fullmatch(parti[1])):
+        return None
+    return f"/{parti[0]}/{parti[1]}/"
+
+
+def _pagina_articol(a: dict) -> str:
+    cat, slug = a.get("category") or "", a.get("slug") or ""
+    return f"/{cat}/{slug}/" if cat and slug else ""
+
+
+def _jurnal_activ(mod: dict, cale_jurnal: str | None) -> list[dict]:
+    """Liniile din jurnal a caror cheie e INCA in `takedowns`.
+
+    Jurnalul e append-only, deci istoric. O retragere ridicata din `moderation.yaml` nu mai
+    trebuie stearsa de pe oglinda: altfel publicarea o urca, `retrase` o sterge, la fiecare rulare.
+    """
+    active = {normalize_url(u) for u in mod.get("takedowns") or {}}
+    cale = cale_jurnal or _takedown_log_path()
+    if not active or not os.path.exists(cale):
+        return []
+    randuri = []
+    with open(cale, "r", encoding="utf-8") as fh:
+        for line in fh:
+            try:
+                rand = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(rand, dict) and normalize_url(rand.get("cheie") or "") in active:
+                randuri.append(rand)
+    return randuri
+
+
+def _pagina_valida(pagina: str) -> bool:
+    return pagina_izz(f"https://izz.ro{pagina}") == pagina
+
+
+def pagini_retrase(mod: dict, cale_jurnal: str | None = None) -> set[str]:
+    """Paginile care trebuie sa lipseasca de pe oglinda: cheile izz.ro + jurnalul retragerilor active.
+
+    Oglinda se publica cu `keep_files`, deci o pagina retrasa ramane acolo si Worker-ul
+    o serveste la 404 pe primar. `tools/curata_oglinda.py retrase` sterge exact lista asta.
+    O pagina din jurnal cu forma invalida (ex. rubrica scoasa din config) nu intra aici, ca
+    sa nu blocheze celelalte retrageri; `probleme_retragere` o raporteaza.
+    """
+    pagini = {p for u in mod.get("takedowns") or {} if (p := pagina_izz(u))}
+    pagini |= {r["pagina"] for r in _jurnal_activ(mod, cale_jurnal)
+               if r.get("pagina") and _pagina_valida(r["pagina"])}
+    return pagini
+
+
+def probleme_retragere(mod: dict, cale_jurnal: str | None = None) -> list[str]:
+    """Ce NU se poate sterge de pe oglinda, spus punctual: CI-ul il tipareste ca avertisment.
+
+    O cheie-sursa fara pagina in jurnal inseamna ca articolul nu mai era in stare cand s-a
+    cerut retragerea (sau build-ul n-a rulat inca); remediul e adresa izz.ro ca cheie.
+    """
+    randuri = _jurnal_activ(mod, cale_jurnal)
+    # O cheie prezenta in jurnal doar cu `pagina` goala = articol retras inainte de prima
+    # randare: n-a fost niciodata publicat, deci nu e nimic de cerut. Avertismentul e doar
+    # pentru cheia care lipseste de tot (articolul iesise din stare).
+    in_jurnal = {normalize_url(r["cheie"]) for r in randuri}
+    probleme = [f"takedown fara pagina izz.ro in jurnal (nu pot curata oglinda): {u} — "
+                "pune si adresa https://izz.ro/<rubrica>/<slug>/ in takedowns"
+                for u in mod.get("takedowns") or {}
+                if not pagina_izz(u) and normalize_url(u) not in in_jurnal]
+    probleme += [f"pagina din jurnal cu forma invalida, sarita: {r['pagina']} (cheia {r['cheie']})"
+                 for r in randuri if r.get("pagina") and not _pagina_valida(r["pagina"])]
+    return probleme
+
+
+_CHEIE_JURNAL = ("url", "cheie", "motiv", "pagina")
+
+
 def _inregistreaza_takedown(evenimente: list[dict]) -> None:
-    """Audit trail append-only pentru retrageri, idempotent pe perechea (url, motiv).
+    """Audit trail append-only pentru retrageri, idempotent pe (url, cheie, motiv, pagina).
 
     Retragerea efectiva (filtrul din `apply`) nu depinde de jurnal: daca scrierea pica,
-    build-ul continua cu avertisment tare — o inregistrare pierduta nu inseamna un
-    articol publicat din greseala. Idempotenta e necesara fiindca `apply` ruleaza la
+    build-ul continua cu avertisment tare. Articolul retras ramane in stare (`main.py` salveaza
+    `combined`, nu `visible`), deci rularea urmatoare il retrage si il scrie din nou; pana
+    atunci curatarea oglinzii asteapta o rulare. Idempotenta e necesara fiindca `apply` ruleaza la
     fiecare build pe tot stocul din stare; fara ea, jurnalul s-ar dubla la fiecare ciclu.
     """
     if not evenimente:
         return
     cale = _takedown_log_path()
-    vechi: set[tuple[str, str]] = set()
+    vechi: set[tuple[str, ...]] = set()
     try:
         with open(cale, "r", encoding="utf-8") as fh:
             for line in fh:
@@ -135,10 +243,15 @@ def _inregistreaza_takedown(evenimente: list[dict]) -> None:
                 except json.JSONDecodeError:
                     continue
                 if isinstance(rand, dict):
-                    vechi.add((rand.get("url", ""), rand.get("motiv", "")))
+                    vechi.add(tuple(rand.get(k) or "" for k in _CHEIE_JURNAL))
     except OSError:
         pass
-    noi = [e for e in evenimente if (e["url"], e["motiv"]) not in vechi]
+    noi = []
+    for e in evenimente:
+        cheie = tuple(e[k] or "" for k in _CHEIE_JURNAL)
+        if cheie not in vechi:
+            vechi.add(cheie)
+            noi.append(e)
     if not noi:
         return
     try:
@@ -294,6 +407,7 @@ def apply(articles: list, mod: dict) -> list:
     hold = bool(mod.get("hold_important")) or _human_gate_required()
     approved = {normalize_url(u) for u in (mod.get("approved") or [])}
     takedowns = {normalize_url(u): r.strip() for u, r in mod["takedowns"].items()}
+    pagini_takedown = {p: normalize_url(u) for u in mod["takedowns"] if (p := pagina_izz(u))}
 
     out = []
     held = []
@@ -304,13 +418,24 @@ def apply(articles: list, mod: dict) -> list:
         a.pop("show_initial_version", None)
         url = a.get("url", "")
         norm_url = normalize_url(url)
-        if norm_url in takedowns:
+        # O sinteza poarta mai multe surse: retragerea oricareia retrage tot subiectul, altfel
+        # textul generat din sursa retrasa ramane publicat. Pagina izz.ro e cheie la fel de buna.
+        pagina = _pagina_articol(a)
+        chei = [norm_url, *(normalize_url(s.get("url") or "") for s in (a.get("sources") or [])),
+                *([pagini_takedown[pagina]] if pagina in pagini_takedown else [])]
+        potrivita = next((k for k in chei if k and k in takedowns), None)
+        if potrivita:
+            # Fara titlu: repo-ul e public. Slugul din `pagina` si linkul sursei raman insa
+            # publice (slugul vine din titlu) — limita scrisa si in moderation.yaml.
+            # `cheie` = intrarea din moderation.yaml care a retras: dupa ea se filtreaza
+            # retragerile inca active si se vede care sursa a unei sinteze a declansat-o.
             retrase.append({
                 "cand": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "url": url or "",
-                "motiv": takedowns[norm_url],
+                "cheie": potrivita,
+                "pagina": pagina,
+                "motiv": takedowns[potrivita],
                 "model": a.get("model") or "",
-                "titlu": (a.get("title") or a.get("original_title") or "")[:120],
             })
             continue
         if norm_url in block_urls or a.get("source") in suppress:
@@ -357,7 +482,7 @@ def apply(articles: list, mod: dict) -> list:
         print(f"   >> takedown: {len(retrase)} articole retrase conform moderation.yaml "
               "(audit trail: data/takedown_log.jsonl):")
         for e in retrase:
-            print(f"      - {e['titlu'][:60]!r} | {e['url']} | motiv: {e['motiv'][:80]}")
+            print(f"      - {e['pagina'] or '?'} | {e['url']} | motiv: {e['motiv'][:80]}")
     _inregistreaza_takedown(retrase)
 
     deduped = _dedup_visible(out)

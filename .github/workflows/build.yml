@@ -414,6 +414,16 @@ jobs:
           keep_files: true
           cname: ""
 
+      - name: Retrase (scoate de pe oglinda paginile din takedowns)
+        # Felia 2, frana. `keep_files: true` pastreaza pe oglinda pagina unui articol retras,
+        # iar worker-404-mirror.js o serveste la 404 pe primar: fara pasul asta retragerea
+        # nu tine. Lista = `pagina` din data/takedown_log.jsonl + cheile izz.ro din
+        # moderation.yaml. Commit normal, fara force; nimic de scos = nimic publicat.
+        # Istoricul git al oglinzii (repo public) pastreaza pagina — limita declarata.
+        env:
+          MIRROR_DEPLOY_KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}
+        run: python tools/curata_oglinda.py retrase --aplica
+
       - name: Plafon oglinda (peste 950 MB taie cele mai vechi pagini)
         # `keep_files: true` face din oglinda o arhiva, iar o arhiva creste: arborele publicat
         # avea 904 MB la 7 nov 2026 (774 MB pagini HTML), cu plafonul platformei la 1 GB —
