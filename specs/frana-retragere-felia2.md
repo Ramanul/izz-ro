@@ -34,6 +34,8 @@ Din `Documents\izz-lectura-claude\lista_implementare_izz_20261030.md`, Felia 2 �
 - Respins: re-ingestia și jurnalul „fail-open” — `main.py:657` filtrează doar `visible`, iar `main.py:735` salvează `combined`; articolul retras rămâne în stare cu slugul lui, deci cheia îl prinde la fiecare rulare și o scriere ratată se reia.
 - Respins: „paginarea rubricii rămâne pe oglindă” — Worker-ul nu servește din oglindă un al doilea segment numeric (`infra/worker-404-mirror.js:73`), deci `/<cat>/N/` nu ajunge la cititor.
 
+**Recenzia Codex pe #617 (P2) + Carbon, 05.12.** Rubrica se poate schimba cât articolul e în stare (`state._resync_pinned`). O cheie izz.ro potrivită o dată lasă în jurnal linkul sursei, iar de atunci retragerea merge pe orice sursă a articolului, deci ține și după mutare sau reclusterizare. Limită: dacă jurnalul e șters, legătura se pierde; cheia pusă direct pe linkul sursei nu depinde de jurnal.
+
 **Nu se atinge.** Worker-ul (`infra/`), `wrangler.jsonc`, paginile legale, randarea, promptul Model C. „M-a rănit" (KV + Turnstile, resurse noi în cont) = PR separat, cu acordul proprietarului. Criteriul scris și procesul de reparație = PR 2.
 
 **Limite declarate.** Istoricul git public al oglinzii păstrează pagina. Un articol ieșit din stare înainte de retragere nu are pagină în jurnal: CI-ul avertizează, iar remediul e adresa lui izz.ro în `takedowns`.

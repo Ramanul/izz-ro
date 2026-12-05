@@ -408,6 +408,12 @@ def apply(articles: list, mod: dict) -> list:
     approved = {normalize_url(u) for u in (mod.get("approved") or [])}
     takedowns = {normalize_url(u): r.strip() for u, r in mod["takedowns"].items()}
     pagini_takedown = {p: normalize_url(u) for u in mod["takedowns"] if (p := pagina_izz(u))}
+    # Adresa izz.ro contine rubrica, iar rubrica se poate schimba cat articolul e in stare
+    # (`state._resync_pinned`, bump de PROMPT_VERSION). Dupa prima potrivire jurnalul tine
+    # linkul sursei; de acolo incolo retragerea pe adresa izz.ro merge pe linkul sursei,
+    # deci articolul mutat la `/<alta-rubrica>/<slug>/` ramane retras.
+    surse_izz = {normalize_url(r["url"]): normalize_url(r["cheie"])
+                 for r in _jurnal_activ(mod, None) if r.get("url") and pagina_izz(r.get("cheie") or "")}
 
     out = []
     held = []
@@ -421,8 +427,10 @@ def apply(articles: list, mod: dict) -> list:
         # O sinteza poarta mai multe surse: retragerea oricareia retrage tot subiectul, altfel
         # textul generat din sursa retrasa ramane publicat. Pagina izz.ro e cheie la fel de buna.
         pagina = _pagina_articol(a)
-        chei = [norm_url, *(normalize_url(s.get("url") or "") for s in (a.get("sources") or [])),
-                *([pagini_takedown[pagina]] if pagina in pagini_takedown else [])]
+        toate_url = [norm_url, *(normalize_url(s.get("url") or "") for s in (a.get("sources") or []))]
+        chei = [*toate_url,
+                *([pagini_takedown[pagina]] if pagina in pagini_takedown else []),
+                *(surse_izz[u] for u in toate_url if u in surse_izz)]
         potrivita = next((k for k in chei if k and k in takedowns), None)
         if potrivita:
             # Fara titlu: repo-ul e public. Slugul din `pagina` si linkul sursei raman insa

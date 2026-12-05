@@ -218,3 +218,25 @@ def test_jurnalul_nu_dubleaza_retragerile_din_aceeasi_rulare(tmp_path, monkeypat
          "pagina": "/local/x/", "model": ""}
     moderation._inregistreaza_takedown([e, {**e, "cand": "t2"}])
     assert len((tmp_path / "data" / "takedown_log.jsonl").read_text(encoding="utf-8").splitlines()) == 1
+
+
+def test_retragerea_pe_adresa_izz_tine_si_dupa_mutarea_pe_alta_rubrica(tmp_path, monkeypatch):
+    # Rubrica se poate schimba cat articolul e in stare (`state._resync_pinned`); dupa prima
+    # potrivire, jurnalul tine linkul sursei si retragerea merge pe el.
+    monkeypatch.setattr(moderation.config, "ROOT", str(tmp_path))
+    mod = {**moderation.DEFAULTS, "takedowns": {"https://izz.ro/local/x-1/": "cerere"}}
+    articol = {**_articol("https://sursa.test/a"), "category": "local", "slug": "x-1"}
+    assert moderation.apply([articol], mod) == []
+    mutat = {**articol, "category": "regional"}
+    assert moderation.apply([mutat], mod) == []
+    assert moderation.pagini_retrase(mod) == {"/local/x-1/", "/regional/x-1/"}
+
+
+def test_retragerea_izz_tine_si_cand_sinteza_isi_schimba_sursa_principala(tmp_path, monkeypatch):
+    monkeypatch.setattr(moderation.config, "ROOT", str(tmp_path))
+    mod = {**moderation.DEFAULTS, "takedowns": {"https://izz.ro/local/s/": "cerere"}}
+    sinteza = {**_articol("https://a.test/1"), "model": "C", "category": "local", "slug": "s",
+               "sources": [{"url": "https://a.test/1"}, {"url": "https://b.test/2"}]}
+    assert moderation.apply([sinteza], mod) == []
+    reclusterizata = {**sinteza, "url": "https://b.test/2", "category": "regional"}
+    assert moderation.apply([reclusterizata], mod) == []
