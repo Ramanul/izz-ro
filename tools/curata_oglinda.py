@@ -254,6 +254,77 @@ def taie_la_plafon(sursa: str, aplica: bool, marimi: dict[str, int], azi: date,
         return {"pagini": len(alese), "eliberat": eliberat, "commit": commit, "sterse": directoare}
 
 
+PAGINA_RETRASA = re.compile(rf"/(?:{_CATEGORIE})/(?![0-9]+/)[a-z0-9][a-z0-9-]*/")
+
+
+def verifica_pagini(pagini: set[str]) -> None:
+    """Refuza orice cale care nu e strict `/<categorie>/<slug>/` (slug: litere mici, cifre, `-`).
+
+    Lista vine dintr-un fisier editat de mana, iar o greseala ca `/local/` ar sterge o
+    categorie intreaga. Se verifica INAINTE de clonare: intrarea gresita nu costa nimic.
+    """
+    gresite = sorted(p for p in pagini if not PAGINA_RETRASA.fullmatch(p) or ".." in p)
+    if gresite:
+        raise Refuz(f"pagini retrase cu forma neasteptata, nu sterg nimic: {gresite[:3]}")
+
+
+def selecteaza_retrase(fisiere: dict[str, str], pagini: set[str]) -> list[str]:
+    """Toate fisierele din directorul fiecarei pagini retrase (pagina, coperta, orice altceva).
+
+    Coperta articolului (`cover.jpg`) sta in acelasi director; `og/` are doar cele 15 imagini
+    de categorie, deci nu e nimic de scos de acolo.
+    """
+    verifica_pagini(pagini)
+    prefixe = tuple(p.lstrip("/") for p in pagini)
+    return sorted(c for c in fisiere if c.startswith(prefixe)) if prefixe else []
+
+
+def pagini_din(fisiere: list[str]) -> list[str]:
+    """`<categorie>/<slug>` pentru fiecare fisier; un subdirector al paginii nu e pagina separata."""
+    return sorted({"/".join(c.split("/", 2)[:2]) for c in fisiere})
+
+
+def retrage(sursa: str, aplica: bool, pagini: set[str], tinta: str | None = None) -> dict:
+    """Sterge de pe oglinda paginile retrase, printr-un commit normal. Nimic prezent = nimic publicat."""
+    verifica_pagini(pagini)
+    if not pagini:
+        return {"fisiere": 0, "commit": None, "sterse": []}
+    with tempfile.TemporaryDirectory() as tmp:
+        depozit = os.path.join(tmp, "oglinda.git")
+        parinte = cloneaza(sursa, depozit)
+        fisiere = listeaza(depozit, parinte)
+        sterse = selecteaza_retrase(fisiere, pagini)
+        if not sterse:
+            return {"fisiere": 0, "commit": None, "sterse": []}
+        directoare = pagini_din(sterse)
+        mesaj = f"retrase: {len(directoare)} pagini scoase conform moderation.yaml (takedowns)"
+        commit = comite(depozit, parinte, sterse, {}, mesaj)
+        dupa = listeaza(depozit, commit)
+        if set(fisiere) - set(dupa) != set(sterse) or set(dupa) - set(fisiere):
+            raise Refuz("commitul construit nu sterge exact paginile retrase")
+        if aplica:
+            impinge(depozit, commit, tinta)
+        return {"fisiere": len(sterse), "commit": commit, "sterse": directoare}
+
+
+def comanda_retrase(aplica: bool) -> int:
+    from generator import moderation
+
+    mod = moderation.load()
+    pagini = moderation.pagini_retrase(mod)
+    for problema in moderation.probleme_retragere(mod):
+        print(f"::warning::{problema}")
+    if not pagini:
+        print(">> retrase: nicio pagina de scos de pe oglinda")
+        return 0
+    rezultat = retrage(URL_CITIRE, aplica, pagini)
+    print(f">> retrase: {len(pagini)} pagini cerute, {len(rezultat['sterse'])} gasite pe oglinda, "
+          f"{rezultat['fisiere']} fisiere; " + (
+              "nimic de publicat" if rezultat["commit"] is None
+              else f"{'PUBLICAT' if aplica else 'simulare'}: {rezultat['commit']}"))
+    return 0
+
+
 def comanda_imagini(aplica: bool) -> int:
     marimi = masurare.arbore()
     rezultat = curata_imagini(URL_CITIRE, aplica)
@@ -289,10 +360,11 @@ def comanda_plafon(aplica: bool) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Curata oglinda GitHub Pages printr-un commit normal.")
-    parser.add_argument("comanda", choices=["imagini", "plafon"])
+    parser.add_argument("comanda", choices=["imagini", "plafon", "retrase"])
     parser.add_argument("--aplica", action="store_true", help="publica; fara el e simulare")
     argumente = parser.parse_args()
-    comanda = comanda_imagini if argumente.comanda == "imagini" else comanda_plafon
+    comanda = {"imagini": comanda_imagini, "plafon": comanda_plafon,
+               "retrase": comanda_retrase}[argumente.comanda]
     try:
         return comanda(argumente.aplica)
     except Refuz as refuz:
