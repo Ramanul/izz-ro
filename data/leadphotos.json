@@ -56669,12 +56669,6 @@
   "motiv_loc": "loc_neeligibil",
   "motiv_ent": "ent_fara_entitati"
  },
- "3ba3b0f928e6de07": {
-  "miss": true,
-  "v": 3,
-  "motiv_loc": "loc_exclus_tematic",
-  "motiv_ent": "ent_fara_entitati"
- },
  "6888fad0d6368d01": {
   "miss": true,
   "v": 3,
@@ -56828,6 +56822,134 @@
   "miss": true,
   "v": 3,
   "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "4ea7dc7f62f3b87a": {
+  "cover": "leads/elina-svitolina.c.jpg",
+  "art": "leads/elina-svitolina.jpg",
+  "webp": "leads/elina-svitolina.webp",
+  "artist": "Hameltion",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Elina_Svitolina_(2023_DC_Open)_29_(cropped).jpg",
+  "name": "Elina Svitolina",
+  "kind": "entity"
+ },
+ "edede893c7ae468b": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "c097a37e4a35ea5e": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "915f4d18953ba34b": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "28ca4b9d13c56420": {
+  "cover": "leads/petrisor-peiu.c.jpg",
+  "art": "leads/petrisor-peiu.jpg",
+  "webp": "leads/petrisor-peiu.webp",
+  "artist": "AUR Alianța pentru Unirea Românilor",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:PEIU_Petri%C8%99or-Gabriel_senator_AUR_Bucure%C8%99ti_2.jpg",
+  "name": "Petrișor Peiu",
+  "kind": "entity"
+ },
+ "9be6b28b7df7f9ca": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "817ec192a9cf6281": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "dc7c983afbb51a86": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_p18"
+ },
+ "b4275f8be9b08d1d": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "3063ed50989cbcc8": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "74f710c982b511dc": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "c87f15c4af9f26de": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "16537dc8cb1975eb": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "d24c05b3991e93d3": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "d913043390a3dbfc": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "2c8c0ec24717e646": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "642592911f0be477": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "7d82a93bfc176044": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "ce5a832c3682f218": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "05f9adb089a59c79": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
   "motiv_ent": "ent_fara_entitati"
  }
 }
