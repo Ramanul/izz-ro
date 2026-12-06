@@ -9,13 +9,14 @@ from generator.providers import gemini
 
 
 class _Response:
-    def __init__(self, text="ok"):
-        self._body = json.dumps({
+    def __init__(self, text="ok", parts=None, finish_reason="STOP", raw=None):
+        payload = raw if raw is not None else {
             "candidates": [{
-                "finishReason": "STOP",
-                "content": {"parts": [{"text": text}]},
+                "finishReason": finish_reason,
+                "content": {"parts": parts if parts is not None else [{"text": text}]},
             }],
-        }).encode("utf-8")
+        }
+        self._body = json.dumps(payload).encode("utf-8")
 
     def __enter__(self):
         return self
@@ -331,3 +332,91 @@ def test_breaker_labels_urlerror_timeout_and_resets_counts_on_success(monkeypatc
     assert provider._complete("s", "u") == "fallback"   # strike 1: 429=1
     assert provider._complete("s", "u") == "fallback"   # strike 2: 429=2
     assert gemini.MODELE_OPRITE["gemini-4-new"] == "toate cheile epuizate x2 (429=2)"
+
+
+def test_thinking_config_applied_per_model_on_fallback(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "k1")
+    monkeypatch.delenv("GEMINI_THINKING_LEVEL", raising=False)
+    models = ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]
+    monkeypatch.setattr(gemini, "MODELS", models)
+    monkeypatch.setattr(gemini, "THROTTLE", 0)
+    monkeypatch.setattr(gemini, "RETRIES_PER_KEY", 1)
+    monkeypatch.setattr(gemini, "MODELE_OPRITE", {})
+    captured = []
+
+    def fake_urlopen(request, timeout):
+        model = _model_from_url(request.full_url, models)
+        body = json.loads(request.data.decode("utf-8"))
+        captured.append((model, body["generationConfig"]))
+        if model == "gemini-4-hydrogen":
+            raise _http_error(request, 404)
+        return _Response("ok")
+
+    monkeypatch.setattr(gemini.urllib.request, "urlopen", fake_urlopen)
+    assert gemini.GeminiProvider()._complete("s", "u") == "ok"
+    assert captured[0][0] == "gemini-4-hydrogen"
+    assert captured[0][1]["thinkingConfig"] == {"thinkingLevel": "low"}
+    assert "thinkingBudget" not in captured[0][1]
+    assert captured[1][0] == "gemini-3.5-flash-lite"
+    assert "thinkingConfig" not in captured[1][1]
+
+    # Parametrizat pe modele si override-uri
+    for model_name in ("gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.6-flash"):
+        cfg = json.loads(gemini.GeminiProvider()._payload("s", "u", model_name))["generationConfig"]
+        assert cfg["thinkingConfig"] == {"thinkingLevel": "low"}
+    for excluded in (
+        "gemini-3.5-flash-lite",
+        "gemini-2.5-flash",
+        "legacy-model",
+        "gemini-3.8-flash-lite",
+        "gemini-4-x-tts",
+    ):
+        cfg = json.loads(gemini.GeminiProvider()._payload("s", "u", excluded))["generationConfig"]
+        assert "thinkingConfig" not in cfg
+
+    monkeypatch.setenv("GEMINI_THINKING_LEVEL", "off")
+    cfg_off = json.loads(gemini.GeminiProvider()._payload("s", "u", "gemini-4-hydrogen"))["generationConfig"]
+    assert "thinkingConfig" not in cfg_off
+
+    monkeypatch.setenv("GEMINI_THINKING_LEVEL", "bogus")
+    cfg_bad = json.loads(gemini.GeminiProvider()._payload("s", "u", "gemini-4-hydrogen"))["generationConfig"]
+    assert "thinkingConfig" not in cfg_bad
+
+    monkeypatch.setenv("GEMINI_THINKING_LEVEL", "xhigh")
+    for xhigh_model in ("gemini-4-hydrogen", "gemini-4-neon"):
+        cfg_xh = json.loads(gemini.GeminiProvider()._payload("s", "u", xhigh_model))["generationConfig"]
+        assert cfg_xh["thinkingConfig"] == {"thinkingLevel": "xhigh"}
+    for clamped_model in ("gemini-4-carbon", "gemini-3.8-flash", "gemini-3.6-flash"):
+        cfg_cl = json.loads(gemini.GeminiProvider()._payload("s", "u", clamped_model))["generationConfig"]
+        assert cfg_cl["thinkingConfig"] == {"thinkingLevel": "high"}
+
+
+def test_thought_parts_filtered_and_empty_200_falls_back_without_disabling(monkeypatch):
+    models = ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]
+    _breaker_setup(monkeypatch, models, keys="k1")
+
+    def fake_thought_then_text(request, timeout):
+        return _Response(parts=[{"thought": True, "text": "plan intern"}, {"text": "final json"}])
+
+    monkeypatch.setattr(gemini.urllib.request, "urlopen", fake_thought_then_text)
+    assert gemini.GeminiProvider()._complete("s", "u") == "final json"
+
+    for bad_raw in (
+        {"candidates": [{"finishReason": "MAX_TOKENS", "content": {"parts": [{"thought": True, "text": "doar gandire"}]}}]},
+        {"candidates": [{"finishReason": "MAX_TOKENS", "content": {}}]},
+        {"candidates": []},
+    ):
+        monkeypatch.setattr(gemini, "MODELE_OPRITE", {})
+        seen = []
+
+        def fake_empty_then_ok(request, timeout, payload=bad_raw):
+            model = _model_from_url(request.full_url, models)
+            seen.append(model)
+            if model == "gemini-4-hydrogen":
+                return _Response(raw=payload)
+            return _Response("ok from lite")
+
+        monkeypatch.setattr(gemini.urllib.request, "urlopen", fake_empty_then_ok)
+        assert gemini.GeminiProvider()._complete("s", "u") == "ok from lite"
+        assert seen == ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]
+        assert "gemini-4-hydrogen" not in gemini.MODELE_OPRITE
