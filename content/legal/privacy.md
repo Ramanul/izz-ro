@@ -23,6 +23,7 @@ Nu vindem și nu închiriem date personale.
 - Livrarea paginilor și protecția împotriva traficului automat: interesul nostru legitim de a furniza un serviciu funcțional și sigur (art. 6 alin. (1) lit. f GDPR).
 - Județul ales: stocarea e strict necesară pentru serviciul pe care îl ceri explicit (art. 4 alin. (5) din Legea nr. 506/2004), deci nu are nevoie de o bară de consimțământ.
 - Newsletter: **consimțământul tău** (art. 6 alin. (1) lit. a GDPR), pe care îl poți retrage oricând.
+- Sesizările din formularul „M-a rănit” ([pagina formularului](/legal/ranit/)): interesul nostru legitim de a examina o vătămare raportată (art. 6 alin. (1) lit. f GDPR). Păstrăm adresa paginii, textul și contactul opțional 90 de zile, apoi se șterg singure; noi nu păstrăm adresa IP în baza de sesizări, iar verificarea anti-roboți o transmite către Cloudflare Turnstile (pe lângă procesarea tehnică a conexiunii de către Cloudflare, descrisă mai sus). Poți cere ștergerea înainte de termen la **contact@izz.ro**.
 - Alertele de ultimă oră: **consimțământul tău** (art. 6 alin. (1) lit. a GDPR și art. 4 din Legea nr. 506/2004), exprimat prin apăsarea „Activează alertele" și confirmat în dialogul browserului. Retragerea se face din același buton sau direct din setările site-ului în browser; la retragere, abonamentul se șterge de pe server.
 
 ## Ce rămâne în browserul tău și cum ștergi {#consimtamant}

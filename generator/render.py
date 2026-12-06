@@ -259,7 +259,7 @@ def _asset_ver() -> dict:
         _ASSET_VER = {name: _content_ver(os.path.join(STATIC_DIR, name))
                       for name in ("styles.css", "judet.js", "search.js", "theme.js", "fonts.css",
                                    "calc-salariu.js", "site.webmanifest", "pwa.js", "push.js",
-                                   "editorial-updates.js")}
+                                   "editorial-updates.js", "ranit.js")}
     return _ASSET_VER
 
 
@@ -2252,7 +2252,8 @@ def _render_md_dir(env: Environment, src_dir: str, url_prefix: str) -> None:
         out = os.path.join(OUT_DIR, *url_prefix.strip("/").split("/"), name, "index.html") \
             if url_prefix.strip("/") else os.path.join(OUT_DIR, name, "index.html")
         _write(out, tpl.render(**_base_ctx(f"{url_prefix}/{name}/".replace("//", "/"),
-                                           page_title=title, body_html=html, page_heading=title)))
+                                           page_title=title, body_html=html, page_heading=title,
+                                           is_ranit=(url_prefix == "/legal" and name == "ranit"))))
 
 
 def _render_sections(env: Environment) -> None:
@@ -2866,6 +2867,19 @@ def _write_headers() -> None:
            "worker-src 'self' blob:; "
            "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; "
            "upgrade-insecure-requests")
+    # Pagina „M-a ranit" (/legal/ranit/) e SINGURA care incarca cod de la o gazda externa:
+    # widgetul Cloudflare Turnstile (anti-roboti, nu masurare). Regula `/*` de mai jos se
+    # APLICA SI AICI, iar antetele cu acelasi nume se UNESC (vezi `! Cache-Control` mai jos):
+    # fara `! Content-Security-Policy`, browserul ar aplica ambele politici si ar bloca
+    # Turnstile. Gazda se adauga doar pe aceasta cale, nu in CSP-ul global.
+    gazda_turnstile = "https://challenges.cloudflare.com"
+    csp_ranit = (csp
+                 .replace("script-src 'self'", f"script-src 'self' {gazda_turnstile}", 1)
+                 .replace("connect-src 'self'", f"connect-src 'self' {gazda_turnstile}", 1)
+                 .replace("worker-src", f"frame-src {gazda_turnstile}; worker-src", 1))
+    for _dir in ("script-src", "connect-src", "frame-src"):
+        _val = csp_ranit.split(f"{_dir} ", 1)[1].split(";", 1)[0]
+        assert gazda_turnstile in _val, f"csp_ranit lipseste {gazda_turnstile} in {_dir}"
     _write(os.path.join(OUT_DIR, "_headers"),
            "/*\n"
            f"  Content-Security-Policy: {csp}\n"
@@ -2874,6 +2888,8 @@ def _write_headers() -> None:
            "  X-Frame-Options: DENY\n"
            "  Referrer-Policy: strict-origin-when-cross-origin\n"
            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n"
+           "/legal/ranit/*\n  ! Content-Security-Policy\n"
+           f"  Content-Security-Policy: {csp_ranit}\n"
            "/static/*\n  Cache-Control: public, max-age=2592000, immutable\n"
            # Service workerul e singurul fisier pe care browserul il reciteste SINGUR, la
            # fiecare navigare, ca sa vada daca s-a schimbat. Servit cu cache lung, un SW
