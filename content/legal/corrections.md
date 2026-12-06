@@ -10,13 +10,41 @@ Folosește linkul **„Raportează o eroare”** din subsolul site-ului sau scri
 
 Verificăm dacă problema privește formularea IZZ.ro, data, sursele afișate sau informația relatată de sursa originală. Pentru subiecte în evoluție, actualizăm articolul atunci când există informații publice mai complete. Pentru decizii medicale, juridice sau financiare, cititorul trebuie să consulte întotdeauna sursa originală și instituția competentă.
 
+## Ce declanșează examinarea
+
+Examinăm o sesizare atunci când arată una dintre acestea:
+
+- o **eroare de fapt**: o dată, o cifră, un nume, un loc sau un eveniment redat greșit;
+- o **vătămare concretă** produsă de articol: date personale publicate, o victimă care poate fi identificată, un risc fizic pentru cineva, o faptă ilegală ori o declarație pusă greșit în seama unei persoane sau a unei instituții.
+
+Simplul dezacord cu tonul, cu alegerea subiectului sau cu concluzia unei surse nu declanșează examinarea. Îl citim, dar în sine nu schimbă articolul. Cererile privind datele personale urmează procedura din [politica de confidențialitate](/legal/privacy/), nu acest criteriu.
+
+O sesizare, prin ea însăși, nu duce la retragere și nu aduce automat o scuză. Fiecare caz e citit de un om, după criteriul de mai sus.
+
 ## Cum arată o corecție materială
 
 Dacă schimbarea afectează înțelegerea faptului principal, publicăm o notă care arată **ce s-a modificat**, **când** și **de ce**. Articolul păstrează data ultimei actualizări. Nu eliminăm în tăcere o eroare materială dintr-un articol care a fost deja publicat.
 
+## Retragerea
+
+Când un om de la IZZ.ro confirmă vătămarea, retragem articolul. Spunem deschis cât durează: de regulă, site-ul se reconstruiește complet într-o rulare de **25-39 de minute** (durata măsurată în prezent), la care se adaugă **cel mult 5 minute** de memorie tampon a site-ului nostru. Timpul se numără de la momentul în care decizia e înscrisă, nu de la cel al sesizării. Dacă o rulare eșuează, o reluăm, iar retragerea întârzie cu durata ei.
+
+Pagina dispare atunci și din arhiva publică a site-ului. Copiile păstrate de alții (motoare de căutare, arhive externe) și istoricul tehnic al arhivei nu dispar automat.
+
+## Reparația
+
+Când am greșit, nu ne oprim la ștergere. Reparația are patru părți:
+
+1. **ce a fost greșit**, descris precis;
+2. **ce efect a avut**, atât cât e cunoscut, fără nimic care să identifice din nou persoana atinsă;
+3. **o scuză**, pentru partea care ține de noi;
+4. **ce schimbăm** ca să nu se repete.
+
+Reparația nu repetă datele personale și nici afirmația retrasă. Se publică în jurnalul de mai jos și în [fluxul RSS al corecțiilor](/corectii/feed.xml). Nu are plafon: nu limităm câte reparații facem și nici cât de vechi e articolul.
+
 ## Jurnal de corecții
 
-Acest jurnal este activ de la **19 august 2026**. Corecțiile materiale publicate după această dată vor fi enumerate aici cu link spre articolul afectat și explicația schimbării. Nu există încă intrări publicate în acest jurnal.
+Acest jurnal este activ de la **19 august 2026**. Corecțiile materiale, retragerile și reparațiile publicate după această dată vor fi enumerate aici cu link spre articolul afectat și explicația schimbării. Nu există încă intrări publicate în acest jurnal.
 
 Jurnalul este disponibil și ca [flux RSS pentru corecții și retrageri](/corectii/feed.xml).
 
