@@ -439,3 +439,371 @@ IZZ-0456	2026-11-09	infra	Invocarile izz-ro scad dupa feliile 3-4; cei 2.238 de 
 IZZ-0457	2026-11-11	seo	Audit SEO 7 nov, pct. 1: nofollow pe linkurile catre surse	respins	proprietar	arena.ai/c/01a1c979-e765-700e-87a7-56ca3fd6be94; tests/test_seo_limite.py	Formula de atribuire e permanenta (noopener noreferrer). Proprietarul a respins nofollow pe 11 nov 2026; doua modele consultate: nu ajuta vizibilitatea, sculptingul nu mai functioneaza din 2009.	
 IZZ-0460	2026-11-12	infra	HSTS zona Cloudflare: max-age 1 an + includeSubDomains, fara preload (aliniat cu output/_headers)	implementat	proprietar	API security_header modified 2026-11-12T21:09:20Z; live: max-age=31536000; includeSubDomains		
 IZZ-0462	2026-11-28	ai	GEMINI_MODELS: gemini-4-hydrogen primul, apoi 3.8-flash, 3.6-flash, 3.5-flash-lite; 4 chei in rotatie	implementat	proprietar	Run 46109628587: Hydrogen http=200 pe cheile 1-4 (2-6 s); commit 3365ee9e2; var GEMINI_MODELS setata 04:54Z. Revenire: gh variable set GEMINI_MODELS --body gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite	cerut de proprietar; neconfirmat pe o rulare reala de pipeline	
+IZZ-0463	2026-08-17	worker	fix(worker): cache la edge prin Cache API + timeout primar 4s -> 1,5s	implementat	Ramanul	#184 f9324bf2		
+IZZ-0464	2026-08-19	feat	feat: add opt-in multi-provider AI router	implementat	Ramanul	#185 a53037c7		
+IZZ-0465	2026-08-19	map	feat(map): events clarity, fresh metrics and safer geolocation	implementat	Ramanul	#186 d996c7f7		
+IZZ-0466	2026-08-19	map	feat(map): regional context and ergonomic controls	implementat	Ramanul	#187 1500e68e		
+IZZ-0467	2026-08-19	feat	feat: finalize trust, discovery and accessibility surfaces	implementat	Ramanul	#188 eaa93e4c		
+IZZ-0468	2026-08-19	fix	fix: allow observed Cloudflare CSP bootstrap variant	implementat	Ramanul	#189 6dae9674		
+IZZ-0469	2026-08-20	fix	fix: reparatiile din auditul exhaustiv 2026-08-20 (conformitate AI Act, geo, stare, garzi, CI)	implementat	Ramanul	#190 575f7f08		
+IZZ-0470	2026-08-20	ci	ci: bump the codeql-action group with 3 updates	implementat	app/dependabot	#191 05a01a6c		
+IZZ-0471	2026-08-20	ci	ci: bump anthropics/claude-code-action from 1.0.191 to 1.0.194	implementat	app/dependabot	#192 20cc492b		
+IZZ-0472	2026-08-20	ci	ci: bump browser-actions/setup-chrome from 2.1.2 to 2.2.0	implementat	app/dependabot	#193 4adf1e58		
+IZZ-0473	2026-08-20	ci	ci: bump astral-sh/setup-uv from 5.4.2 to 10.0.1	implementat	app/dependabot	#194 50c243ea		
+IZZ-0474	2026-08-20	sinteza	feat(sinteza): verificare mecanica de suprapunere rezumat-sursa (§2.2, [C2] din audit)	implementat	Ramanul	#195 7661e51a		
+IZZ-0475	2026-08-20	harta	fix(harta): UAT-urile aliniate cu judetul, tooltip la hover/touch, lista sincronizata	implementat	Ramanul	#196 110c115f		
+IZZ-0476	2026-08-22	seo	fix(seo): recuperarea tintita a paginilor pe care Google le are indexate	implementat	Ramanul	#199 31f2b024		
+IZZ-0477	2026-08-28	rubrici	feat(rubrici): rubrica AI, scara geografica in bara, traducere pentru orice limba	implementat	Ramanul	#201 20e7b796		
+IZZ-0478	2026-08-29	proces	docs: inchid bucla dupa #200 — canalul de anunt trimitea la un fisier inghetat	respins	Ramanul	#202		
+IZZ-0479	2026-08-30	notes	docs(notes): izz.ro as an organism — measured anatomy + efficiency/growth/adaptation proposals	implementat	Ramanul	#203 37dfeea4		
+IZZ-0480	2026-08-30	resurse	docs(resurse): dossier of free resources — needs, caps, measured headroom	implementat	Ramanul	#204 fbb0246e		
+IZZ-0481	2026-08-29	images	feat(images): allow CC BY/CC BY-SA lead photos on article pages only	respins	Ramanul	#205		
+IZZ-0482	2026-08-29	proces	docs(state): output past the Cloudflare Pages file ceiling — deploys are failing	respins	Ramanul	#206		
+IZZ-0483	2026-09-09	strategy	docs(strategy): national administrative-data plan, with the market check the deck skipped	respins	Ramanul	#207		
+IZZ-0484	2026-08-28	registru	fix(registru): o ciocnire de ID nu mai poate ateriza tăcut (IZZ-0241)	implementat	Ramanul	#208 5559cd9e		
+IZZ-0485	2026-08-28	registru	docs(registru): IZZ-0237/0238 — the Cloudflare ceiling is a file count, not bandwidth	implementat	Ramanul	#210 61324f9f		
+IZZ-0486	2026-08-22	failover	fix(failover): serve from the Workers origin — plus the §14 announcement and a warning on #209	implementat	Ramanul	#212 18ec4603		
+IZZ-0487	2026-08-23	hook	fix(hook): make the session-start hook carry the memory between sessions	implementat	Ramanul	#213 1075c8d4		
+IZZ-0488	2026-08-28	rules	rules: mandatul e ce s-a cerut, nu ce a ajuns ultimul în context (+ tools/verify_allowlist.sh)	implementat	Ramanul	#215 d2f38a47		
+IZZ-0489	2026-08-28	ci	feat(ci): buton manual de publicare pe Worker-ul izz-ro	implementat	Ramanul	#216 81f7079c		
+IZZ-0490	2026-08-23	infra	docs(infra): record what actually deploys izz-ro, and three killed hypotheses	implementat	Ramanul	#217 cafb6581		
+IZZ-0491	2026-08-29	proces	docs(state): record the Worker deploy chain #217 established	respins	Ramanul	#218		
+IZZ-0492	2026-08-28	fix	fix: 4 bug-uri logice confirmate prin verificare directa a codului	implementat	Ramanul	#219 86c5d9b5		
+IZZ-0493	2026-08-28	ci	ci: bump the codeql-action group with 3 updates	implementat	app/dependabot	#220 d1d75e06		
+IZZ-0494	2026-08-28	ci	ci: bump anthropics/claude-code-action from 1.0.194 to 1.0.202	implementat	app/dependabot	#221 e52fe61a		
+IZZ-0495	2026-08-28	fix	fix: doua mecanisme proprii ale repo-ului blocau tacit tot backlogul (CI rosu + merge conflictual)	implementat	Ramanul	#222 86c09ccc		
+IZZ-0496	2026-08-28	ci	fix(tests): pragul de timeout al randării era o constantă pe care starea a depășit-o	respins	Ramanul	#223		
+IZZ-0497	2026-08-29	ci	test: unitizeaza pragul de randare din #222, cu cazuri negative	implementat	Ramanul	#224 eb0ede3a		
+IZZ-0498	2026-09-02	registru	docs(registru): record what actually blocks izz.ro traffic data (IZZ-0250..0252)	respins	Ramanul	#225		
+IZZ-0499	2026-08-29	rules	rules: auditul complet + F1 (7 corecții de fapt, 13 reguli repuse)	implementat	Ramanul	#226 809a8371		
+IZZ-0500	2026-08-30	rules	rules: F2 (gărzi de fapte canonice) + F3 (censul regulilor) + F3.5 (declanșatorul, măsurat)	implementat	Ramanul	#227 3942d302		
+IZZ-0501	2026-08-30	rules	rules: canalul de anunț mort, F4 replanificat pe hook, două cifre calificate	implementat	Ramanul	#228 f00009f0		
+IZZ-0502	2026-08-30	necunoscut	F4 (stratul L1 prin hook) + planul de remediere rulat pe cinci probleme	implementat	Ramanul	#229 e0e43ccc		
+IZZ-0503	2026-09-02	proces	state: garda de PR fantomă + STATE.md iese din ramurile de funcționalitate	respins	Ramanul	#230		
+IZZ-0504	2026-08-30	f4	rules(F4): stratul L1 pe hook PostToolUse, pilotat pe §13	respins	Ramanul	#231		
+IZZ-0505	2026-08-30	necunoscut	Mecanismul de revizuire zilnică (K12), pasul 1 al axei 3, și interogarea de trafic reparată	implementat	Ramanul	#232 9802c5af		
+IZZ-0506	2026-08-30	codex	fix(codex): portarea agenților pe Codex — garda read-only repusă, 9 trimiteri moarte reparate, hook-ul făcut să pornească	implementat	Ramanul	#234 2dafbb82		
+IZZ-0507	2026-09-09	referințe	test(referințe): gardă pentru trimiterile din workflow — plus fosila pe care a prins-o	implementat	Ramanul	#235 32562790		
+IZZ-0508	2026-09-02	necunoscut	Garda de PR fantomă, făcută să poată chiar să pice în CI (absoarbe #230)	respins	Ramanul	#236		
+IZZ-0509	2026-08-30	necunoscut	Axa 3: corpusul măsurat (zero fals-pozitive) + interogarea de trafic reparată	implementat	Ramanul	#237 1c17b543		
+IZZ-0510	2026-09-01	trafic	trafic: prima cifră reală (17.124 cereri/7 zile) + dimensiunea `status`, ca să se știe ce sunt cele ~1.400 de erori	implementat	Ramanul	#238 0bdab219		
+IZZ-0511	2026-09-01	cloudflare	fix(cloudflare): cleanup Durable Objects migration tag	implementat	Ramanul	#239 d890b3bd		
+IZZ-0512	2026-09-02	registru	registru: log cercetare GitHub Enterprise trial (IZZ-0265)	respins	Ramanul	#240		
+IZZ-0513	2026-09-02	rules	rules: put the whole startup surface under a guard, and move §18 to L1	implementat	Ramanul	#241 3d8ae042		
+IZZ-0514	2026-09-02	proces	state: mark #241 as merged, not draft	respins	Ramanul	#242		
+IZZ-0515	2026-09-02	rules	rules: §10 — permite folosirea directă a conectorului MCP Cloudflare	implementat	Ramanul	#243 89913a80		
+IZZ-0516	2026-09-02	fix	fix: titlu-doar-data (§7) + garda PR fantomă + STATE aliniat	implementat	Ramanul	#244 28e5f2a7		
+IZZ-0517	2026-09-02	ux	fix(ux): fără «Titlu sintetizat automat» pe carduri/hero — rămâne pe articol	implementat	Ramanul	#245 08d79106		
+IZZ-0518	2026-09-02	home	feat(home): helper + teste prospețime 72h pe homepage	respins	Ramanul	#246		
+IZZ-0519	2026-09-04	home	feat(home): prospețime 72h pe homepage (helper + teste)	implementat	Ramanul	#247 d9e36640		
+IZZ-0520	2026-09-02	fix	fix: main-ul roșu, CI-ul înjumătățit, Siria-țara ≠ Șiria-comuna, patru măsurători	implementat	Ramanul	#248 94e91e30		
+IZZ-0521	2026-09-02	proces	docs(STATE): după merge-ul #248 — scoate PR-ul din Open, adnotează fiecare PR separat	implementat	Ramanul	#249 56cdec39		
+IZZ-0522	2026-09-02	tools	feat(tools): echivalenta.py — dovedește că o refactorizare nu schimbă output-ul	implementat	Ramanul	#250 d09d1953		
+IZZ-0523	2026-09-02	proces	docs(STATE): #250 merged — adnotat în ambele locuri unde apare	implementat	Ramanul	#251 30881c00		
+IZZ-0524	2026-09-03	arhitectură	arhitectură: cinci axe de analiză, contorul de pierderi la ingestie, opt granițe nepăzite	implementat	Ramanul	#252 5498e2dd		
+IZZ-0525	2026-09-04	fix	fix: fă lucrurile amânate, și pune o gardă care face amânarea să expire	implementat	Ramanul	#253 de6f0e3e		
+IZZ-0526	2026-09-04	mediu	fix(mediu): sesiunile web pornesc cu uneltele de dev instalate, nu doar cu binare care par să existe	implementat	Ramanul	#254 1fabd442		
+IZZ-0527	2026-09-03	probe	chore(probe): sondă de CI — se închide imediat după verdict	respins	Ramanul	#255		
+IZZ-0528	2026-09-04	ci	ci: bump the codeql-action group with 3 updates	implementat	app/dependabot	#256 9fc23699		
+IZZ-0529	2026-09-04	ci	ci: bump anthropics/claude-code-action from 1.0.202 to 1.0.211	implementat	app/dependabot	#257 e4c0a041		
+IZZ-0530	2026-09-04	ci	ci: bump actions/checkout from 4.2.2 to 7.0.1	implementat	app/dependabot	#258 8135982a		
+IZZ-0531	2026-09-04	ci	ci: bump actions/setup-python from 5.6.0 to 7.0.0	implementat	app/dependabot	#259 359fe1a2		
+IZZ-0532	2026-09-04	necunoscut	fix contorul de ingestie + garda care face un PR uitat imposibil	respins	Ramanul	#260		
+IZZ-0533	2026-09-04	proces	docs: lista dimensiunilor + repară main-ul roșu de la merge-ul #253	implementat	Ramanul	#261 2ec1419f		
+IZZ-0534	2026-09-05	sport	fix(sport): prevent one source from dominating category pages	implementat	Ramanul	#262 22efee47		
+IZZ-0535	2026-09-05	ingest	fix(ingest): classify excluded agencies correctly in HTML scraper	implementat	Ramanul	#263 083c37a0		
+IZZ-0536	2026-09-09	proces	guard(state): detect open PRs missing from STATE.md	implementat	Ramanul	#264 d22c8279		
+IZZ-0537	2026-09-04	proces	docs: define Romania Utila MVP and data rules	respins	Ramanul	#265		
+IZZ-0538	2026-09-05	proces	docs: define Romania Utila MVP and data rules	implementat	Ramanul	#266 8462ccac		
+IZZ-0539	2026-09-04	utila	feat(utila): launch Romania Utila first content slice	respins	Ramanul	#267		
+IZZ-0540	2026-09-09	utila	feat(utila): launch Romania Utila first content slice	respins	Ramanul	#268		
+IZZ-0541	2026-09-09	utila	fix(utila): verify social pension allowance	respins	Ramanul	#269		
+IZZ-0542	2026-09-09	feat	feat: implement IZZ strategic intelligence foundation	respins	Ramanul	#270		
+IZZ-0543	2026-09-09	gardă	fix(gardă): PR fantomă vedea 42 din 190 aterizări pe main	implementat	Ramanul	#277 5f9bdb61		
+IZZ-0544	2026-09-04	dimensiunea 5	feat(dimensiunea 5): din ce e făcută greutatea unei pagini — unealtă, 5 gărzi, măsurătoare pe 13.430 de pagini	implementat	Ramanul	#278 b4244abd		
+IZZ-0545	2026-10-01	necunoscut	Dimensiunea 5, partea de CSS — plus trei fișiere normative care descriau o stare dispărută	implementat	Ramanul	#280 0687a689		
+IZZ-0546	2026-09-09	§17	docs(§17): bugetul AI e 40 în producție, nu 18	implementat	Ramanul	#281 8153fe23		
+IZZ-0547	2026-09-05	hardening	hardening: apply unified audit controls	implementat	Ramanul	#282 d88f6dd2		
+IZZ-0548	2026-09-05	necunoscut	Coperte din datele evenimentului — felia meteo (eventdata + template + teste)	implementat	Ramanul	#283 782ced9e		
+IZZ-0549	2026-09-05	surse	surse: 300 primării cu date reale de prospetime (rescanare 2026-09-05)	implementat	Ramanul	#284 e52e5f6f		
+IZZ-0550	2026-09-05	fix	fix: silence detector integration defects from first real run	implementat	Ramanul	#285 1373f15b		
+IZZ-0551	2026-09-05	necunoscut	calibrate smoke silence ceiling to measured cadence	implementat	Ramanul	#287 05613717		
+IZZ-0552	2026-09-05	grounding	grounding: defer violating items instead of freezing the release	implementat	Ramanul	#288 038ecb18		
+IZZ-0553	2026-09-05	necunoscut	surse fără RSS: wp_json + e-adm notice — 16 primării noi pe alte căi	implementat	Ramanul	#289 380f4268		
+IZZ-0554	2026-09-05	harta	Harta: hit-test in cascada corectata, dialogul UAT in URL, hover preview, incarcare UAT comunicata	implementat	Ramanul	#290 0f582f03		
+IZZ-0555	2026-09-05	proces	STATE: #283 merged (coperte din date, felia meteo) + felia 2 in Open	implementat	Ramanul	#291 e3ba73fa		
+IZZ-0556	2026-09-05	harta	Harta: click pe UAT selecteaza in panou — dialogul eliminat (unificarea interactiunii)	implementat	Ramanul	#292 2376b5f1		
+IZZ-0557	2026-09-05	proces	docs: edge configuration baseline (WAF/bot snapshot)	implementat	Ramanul	#293 357faa4c		
+IZZ-0558	2026-09-05	fix	fix: commit the per-run triage journal	implementat	Ramanul	#294 46cd0ac2		
+IZZ-0559	2026-09-05	necunoscut	Coperta clasica reproiectata (V1): tipografie mare + data ca element de design	implementat	Ramanul	#295 2542a455		
+IZZ-0560	2026-09-05	proces	STATE: #295 merged (redesign coperte clasice V1)	implementat	Ramanul	#296 4a16be36		
+IZZ-0561	2026-09-06	surse	feat(surse): +55 surse locale fara RSS (17 -> 72) si deambiguizare intre loturi	implementat	Ramanul	#298 a10a9c07		
+IZZ-0562	2026-09-06	registru	Registru: IZZ-0307 — imagini doar gratuite (decizie proprietar)	implementat	Ramanul	#299 f70fa208		
+IZZ-0563	2026-09-06	necunoscut	surse fără RSS, felia 2: 136 primării noi prin wp_json și liste HTML validate	implementat	Ramanul	#300 ad9304d0		
+IZZ-0564	2026-09-06	fix	fix: grounding defer matches original_link; unconditional evidence cleaning	implementat	Ramanul	#301 84810698		
+IZZ-0565	2026-09-06	necunoscut	Coperte de cutremur din datele EMSC (felia 2)	implementat	Ramanul	#302 07805708		
+IZZ-0566	2026-09-06	agent	fix(agent): repair the PreToolUse guard wiring that blocked every agent session	implementat	Ramanul	#303 daaaff4c		
+IZZ-0567	2026-09-06	necunoscut	Poze DE LA eveniment (Commons) pentru stirile mari — clasa A	implementat	Ramanul	#305 20d39df4		
+IZZ-0568	2026-09-06	proces	STATE: #302 + #305 merged (cutremur EMSC, poze eveniment)	implementat	Ramanul	#306 2934ef2c		
+IZZ-0569	2026-09-06	necunoscut	garda ro_hu pentru județele bilingve + 99 surse WordPress pe căi standard	implementat	Ramanul	#307 adeeca08		
+IZZ-0570	2026-09-06	fix	fix: grounding defer runs after upgrades; blocked upgrades restored from snapshot	implementat	Ramanul	#308 92f1fd23		
+IZZ-0571	2026-09-06	harta	Harta: contraste corectate, zoom/pan interactiv, click raspunzator pe zonele fara stiri	implementat	Ramanul	#309 bdd629da		
+IZZ-0572	2026-09-06	grounding	fix(grounding): tokenizatorul de cifre pierdea componentele datelor	implementat	Ramanul	#310 e32facb8		
+IZZ-0573	2026-09-06	necunoscut	spam de jocuri de noroc (ro/hu/en) în gardă + sitemap-uri goale scoase	implementat	Ramanul	#311 bfef11ac		
+IZZ-0574	2026-09-06	necunoscut	Tari in geo: cutremure si poze pentru dezastrele EXTERNE + NASA PD (clasa C v1) + sablon permisiuni	implementat	Ramanul	#312 58b423bd		
+IZZ-0575	2026-09-06	ci	fix(ci): comite si cache-urile eventphotos-miss + localities_coords	implementat	Ramanul	#313 f5e18804		
+IZZ-0576	2026-09-06	ci	fix(ci): rebase --autostash in bucla de push (rezilienta deploy)	implementat	Ramanul	#314 fc5b83b9		
+IZZ-0577	2026-09-06	ci	fix(ci): harta-smoke era YAML invalid — doua puncte pe workflow_dispatch + garda de parsare	implementat	Ramanul	#315 642391ea		
+IZZ-0578	2026-09-06	necunoscut	probe complete pe restul de 1071 site-uri — 20 surse noi validate live	implementat	Ramanul	#316 7342a550		
+IZZ-0579	2026-09-06	harta	Harta: fir ierarhic (breadcrumb), limbaj fara jargon, nume pe unitatile cu stiri	implementat	Ramanul	#317 40c806e8		
+IZZ-0580	2026-09-06	proces	docs(state): publicarea e confirmată pe live — două stări depășite în STATE.md	implementat	Ramanul	#318 a4f959ce		
+IZZ-0581	2026-09-09	infra	infra: garda care detectează mutarea rutei izz.ro + instrucțiunile de reparare	respins	Ramanul	#319		
+IZZ-0582	2026-09-09	necunoscut	§5.4: executorul poate face merge, sub mandat explicit și pe verde	implementat	Ramanul	#323 cd3373a7		
+IZZ-0583	2026-09-09	render	feat(render): arta in pagina + plafoane Workers Free (20.000 fisiere)	implementat	Ramanul	#326 b635cb67		
+IZZ-0584	2026-09-09	proces	docs(state): ruta pe izz-failover confirmata live; cauza reala a erorilor izz-failover (cron fantoma)	implementat	Ramanul	#327 1a7f686e		
+IZZ-0585	2026-09-12	harta	feat(harta): salvare a11y din sesiunea intrerupta — announceZoom, pointercancel, ARIA zoom	implementat	Ramanul	#331 32117f6a		
+IZZ-0586	2026-09-11	necunoscut	audit unificat: verificat, corectat, aplicat pe cod și pe live	implementat	Ramanul	#332 30a42069		
+IZZ-0587	2026-09-12	fix	fix: prospețimea mirror-ului e verificată acum — și §10 nu mai poate fi folosită ca scuză	implementat	Ramanul	#334 8c7d4cf4		
+IZZ-0588	2026-09-12	reguli	reguli: gardă de sub-punct + două trimiteri greșite la §5.4 — salvate din #321	implementat	Ramanul	#335 6de5aa19		
+IZZ-0589	2026-09-13	harta	harta: audit P0 inchis — zero defecte actionabile (findings + măsurători)	implementat	Ramanul	#337 a0855bd3		
+IZZ-0590	2026-09-13	necunoscut	main deblocat + garda de sub-punct verifica 1 trimitere din 14 (reparat)	implementat	Ramanul	#339 2944400b		
+IZZ-0591	2026-10-01	necunoscut	Primul backlog de PRODUS + handoff după #339	implementat	Ramanul	#340 ca9c9f98		
+IZZ-0592	2026-09-15	contract	contract: mandatul de merge devine permanent (§5.1, §5.4) + cens aliniat	implementat	Ramanul	#341 42ed11ed		
+IZZ-0593	2026-09-14	necunoscut	TTL 21 → 20: marja de pregătire pentru Free, restaurată; plus triajul cozii de issue-uri	implementat	Ramanul	#342 2da38301		
+IZZ-0594	2026-10-01	reguli	reguli: pragul de payload devine cifră, hook-ul devine index	implementat	Ramanul	#343 3d7e04df		
+IZZ-0595	2026-09-14	necunoscut	sync_state era orb exact pe fișierul pentru care a fost scris	implementat	Ramanul	#346 1bf7baa2		
+IZZ-0596	2026-09-15	recidivele	Recidivele: rosul de stare separat de rosul de cod + doua garzi care enumerau, rescrise ca maturi	implementat	Ramanul	#347 0e14caba		
+IZZ-0597	2026-09-15	proces	state: coada curățată după aterizarea lui #347 și #341, plus handoff-ul cerut de §5.2	implementat	Ramanul	#348 197c6402		
+IZZ-0598	2026-10-01	harta	perf(harta): teaser și synthesis nu mai pleacă spre client — 90,9 → 57,8 KB gzip (−36,5%)	implementat	Ramanul	#350 905251f0		
+IZZ-0599	2026-09-24	deps	deps: bump python-slugify from 8.0.4 to 9.0.0	respins	app/dependabot	#351		
+IZZ-0600	2026-10-01	ci	ci: bump the codeql-action group across 1 directory with 3 updates	implementat	app/dependabot	#352 a430c0be		
+IZZ-0601	2026-09-24	ci	ci: bump astral-sh/setup-uv from 10.0.1 to 10.1.0	respins	app/dependabot	#353		
+IZZ-0602	2026-09-24	ci	ci: bump anthropics/claude-code-action from 1.0.217 to 1.0.224	respins	app/dependabot	#354		
+IZZ-0603	2026-10-01	ci	ci: bump astral-sh/setup-uv from 10.0.1 to 10.2.0	implementat	app/dependabot	#357 5f33d68a		
+IZZ-0604	2026-10-01	ci	ci: bump anthropics/claude-code-action from 1.0.217 to 1.0.231	respins	app/dependabot	#358		
+IZZ-0605	2026-10-01	deps	deps: bump python-slugify from 8.0.4 to 9.1.0	respins	app/dependabot	#359		
+IZZ-0606	2026-10-01	deps	deps: bump python-slugify from 8.0.4 to 9.1.2	implementat	app/dependabot	#366 675e2f4f		
+IZZ-0607	2026-10-01	ci	ci: bump anthropics/claude-code-action from 1.0.217 to 1.0.236	implementat	app/dependabot	#367 cfdd6210		
+IZZ-0608	2026-10-01	deps	deps: bump markdown from 3.10.3 to 3.11	implementat	app/dependabot	#368 80ea1900		
+IZZ-0609	2026-10-01	registru	registru: cele 5 amanari expirate dispozitionate — garda amanarilor revine verde	implementat	Ramanul	#369 851f831e		
+IZZ-0610	2026-10-01	necunoscut	story-intelligence: faza 0-1 — directiva de agent (propusa), audit arhitectural, proba de structura	implementat	Ramanul	#370 700503c5		
+IZZ-0611	2026-10-01	ci	test: garda redirecturilor de migrare se valideaza pe clasa lor (fix roșu preexistent pe main, IZZ-0409)	implementat	Ramanul	#372 b54d267b		
+IZZ-0612	2026-10-01	sinteza	feat(sinteza): garda ortografiei titlului (cuvant_strain_titlu), report-only	implementat	Ramanul	#373 53500378		
+IZZ-0613	2026-10-01	necunoscut	directiva Story Intelligence: ADOPTATA (delegare proprietar) + zombie sters confirmat + Analytics confirmat	implementat	Ramanul	#374 a1b0e47c		
+IZZ-0614	2026-10-01	art	fix(art): copertile nu mai taie numele prin cuvânt (DÂMBOVIȚA pe /judetean/)	implementat	Ramanul	#375 048d5484		
+IZZ-0615	2026-10-01	infra	infra: watchdog la edge + unealta raport lunar SEO-TTL	implementat	Ramanul	#376 387f064e		
+IZZ-0616	2026-10-01	fix	fix: Dâmbovița se rupe pe coperta arc — treapta coboară până tokenul MAJUSCUL încape	respins	Ramanul	#377		
+IZZ-0617	2026-10-01	content	fix(content): 9 titluri sintetizate mutilate — corectate + 301	implementat	Ramanul	#378 df55558f		
+IZZ-0618	2026-10-01	feat	feat: masthead de ziar — data RO + numerele zilei (Faza 1 din #297)	implementat	Ramanul	#379 2bdbb83c		
+IZZ-0619	2026-10-01	ui	css: tipografie fluida + antet mobil compact + motion la scroll (Fazele 3/4/6 din #297)	implementat	Ramanul	#380 54e16df8		
+IZZ-0620	2026-10-01	render	fix(render): nume afișate cu diacritice pe coperte și pagină de articol + garda titlurilor v2 + gentilici	implementat	Ramanul	#381 f78a64f8		
+IZZ-0621	2026-10-02	ui	feat(ui): mini-harta puls (Faza 2) + reading progress (Faza 5)	implementat	Ramanul	#382 82c3d8bf		
+IZZ-0622	2026-10-02	oc	feat(oc): rute GLM (Z.ai) si Grok (xAI) pentru delegare	respins	Ramanul	#383		
+IZZ-0623	2026-10-02	harta	feat(harta): choropleth redesign — gold ramp + hover cards + fly-to + mobile sheet	implementat	Ramanul	#384 3c2cdbfa		
+IZZ-0624	2026-10-02	harta	fix(harta): alinierea vederea de judet — vecini din silueta UAT, halou doar la vederea larga	implementat	Ramanul	#385 efd83b71		
+IZZ-0625	2026-10-02	repo	chore(repo): urmele valoroase necomise + config igienă (.zcodeignore, .gitignore)	implementat	Ramanul	#386 c9cf41fc		
+IZZ-0626	2026-10-02	ai_gateway	ai_gateway: FreeQuotaGuard in fata OmniRoute — infrastructura AI de coding $0	implementat	Ramanul	#387 39f64cf4		
+IZZ-0627	2026-10-02	mistral	ci(mistral): disable cancel-in-progress (agent killed mid-run by comment cascade)	implementat	Ramanul	#389 4c5040c6		
+IZZ-0628	2026-10-02	gateway	fix(gateway): integrarea live — cheile din .env, registry aliniat cu catalogul real, testele pe port efemerez	implementat	Ramanul	#390 1573d357		
+IZZ-0629	2026-10-02	gratuit	audit(gratuit): scanere externe gratuite pe LIVE — workflow saptamanal + script stdlib	implementat	Ramanul	#391 528f098c		
+IZZ-0630	2026-10-02	gateway	fix(gateway): registry aliniat cu cataloagele reale groq/cerebras (verificate live 2 oct)	implementat	Ramanul	#392 4bdac174		
+IZZ-0631	2026-10-02	map	fix(map): scoate partea-fantomă din poligonul comunei Mărașu (Brăila)	implementat	Ramanul	#393 d52f2a23		
+IZZ-0632	2026-10-02	map	revert(map): exclava nordică a comunei Mărașu era reală — se restabilește geometria oficială	implementat	Ramanul	#394 ab0fbb62		
+IZZ-0633	2026-10-02	harta	feat(harta): finalizare implementare harta interactiva conform dom check	implementat	Ramanul	#395 bc01e83b		
+IZZ-0634	2026-10-02	harta	fix(harta): asignare min-poligon la UAT, cache HTTP implicit, atribuire sursa	implementat	Ramanul	#396 54ab772a		
+IZZ-0635	2026-10-02	pipeline	fix(pipeline): published din viitor cade pe momentul crawl-ului	implementat	Ramanul	#397 f64dfd32		
+IZZ-0636	2026-10-02	harta-uat	feat(harta-uat): simplificare topologica + garda geometrica a rebuild-ului	implementat	Ramanul	#398 02344b82		
+IZZ-0637	2026-10-02	proces	state: coada la realitate dupa merge-urile hartii	implementat	Ramanul	#399 5fbcacbc		
+IZZ-0638	2026-10-02	map	fix(map): granite UAT topologice + asignare determinista la UAT (audit 2 oct)	respins	Ramanul	#400		
+IZZ-0639	2026-10-02	map	fix(map): asignare determinista la UAT din SIRUTA (106 puncte ramase pe comuna greșită)	implementat	Ramanul	#401 62f2a8aa		
+IZZ-0640	2026-10-02	proces	state: plafon STATE la 40 de linii (main rosu pe garda dupa #399)	implementat	Ramanul	#402 85770a25		
+IZZ-0641	2026-10-02	proces	state: fara numere de PR brut in Open (garda fantoma,continuarea #402)	implementat	Ramanul	#403 fc2256d6		
+IZZ-0642	2026-10-02	bots	fix(bots): poarta ai-gratuit fara matches() + slug curat in antet	implementat	Ramanul	#406 20ec57cb		
+IZZ-0643	2026-10-03	harta	fix(harta): fara link pe inregistrarile fara slug (pagina de categorie, nu articolul)	implementat	Ramanul	#409 b97b1855		
+IZZ-0644	2026-10-02	art,render	feat(art,render): portrete PD/CC0 și siluete județ pe carduri + covers.py editorial + dedup indexat (IZZ-0416)	implementat	Ramanul	#410 991fe6f5		
+IZZ-0645	2026-10-03	produs	feat(produs): marcaj AI Act la prima expunere — trust-label, meta machine-readable, pictograma UE (IZZ-0420)	implementat	Ramanul	#411 7b1b8b5c		
+IZZ-0646	2026-10-03	calculator	fix(calculator): facilitatea 200 lei (OUG 89/2025, 01.07-31.12.2026) + nota Pilon II 4,75%	implementat	Ramanul	#412 2dac3a87		
+IZZ-0647	2026-10-03	personalizare	fix(personalizare): timp de lectura raportat o singura data + retragerea consimtamantului (butonul ‚)	implementat	Ramanul	#413 c1c41202		
+IZZ-0648	2026-10-03	infra	fix(infra): timeout pentru corpul raspunsului in failover + alinierea documentatiei (SITE_BASE, accesibilitate)	implementat	Ramanul	#414 a61735e0		
+IZZ-0649	2026-10-03	story	feat(story): schelet de membri absorbiti + story_id persistent pe sinteza C (IZZ-0418)	implementat	Ramanul	#415 c51437f3		
+IZZ-0650	2026-10-03	qa	feat(qa): metrica report-only pentru sinteze C duplicate (IZZ-0419)	implementat	Ramanul	#416 1aafe196		
+IZZ-0651	2026-10-03	cost	fix(cost): ARTICLE_TTL_DAYS 20 -> 11 — tripwire de buget, decizie delegata (IZZ-0421)	implementat	Ramanul	#417 96541b01		
+IZZ-0652	2026-10-03	harta	fix(harta): moderation.apply inainte de localizare (IZZ-0422)	implementat	Ramanul	#419 9d757419		
+IZZ-0653	2026-10-03	harta	ci(harta): instaleaza requirements.txt — builder-ul importa moderation (IZZ-0422)	implementat	Ramanul	#420 6acc43f9		
+IZZ-0654	2026-10-03	surse	feat(surse): Q5 — fara sursele tech-en fara cititori masurati + TTL 11 -> 12 (IZZ-0422)	implementat	Ramanul	#421 8553e2ae		
+IZZ-0655	2026-10-03	registru	docs(registru): IZZ-0423 — amendamentul §4.3 (marcaj AI Act) adoptat, veto neexercitat	implementat	Ramanul	#422 908cf272		
+IZZ-0656	2026-10-03	arhiva	feat(arhiva): mirror-ul pastreaza paginile pensionate — arhiva #198 pe gh-pages (IZZ-0423)	implementat	Ramanul	#423 10cf710e		
+IZZ-0657	2026-10-03	ops	fix(ops): probe-race (1500→3900s) + tap-targets subnav (>=24px) + teste mistral doar-Linux	implementat	Ramanul	#424 5c97f576		
+IZZ-0658	2026-10-03	ghiduri	fix(ghiduri): corectez valorile contestate de auditul extern (Noua Casa, permis, pensie)	implementat	Ramanul	#425 23ade474		
+IZZ-0659	2026-10-03	dedup	fix(dedup): anunturile oficiale distincte nu se mai suprima + transparența advertorial	implementat	Ramanul	#426 05145cd0		
+IZZ-0660	2026-10-03	proces	state: audit extern inchis (IZZ-0425, #425 + #426)	implementat	Ramanul	#428 ade92a72		
+IZZ-0661	2026-10-03	masurare	feat(masurare): sondă de vizibilitate pe căi CF — teme + țări (IZZ-0427)	implementat	Ramanul	#429 138719d3		
+IZZ-0662	2026-10-03	ci	fix(tests): sonda hook SessionStart cu cale posix relativa (3 teste locale din rosu in verde)	implementat	Ramanul	#430 6dec6a90		
+IZZ-0663	2026-10-03	necunoscut	Harta știrilor: prospețime garantată, acoperire per sursă, metodologie unică	implementat	Ramanul	#432 5d2c5d2d		
+IZZ-0664	2026-10-03	proces	chore(state): consemnează #431 (merged) în registru și STATE	implementat	Ramanul	#433 0271260f		
+IZZ-0665	2026-10-04	necunoscut	PWA instalabilă cu citire offline + alerte Web Push VAPID (gratuite)	implementat	Ramanul	#434 993b4fcc		
+IZZ-0666	2026-10-04	necunoscut	Căutare instantă cu Pagefind: index static generat automat în pipeline	implementat	Ramanul	#435 753a473b		
+IZZ-0667	2026-10-04	necunoscut	Faza 0: 13.355 fisiere (marja 3.645), rutare coada lunga pe oglinda, buget AI 40 -> 80	implementat	Ramanul	#436 0c01b21b		
+IZZ-0668	2026-10-04	harta	docs(harta): studiu + propunere de revoluție a hărții știrilor (fără implementare)	implementat	Ramanul	#437 4914946d		
+IZZ-0669	2026-10-04	portrete	fix(portrete): dezambiguizare omonime pe contextul articolului	implementat	Ramanul	#439 6fdfc565		
+IZZ-0670	2026-10-05	harta	feat(harta): revoluția hărții — feliile F0-F3 (substrat SVG/DOM, cartografie unică, scară onestă)	implementat	Ramanul	#440 a2212f25		
+IZZ-0671	2026-10-05	harta	feat(harta): feliile 4-5 — interacțiunea previzualizare→angajare + rute statice pentru 42 de județe	respins	Ramanul	#442		
+IZZ-0672	2026-10-06	necunoscut	E2E test + OpenFreeMap basemap (Arena, verificat local de ZCode)	respins	Ramanul	#443		
+IZZ-0673	2026-10-06	harta	feat(harta): feliile 4-5 — interacțiunea previzualizare→angajare + rute statice pentru 42 de județe	respins	Ramanul	#444		
+IZZ-0674	2026-10-06	harta	feat(harta): OpenFreeMap sub SVG, cu fallback fără WebGL	implementat	Ramanul	#445 44dfabf0		
+IZZ-0675	2026-10-06	tools	tools: re-adjudicare omonime portrete cu photojudge (0 schimbari din 71)	implementat	Ramanul	#446 8d446dea		
+IZZ-0676	2026-10-06	e2e	tools(e2e): parcurs vizitator real, desktop + mobil — portat din #443 pe SVG post-#445	implementat	Ramanul	#447 2a593b8b		
+IZZ-0677	2026-10-06	harta	fix(harta): click in Bucuresti selecta Ilfov — enclavele pictate ultimele (D1, P0)	implementat	Ramanul	#450 9baf7d13		
+IZZ-0678	2026-10-06	harta	fix(harta): Escape inchide tooltipul; reset-ul include scara; textul mobil onest (D2/D3/D4)	implementat	Ramanul	#451 a13d412a		
+IZZ-0679	2026-10-06	harta	fix(harta): fir complet România › Regiune › Județ la intrare directa + judet= normalizat în URL (D5)	implementat	Ramanul	#452 5039deea		
+IZZ-0680	2026-10-06	harta	fix(harta): garduri zoom/pan masurate pe viewBox + breadcrumb key->label (G1/G2/G3)	implementat	Ramanul	#453 a332eb9c		
+IZZ-0681	2026-10-06	harta	harta: rute statice /harta/<judet>/ pentru 42 de județe (felierea 1 din #448)	implementat	Ramanul	#455 9810e09e		
+IZZ-0682	2026-10-06	fix	fix: CSP varianta 3 Cloudflare bootstrap + tinte subnav 44px pe mobil (target-size)	implementat	Ramanul	#456 668d8826		
+IZZ-0683	2026-10-06	csp	fix(csp): hash varianta 4 __CF$cv$params (a doua rotatie Cloudflare azi)	implementat	Ramanul	#457 c9a7b0c3		
+IZZ-0684	2026-10-06	proces	docs: handoff-uri VM/upgrade/headless + .gitignore protejeaza artefacte locale	implementat	Ramanul	#458 74db79c1		
+IZZ-0685	2026-10-06	proces	docs: redactare parola VM din handoff (expusa in clar prin #458)	implementat	Ramanul	#459 a876b2ff		
+IZZ-0686	2026-10-06	necunoscut	Battle bridge: canal de transport Arena ↔ Battle Mode prin ZCode	implementat	Ramanul	#460 6c2b9082		
+IZZ-0687	2026-10-06	handoff	docs(handoff): Sarcina D inchisa — VM ZCode-VM sters complet	implementat	Ramanul	#461 90e886e1		
+IZZ-0688	2026-10-06	harta	feat(harta): felia 2 din #448 — click/tap pe județ deschide ruta statică (patch Arena + adaptări DOM check)	implementat	Ramanul	#463 1f58d503		
+IZZ-0689	2026-10-07	harta	harta: etichete zero pentru judete/UAT fara stiri	implementat	Ramanul	#464 4071ccdb		
+IZZ-0690	2026-10-07	harta	diag(harta): frontiera ambigua raportata separat in hit-testul DOM (#454)	implementat	Ramanul	#465 d5f2bda7		
+IZZ-0691	2026-10-07	harta	harta: scroll anchoring oprit pe harta (salt la scroll, raport cititor)	implementat	Ramanul	#466 8d436f1e		
+IZZ-0692	2026-10-17	deps	deps: bump python-dotenv from 1.2.3 to 1.2.4	implementat	app/dependabot	#467 029bdf4c		
+IZZ-0693	2026-10-15	ci	ci: bump actions/upload-artifact from 4.6.2 to 7.0.2	respins	app/dependabot	#468		
+IZZ-0694	2026-10-15	ci	ci: bump anthropics/claude-code-action from 1.0.236 to 1.0.242	respins	app/dependabot	#469		
+IZZ-0695	2026-10-08	necunoscut	Planul din 8 octombrie: securitate, primul ecran și valul 4	implementat	Ramanul	#471 25eaf149		
+IZZ-0696	2026-10-11	ops	fix(ops): publicare fără cron rar, IndexNow fără pierderi, gardieni pe cadența măsurată	implementat	Ramanul	#474 24c2890c		
+IZZ-0697	2026-10-14	feat	feat: explain IZZ editorial principles from three sources	implementat	Ramanul	#476 5fa09b3b		
+IZZ-0698	2026-10-14	necunoscut	Add a limited documentary context pilot for articles	implementat	Ramanul	#477 8f303cda		
+IZZ-0699	2026-10-17	deps	deps: bump python-slugify from 9.1.2 to 9.1.3	implementat	app/dependabot	#478 787a7047		
+IZZ-0700	2026-10-17	ci	ci: bump the codeql-action group with 3 updates	implementat	app/dependabot	#479 e6a830a7		
+IZZ-0701	2026-10-17	ci	ci: bump actions/setup-node from 7.0.0 to 7.1.0	implementat	app/dependabot	#480 80c96a57		
+IZZ-0702	2026-10-17	ci	ci: bump astral-sh/setup-uv from 10.2.0 to 10.3.0	implementat	app/dependabot	#481 d61f9b05		
+IZZ-0703	2026-10-17	ci	ci: bump anthropics/claude-code-action from 1.0.236 to 1.0.248	implementat	app/dependabot	#482 f82577ff		
+IZZ-0704	2026-10-25	ci	ci: bump actions/upload-artifact from 4.6.2 to 7.0.2	implementat	app/dependabot	#483 722d5002		
+IZZ-0705	2026-10-16	coperti	fix(coperti): portret doar pentru omul din știre, decupat pe față; SW nu mai servește CSS vechi	implementat	Ramanul	#484 7a7f737b		
+IZZ-0706	2026-10-16	harta	fix(harta): pini în județul corect, nivel = precizie, date proaspete	implementat	Ramanul	#485 df0941b1		
+IZZ-0707	2026-10-17	harta	fix(harta): telefon (pinch, fără chenar, încadrare) + proveniența pe județ [IZZ-0434]	implementat	Ramanul	#486 a23d0f66		
+IZZ-0708	2026-10-17	harta	fix(harta): proveniența tace pe date fără județul redacției	implementat	Ramanul	#487 c4ea62a6		
+IZZ-0709	2026-10-17	harta	fix(harta): mouse-ul peste hartă nu mai derulează pagina	implementat	Ramanul	#488 27c5da10		
+IZZ-0710	2026-10-17	editorial	feat(editorial): add examined provenance and practical context	implementat	Ramanul	#489 5faa2c72		
+IZZ-0711	2026-10-17	arta	feat(arta): știri locale/județene fără ziua lunii, cu forma locului în aur	implementat	Ramanul	#490 690895e8		
+IZZ-0712	2026-10-17	articol	feat(articol): foto de arhivă a omului din titlu în locul decorului generat	implementat	Ramanul	#491 c3a24199		
+IZZ-0713	2026-10-17	leadphotos	feat(leadphotos): pozele de localitate cu CC BY, refolosite per QID fără rețea, cu motiv	implementat	Ramanul	#492 37137572		
+IZZ-0714	2026-10-17	eventphotos	feat(eventphotos): fotografii oficiale de la eveniment, doar neutre (clasa D)	implementat	Ramanul	#493 46ecbc18		
+IZZ-0715	2026-10-17	carduri	feat(carduri): portretul omului din titlu și cu CC BY, cu credit complet; o dată pe pagină	implementat	Ramanul	#494 cecbaeed		
+IZZ-0716	2026-10-17	arta	fix(arta): afișele nu mai folosesc tonul maro-muștar #8b6918	implementat	Ramanul	#495 60ebeebb		
+IZZ-0717	2026-10-17	arta	fix(arta): știrea locală desenează orașul (UAT), nu județul	implementat	Ramanul	#496 a124f6a1		
+IZZ-0718	2026-10-18	editorial	feat(editorial): propagate approved corrections and withdrawals	implementat	Ramanul	#497 2d5f839c		
+IZZ-0719	2026-10-17	arta	fix(arta): știrea locală poartă numele localității din text, nu al județului	implementat	Ramanul	#498 017c8fc0		
+IZZ-0720	2026-10-25	fix	fix: guard degraded AI output and diacritics	implementat	Ramanul	#499 5dd38483		
+IZZ-0721	2026-10-19	editorial	feat(editorial): publish persistent dossiers and explained relations	implementat	Ramanul	#500 72f68c73		
+IZZ-0722	2026-10-25	necunoscut	Editorial F: explain selection and show how ideas become site functions	implementat	Ramanul	#501 7f672e26		
+IZZ-0723	2026-10-20	necunoscut	Method page: «Cum devin ideile funcții» — mechanisms with verifiable anchors	implementat	Ramanul	#502 6283bd94		
+IZZ-0724	2026-10-21	e0	e0: fetch_deep — full-text substrate for synthesis-selected clusters	implementat	Ramanul	#503 44019036		
+IZZ-0725	2026-10-21	fetch	fetch: fix https_open AttributeError on Python 3.14 local runs	implementat	Ramanul	#504 db747625		
+IZZ-0726	2026-10-25	deps	deps: bump ruff from 0.17.0 to 0.17.1	implementat	app/dependabot	#505 15a4a282		
+IZZ-0727	2026-10-25	deps	deps: bump markdown from 3.11 to 3.11.1	implementat	app/dependabot	#506 26a7de0e		
+IZZ-0728	2026-10-25	deps	deps: bump pillow from 12.3.0 to 13.0.0	implementat	app/dependabot	#507 ce7e586b		
+IZZ-0729	2026-10-25	ci	ci: bump the codeql-action group across 1 directory with 3 updates	implementat	app/dependabot	#508 8b789ca8		
+IZZ-0730	2026-10-25	ci	ci: bump anthropics/claude-code-action from 1.0.248 to 1.0.254	implementat	app/dependabot	#509 cdf71a2e		
+IZZ-0731	2026-10-25	ci	ci: bump actions/setup-node from 7.0.0 to 7.1.0	implementat	app/dependabot	#510 e427f127		
+IZZ-0732	2026-10-23	necunoscut	E1-core: epistemic roles (ROOT/IC/ECHO/CLONE/DERIVED) + cross-confirmations, reviewed	implementat	Ramanul	#511 8a064ab6		
+IZZ-0733	2026-10-23	necunoscut	E2 dialectic synthesis + E3 attention ecology (cards, source roles, /sub-prag/, /azi/ end) + principles without doctrine	implementat	Ramanul	#512 e4967a0e		
+IZZ-0734	2026-10-25	legal	docs(legal): add privacy policy for Table Exporter extension	implementat	Ramanul	#513 8f33882d		
+IZZ-0735	2026-10-23	handoff	handoff: transformation E1–E4 landed (#511, #512)	implementat	Ramanul	#514 86787621		
+IZZ-0736	2026-10-23	cititor	feat(cititor): fără profil dedus și fără măsurare în browser; rămâne județul ales explicit	implementat	Ramanul	#515 b4978844		
+IZZ-0737	2026-10-24	securitate	fix(securitate): href-uri externe prin guard.url_ostil la randare; poarta Semgrep ignoră suprimările din sursă	implementat	Ramanul	#516 46e7091f		
+IZZ-0738	2026-10-24	pipeline	fix(pipeline): primăriile ro_hu reapar; amânările «din altă cauză» numărate pe cauze; lot B tolerant	implementat	Ramanul	#517 8af1dcdb		
+IZZ-0739	2026-10-24	sinteze	feat(sinteze): a doua încercare în aceeași rulare pentru sintezele amânate de răspunsul modelului	implementat	Ramanul	#518 bbc09969		
+IZZ-0740	2026-10-25	sub-prag	fix(sub-prag): amânările sintezelor despărțite pe cauză	implementat	Ramanul	#519 01ad92d1		
+IZZ-0741	2026-10-25	reguli	reguli: push direct pe main permis (IZZ-0438); PR-urile deschise se rezolvă primele	implementat	Ramanul	#520 3da4a8f1		
+IZZ-0742	2026-10-27	editorial	feat(editorial): show measured map confirmations and source text observations	implementat	Ramanul	#521 14ad9f2a		
+IZZ-0743	2026-10-27	qa	fix(qa): recognize attributed article content in the visual live check	implementat	Ramanul	#522 6be57bd7		
+IZZ-0744	2026-10-30	editorial	feat(editorial): publish correction notices in chronological RSS order	implementat	Ramanul	#523 5b704b77		
+IZZ-0745	2026-10-29	editorial	feat(editorial): preserve initial summaries with explicit public comparison	implementat	Ramanul	#524 51d0b025		
+IZZ-0746	2026-11-07	editorial	feat(editorial): integrate public corrections catalog into memory ledger guard (#E4)	implementat	Ramanul	#525 c893f43c		
+IZZ-0747	2026-11-07	deps	deps: bump markdown from 3.11.1 to 3.11.2	implementat	app/dependabot	#526 946ba50e		
+IZZ-0748	2026-11-05	deps	deps: bump ruff from 0.17.1 to 0.17.2	respins	app/dependabot	#527		
+IZZ-0749	2026-11-07	ci	ci: bump actions/setup-python from 7.0.0 to 7.1.0	implementat	app/dependabot	#528 6ac56693		
+IZZ-0750	2026-11-05	ci	ci: bump astral-sh/setup-uv from 10.3.0 to 10.3.2	respins	app/dependabot	#529		
+IZZ-0751	2026-11-05	ci	ci: bump anthropics/claude-code-action from 1.0.254 to 1.0.263	respins	app/dependabot	#530		
+IZZ-0752	2026-10-31	infra	fix(infra): serve izz.ro directly from izz-ro, retire izz-failover from traffic	implementat	Ramanul	#531 6dc7609d		
+IZZ-0753	2026-10-31	mirror	feat(mirror): stop publishing article images on the GitHub Pages mirror	implementat	Ramanul	#532 67f75ab4		
+IZZ-0754	2026-11-03	security	security: require production approval for live deploy	implementat	Ramanul	#533 2d87fc32		
+IZZ-0755	2026-11-03	fix	fix: enforce Cloudflare Free deployment asset limits	implementat	Ramanul	#534 39dec6eb		
+IZZ-0756	2026-11-04	ci	fix(ci): restore automatic deploy-worker triggers after content build	implementat	Ramanul	#535 8481475a		
+IZZ-0757	2026-11-07	deps	deps: bump pagefind-bin from 1.5.2 to 1.6.0	implementat	app/dependabot	#536 3a8e5aae		
+IZZ-0758	2026-11-07	deps	deps: bump ruff from 0.17.1 to 0.17.3	implementat	app/dependabot	#537 f18bb73c		
+IZZ-0759	2026-11-07	deps	deps: bump pytest from 9.1.1 to 9.2.0	implementat	app/dependabot	#538 c332d1e9		
+IZZ-0760	2026-11-07	ci	ci: bump anthropics/claude-code-action from 1.0.254 to 1.0.266	implementat	app/dependabot	#539 f1bb531f		
+IZZ-0761	2026-11-07	ci	ci: bump astral-sh/setup-uv from 10.3.0 to 10.3.3	implementat	app/dependabot	#540 693aaa09		
+IZZ-0762	2026-11-07	ci	fix(tests): stop fixed-date expiry and Windows encoding failures	implementat	Ramanul	#541 b70efa80		
+IZZ-0763	2026-11-07	necunoscut	Rebranding „Hârtie curată”: fazele 0–6 (masthead, card, articol, coperți, consolidare CSS)	implementat	Ramanul	#542 d1078521		
+IZZ-0764	2026-11-07	proces	state: #542 e merged și live (garda pr-fantomă de pe main)	implementat	Ramanul	#543 5aef6966		
+IZZ-0765	2026-11-07	fonturi	docs(fonturi): ținta „3 fișiere / 55 KB” se retrage, cu cifre	implementat	Ramanul	#544 1b858dc6		
+IZZ-0766	2026-11-07	harta	fix(harta): aria de click a județelor e umplerea, nu umplerea plus conturul (#454)	implementat	Ramanul	#545 dbfa3509		
+IZZ-0767	2026-11-07	proces	fix(state): adnotează #454 ca merged, ca garda PR-fantomă să nu mai pice	implementat	Ramanul	#546 30dd236a		
+IZZ-0768	2026-11-07	notes	docs(notes): recupereaza 4 note unice din ramurile arena fara PR	implementat	Ramanul	#547 db40213a		
+IZZ-0769	2026-11-07	necunoscut	Fidelitate E1, E4 și alinierea metodei la cod	implementat	Ramanul	#548 c23aa8b0		
+IZZ-0770	2026-11-07	subprocess	fix(subprocess): utf-8 encoding on text-mode subprocess calls	implementat	Ramanul	#549 2c1aa338		
+IZZ-0771	2026-11-07	pr-fantoma	test(pr-fantoma): citeste iesirea git ca UTF-8 pe Windows	respins	Ramanul	#550		
+IZZ-0772	2026-11-07	mirror	ci(mirror): plafonul oglinzii rulează după fiecare publicare	implementat	Ramanul	#551 f0e5ce57		
+IZZ-0773	2026-11-07	surse	fix(surse): ascunde cele 9 editori neconfirmati pana la verificare	implementat	Ramanul	#552 cc5bb0c5		
+IZZ-0774	2026-11-07	harta	fix(harta): twitter:card pe cele 44 de pagini ale hărții	implementat	Ramanul	#553 f7a025f5		
+IZZ-0775	2026-11-11	seo	seo: nofollow pe surse, slug fără zgomot, title/descriere în bugetul SERP, ierarhie h2/h3, llms.txt	implementat	Ramanul	#554 d04bb9d1		
+IZZ-0776	2026-11-07	incredere	fix(incredere): sonde fail-closed, jurnal corecții și promisiuni publice aliniate	propus	Ramanul	#555		
+IZZ-0777	2026-11-07	necunoscut	Verificare mecanică: contradicția de rezultat la penalty (cazul Mbappé vs Maroc)	implementat	Ramanul	#556 6fb91ecd		
+IZZ-0778	2026-11-07	leadphotos	feat(leadphotos): portrete verticale, prioritate pe categorii, garda negativa	implementat	Ramanul	#557 20a9bf61		
+IZZ-0779	2026-11-07	ci	test: cover diacritics helpers and edge cases	implementat	Ramanul	#558 76176df6		
+IZZ-0780	2026-11-07	proces	docs(state): notează commit-urile de artă ținute deoparte	implementat	Ramanul	#559 8be53ce5		
+IZZ-0781	2026-11-07	ci	test: proba scriere arena (se inchide)	respins	Ramanul	#560		
+IZZ-0782	2026-11-07	home	test(home): UTC and future-date coverage (9 passed, ruff clean)	implementat	Ramanul	#561 fd27ff92		
+IZZ-0783	2026-11-07	home	test(home): max_age explicit si spatii in published (2 teste noi)	implementat	Ramanul	#562 cb54b41f		
+IZZ-0784	2026-11-07	worker	chore(worker): activeaza observabilitatea pentru diagnosticarea 504	implementat	Ramanul	#563 7f33ed39		
+IZZ-0785	2026-11-07	worker	fix(worker): invoke the Worker on asset misses so the mirror fallback runs	implementat	Ramanul	#566 e35595d6		
+IZZ-0786	2026-11-08	shard	feat(shard): split output/ into per-Worker shards (multi-Worker slice 1)	implementat	Ramanul	#567 d98ea3d1		
+IZZ-0787	2026-11-09	shard	feat(shard): publish the auto shard as its own Worker (multi-Worker slice 2)	implementat	Ramanul	#568 3d817ac1		
+IZZ-0788	2026-11-09	shard	feat(shard): multi-Worker slice 3, batch 1 (ai, tech, cultura)	implementat	Ramanul	#569 e2d08d8b		
+IZZ-0789	2026-11-09	shard	feat(shard): multi-Worker slice 3, batch 2 (sanatate, general, judetean)	implementat	Ramanul	#570 ff3bd0d1		
+IZZ-0790	2026-11-09	shard	feat(shard): multi-Worker slice 3, batch 3 (lifestyle, politic, economic)	implementat	Ramanul	#571 c7da73f6		
+IZZ-0791	2026-11-09	shard	feat(shard): multi-Worker slice 3, batch 4 (extern, sport)	implementat	Ramanul	#572 860de0df		
+IZZ-0792	2026-11-09	shard	feat(shard): multi-Worker slice 3, batch 5 (discounturi, regional)	implementat	Ramanul	#573 46e2d26d		
+IZZ-0793	2026-11-09	shard	feat(shard): multi-Worker slice 3, batch 6a (local-cifre, local-a, local-p)	implementat	Ramanul	#574 02310154		
+IZZ-0794	2026-11-09	shard	feat(shard): multi-Worker slice 3, batch 6b (local-bc..local-stuvwxyz)	implementat	Ramanul	#575 f61ad0fe		
+IZZ-0795	2026-11-09	shard	feat(shard): publica dist/main pe Workerul principal (--live-only)	implementat	Ramanul	#576 925f1b47		
+IZZ-0796	2026-11-09	shard	feat(shard): felia 4 pasul 1 — buget/supapa per ciob + ARTICLE_TTL_DAYS=21	implementat	Ramanul	#577 47abf049		
+IZZ-0797	2026-11-09	shard	feat(shard): felia 4 pasul 2 — ARTICLE_TTL_DAYS=45	implementat	Ramanul	#578 7323ccbd		
+IZZ-0798	2026-11-10	necunoscut	Pregătește chei Gemini suplimentare, dezactivate implicit	implementat	Ramanul	#580 bcbda772		
+IZZ-0799	2026-11-10	necunoscut	Activează cheile Gemini suplimentare pentru fallback	implementat	Ramanul	#581 17af2cfd		
+IZZ-0800	2026-11-10	necunoscut	Verifică în siguranță accesul cheilor Gemini la modele	implementat	Ramanul	#582 efd7f558		
+IZZ-0801	2026-11-10	necunoscut	Verifică disponibilitatea Gemini 2.5 pentru comparație	implementat	Ramanul	#583 48ecdf77		
+IZZ-0802	2026-11-11	watchdog	feat(watchdog): R2 cost guard that cuts public access before the free tier ends	propus	Ramanul	#584		
+IZZ-0803	2026-11-12	deps	deps: bump pytest-randomly from 5.0.0 to 5.1.0	propus	app/dependabot	#585		
+IZZ-0804	2026-11-12	deps	deps: bump markdown from 3.11.2 to 3.11.3	propus	app/dependabot	#586		
+IZZ-0805	2026-11-19	deps	deps: bump ruff from 0.17.3 to 0.17.4	respins	app/dependabot	#587		
+IZZ-0806	2026-11-12	ci	ci: bump the codeql-action group across 1 directory with 3 updates	propus	app/dependabot	#588		
+IZZ-0807	2026-11-19	ci	ci: bump anthropics/claude-code-action from 1.0.266 to 1.0.270	respins	app/dependabot	#589		
+IZZ-0808	2026-11-12	a11y	fix(a11y): subliniaza linkul din nota de subsol	implementat	Ramanul	#590 8f00f380		
+IZZ-0809	2026-11-12	proces	docs(state): corecteaza invocarile izz-ro si cauza traficului /sw.js, /offline/, 404 CSS	implementat	Ramanul	#591 dcb04cdd		
+IZZ-0810	2026-11-12	home	feat(home): end-of-page line + Romanian 'de' before numerals	implementat	Ramanul	#592 f26c446c		
+IZZ-0811	2026-11-12	proces	docs(state): noteaza prima pagina cu capat si de la numerale	implementat	Ramanul	#593 77ea5b51		
+IZZ-0812	2026-11-12	seo	fix(seo): paginile 2+ de categorie devin indexabile, cu titlu unic	implementat	Ramanul	#594 848f3a39		
+IZZ-0813	2026-11-12	fetch_deep	fix(fetch_deep): preluările aceleiași agenții nu mai contează drept confirmări încrucișate	implementat	Ramanul	#595 fdab38f5		
+IZZ-0814	2026-11-13	§5.13	docs(§5.13): pragul de payload numește și remediul, nu doar limita	propus	Ramanul	#596		
+IZZ-0815	2026-11-26	ci	ci: bump anthropics/claude-code-action from 1.0.266 to 1.0.276	respins	app/dependabot	#597		
+IZZ-0816	2026-11-26	deps	deps: bump ruff from 0.17.3 to 0.17.5	respins	app/dependabot	#598		
+IZZ-0817	2026-11-26	ci	ci: bump astral-sh/setup-uv from 10.3.3 to 10.4.0	propus	app/dependabot	#599		
+IZZ-0818	2026-11-26	deps	deps: bump pyyaml from 6.0.3 to 6.0.4	propus	app/dependabot	#600		
+IZZ-0819	2026-12-03	ci	ci: bump anthropics/claude-code-action from 1.0.266 to 1.0.286	respins	app/dependabot	#601		
+IZZ-0820	2026-11-26	deps	deps: bump python-slugify from 9.1.3 to 9.2.0	propus	app/dependabot	#602		
+IZZ-0821	2026-11-26	deps	deps: bump ruff from 0.17.3 to 0.17.6	propus	app/dependabot	#603		
+IZZ-0822	2026-11-28	ton	feat(ton): Felia 1 PR 1 — detector subiect greu + audit + inventar	implementat	Ramanul	#604 a6b8fd19		
+IZZ-0823	2026-12-01	voice	feat(voice): Felia 1 PR 2 — 'Ce este izz.ro' + regula de sobrietate în prompturi	implementat	Ramanul	#605 e856d8e1		
+IZZ-0824	2026-11-28	voice	feat(voice): Felia 1 PR 3 — semnul „Subiect greu” + ieșire ușoară	implementat	Ramanul	#606 2ce34dc9		
+IZZ-0825	2026-11-29	necunoscut	gemini-chat: Hydrogen întâi pentru botul @gemini	implementat	Ramanul	#607 e5ddf9e7		
+IZZ-0826	2026-11-29	necunoscut	gemini-chat: rotație pe cele 4 chei Gemini înainte de modelul de rezervă	implementat	Ramanul	#612 f7965c73		
+IZZ-0827	2026-12-01	ai,cf	diag(ai,cf): log Gemini failure codes, 4x4 key probe, and AI Gateway check	implementat	Ramanul	#614 db6385b0		
+IZZ-0828	2026-12-01	gemini	perf(gemini): set thinkingLevel=low on Gemini 4/3.8/3.6 and guard empty 200	propus	Ramanul	#615		
+IZZ-0829	2026-12-03	ci	ci: bump anthropics/claude-code-action from 1.0.266 to 1.0.290	propus	app/dependabot	#616		
+IZZ-0830	2026-12-05	frana	feat(frana): takedowns also remove the page from the archive mirror	implementat	Ramanul	#617 496e3f60		
