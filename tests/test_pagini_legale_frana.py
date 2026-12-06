@@ -58,8 +58,16 @@ def test_reparatia_are_cele_patru_parti_si_niciun_plafon():
     assert "rss" in s and "plafon" in s
 
 
-def test_pagina_nu_promite_un_buton_care_nu_exista_inca():
-    """„M-a ranit" vine in alt PR; pana atunci pagina trimite la canalele care exista."""
+def test_pagina_trimite_la_formularul_ranit_si_canalele_exista():
+    """PR 3 adaugă formularul /legal/ranit/ și legăturile spre el din corecții și subsol."""
     text = _text()
-    assert "m-a ranit" not in text
+    assert "/legal/ranit/" in text and "m-a ranit" in text
     assert "raporteaza o eroare" in text and "contact@izz.ro" in text
+    ranit_md = ROOT / "content" / "legal" / "ranit.md"
+    assert ranit_md.is_file()
+    ranit_text = unicodedata.normalize("NFKD", ranit_md.read_text(encoding="utf-8"))
+    ranit_text = "".join(c for c in ranit_text if not unicodedata.combining(c)).lower()
+    assert 'id="ranit-form"' in ranit_text and "112" in ranit_text and "90 de zile" in ranit_text
+    assert "nu retrage nimic" in ranit_text
+    base = (ROOT / "templates" / "base.html").read_text(encoding="utf-8")
+    assert "/legal/ranit/" in base
