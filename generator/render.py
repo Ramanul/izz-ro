@@ -201,9 +201,7 @@ def _foto_arhiva(a: dict, portraits: dict, ents: dict) -> dict | None:
     """
     # D5: la subiect greu pagina nu arata fotografia de arhiva (templates/
     # article.html o suprima) — nici nu o copiem in output (bijectie portrete).
-    if ton.subiect_greu_pagina(a.get("display_title") or a.get("title") or "",
-                               a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
-                               a.get("category") or ""):
+    if ton.subiect_greu_pagina_articol(a):
         return None
     ales = htmlart.subiect_titlu(a, portraits)
     if not ales:
@@ -312,10 +310,7 @@ def _env() -> Environment:
     # D1 (hibrid Fable): pagina întreagă — titlul SAU rezumatul cu lexic strict.
     # Decide nota, fotografia, distribuirea și ajutorul; insigna de pe card
     # rămâne pe `subiect_greu` (doar titlu).
-    env.filters["subiect_greu_pagina"] = lambda a: ton.subiect_greu_pagina(
-        a.get("display_title") or a.get("title") or "",
-        a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
-        a.get("category") or "")
+    env.filters["subiect_greu_pagina"] = ton.subiect_greu_pagina_articol
     # Felia 3: intrările de ajutor (doar `activ` + verificate, vezi generator/ajutor.py).
     env.filters["ajutor_pentru"] = lambda a: ajutor.intrari_pentru(a)
     # Codul de judet din date e „CONSTANTA”, „TIMIS”; banda de context din articol are nevoie
@@ -1503,10 +1498,7 @@ def build(articles: list, mod: dict | None = None) -> None:
         # apelant, ca sursa unica de adevar sa fie functia care chiar scrie fisierul.
         # Subiect greu (Felia 1): coperta publica e intotdeauna tipografica, fara
         # fotografie reala -- previzualizarea sociala nu arata o victima.
-        greu = ton.subiect_greu_pagina(
-            a.get("title") or "",
-            a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
-            a.get("category") or "")
+        greu = ton.subiect_greu_pagina_articol(a)
         ok = (not greu and bool(lp) and not lp.get("credit_required")
               and _spend(_use_media(os.path.join(MEDIA_DIR, lp["cover"]), cover_dst)))
         if not ok:
@@ -1746,10 +1738,7 @@ def build(articles: list, mod: dict | None = None) -> None:
             people = []
             # D5: sectiunea „In imagini" e suprimata la subiect greu in sablon;
             # portretele ei nici nu se copiaza (bijectie portrete vs fisiere).
-            greu_a = ton.subiect_greu_pagina(
-                a.get("display_title") or a.get("title") or "",
-                a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
-                a.get("category") or "")
+            greu_a = ton.subiect_greu_pagina_articol(a)
             for e in (() if greu_a else (a.get("entities") or [])):
                 if arhiva and _norm_name(e) == arhiva["key"]:
                     continue   # e deja fotografia de sus a paginii; o a doua copie e zgomot

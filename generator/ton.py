@@ -134,6 +134,16 @@ def subiect_greu_pagina(titlu: str, rezumat: str = "", rubrica: str = "") -> boo
     return bool(_LEXIC_STRICT_M.search(text) or _LEXIC_STRICT_V.search(text))
 
 
+def subiect_greu_pagina_articol(a: dict) -> bool:
+    """`subiect_greu_pagina` pe obiectul articol (titlul afișat, corpul după
+    model, categoria). Un singur loc pentru formula pe câmpuri, ca filtrele
+    Jinja, coperta OG și inscrierea portretelor să nu poată deriva."""
+    return subiect_greu_pagina(
+        a.get("display_title") or a.get("title") or "",
+        a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
+        a.get("category") or "")
+
+
 def violenta_in_titlu(titlu: str) -> list[str]:
     """Metaforele/intensificatorii găsiți în titlu (formele normalizate), în ordinea apariției."""
     return _METAFORE.findall(normalizeaza(titlu))
