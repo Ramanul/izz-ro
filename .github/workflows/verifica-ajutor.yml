@@ -1,0 +1,75 @@
+name: verifica-ajutor
+
+# Felia 3 (14.12.2026): verificarea lunara a intrarilor ACTIVE din
+# content/ajutor.yaml — pagina oficiala raspunde si numarul e inca pe pagina.
+# La esec deschide un issue; nu editeaza singur niciun numar. Continutul si
+# programe le reverifica manual la 6 luni (liniile ONG, trimestrial).
+
+on:
+  schedule:
+    - cron: "17 5 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.11"
+
+      - name: Instaleaza PyYAML
+        run: pip install "PyYAML==6.0.3"
+
+      - name: Verifica intrarile active pe paginile oficiale
+        id: verifica
+        run: |
+          python3 - <<'PY'
+          import re
+          import urllib.request
+          import yaml
+
+          cfg = yaml.safe_load(open("content/ajutor.yaml", encoding="utf-8"))
+          esecuri = []
+          for e in cfg.get("intrari") or []:
+              if e.get("stare") != "activ":
+                  continue
+              url = e.get("url_oficial")
+              if not url:
+                  esecuri.append(f"- `{e['id']}`: stare activ fara url_oficial")
+                  continue
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "izz-ro-verifica-ajutor/1"})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      pagina = r.read(1_000_000).decode("utf-8", errors="replace")
+              except Exception as exc:
+                  esecuri.append(f"- `{e['id']}`: pagina oficiala nu raspunde ({exc}) — {url}")
+                  continue
+              telefon = re.sub(r"\D", "", str(e.get("telefon") or ""))
+              if telefon:
+                  cifre_pagina = re.sub(r"\D", "", re.sub(r"<[^>]+>", " ", pagina))
+                  if telefon not in cifre_pagina:
+                      esecuri.append(f"- `{e['id']}`: numarul {e.get('telefon')} nu mai apare pe pagina oficiala — {url}")
+          if esecuri:
+              with open("ajutor-esecuri.md", "w", encoding="utf-8") as f:
+                  f.write("Verificare lunara a intrarilor de ajutor (Felia 3). Urmatoarele intrari active "
+                          "nu au trecut verificarea automata si trebuie reverificate manual pe sursa oficiala:\n\n")
+                  f.write("\n".join(esecuri) + "\n")
+              print(f"ESECURI: {len(esecuri)}")
+          else:
+              print("Toate intrarile active au trecut verificarea.")
+          PY
+
+      - name: Deschide issue la esecuri
+        if: hashFiles('ajutor-esecuri.md') != ''
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+        run: |
+          gh issue create --title "Verificare ajutor: intrari de reverificat manual" --body-file ajutor-esecuri.md
+          exit 1

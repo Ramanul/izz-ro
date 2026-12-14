@@ -20,7 +20,7 @@ from xml.sax.saxutils import escape as xml_escape
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from slugify import slugify
 
-from . import (config, covers, dossiers, editorial, fetch_deep, geo, guard,
+from . import (ajutor, config, covers, dossiers, editorial, fetch_deep, geo, guard,
                htmlart, memorie, pagefind_index, publication, source_publishers, ton)
 from .select import (_dedup, _dedup_sources, _diversify, _entity_index,
                      _pick_hero, _quality_gate, anunt_oficial_fara_corp, filtru_cautare_rapida,
@@ -259,7 +259,7 @@ def _asset_ver() -> dict:
         _ASSET_VER = {name: _content_ver(os.path.join(STATIC_DIR, name))
                       for name in ("styles.css", "judet.js", "search.js", "theme.js", "fonts.css",
                                    "calc-salariu.js", "site.webmanifest", "pwa.js", "push.js",
-                                   "editorial-updates.js", "ranit.js")}
+                                   "editorial-updates.js", "ranit.js", "copiaza-adresa.js")}
     return _ASSET_VER
 
 
@@ -303,6 +303,15 @@ def _env() -> Environment:
     # Semnul „Subiect greu” (Felia 1): calculat la randare din titlu, nestocat, deterministic.
     env.filters["subiect_greu"] = lambda a: ton.subiect_greu(
         a.get("display_title") or a.get("title") or "", a.get("category") or "")
+    # D1 (hibrid Fable): pagina întreagă — titlul SAU rezumatul cu lexic strict.
+    # Decide nota, fotografia, distribuirea și ajutorul; insigna de pe card
+    # rămâne pe `subiect_greu` (doar titlu).
+    env.filters["subiect_greu_pagina"] = lambda a: ton.subiect_greu_pagina(
+        a.get("display_title") or a.get("title") or "",
+        a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
+        a.get("category") or "")
+    # Felia 3: intrările de ajutor (doar `activ` + verificate, vezi generator/ajutor.py).
+    env.filters["ajutor_pentru"] = lambda a: ajutor.intrari_pentru(a)
     # Codul de judet din date e „CONSTANTA”, „TIMIS”; banda de context din articol are nevoie
     # de forma cu diacritice („Constanța”), din aceeasi sursa ca etichetele de pe coperti.
     env.filters["judet_label"] = geo.eticheta_judet
@@ -1488,7 +1497,10 @@ def build(articles: list, mod: dict | None = None) -> None:
         # apelant, ca sursa unica de adevar sa fie functia care chiar scrie fisierul.
         # Subiect greu (Felia 1): coperta publica e intotdeauna tipografica, fara
         # fotografie reala -- previzualizarea sociala nu arata o victima.
-        greu = ton.subiect_greu(a.get("title") or "", a.get("category") or "")
+        greu = ton.subiect_greu_pagina(
+            a.get("title") or "",
+            a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
+            a.get("category") or "")
         ok = (not greu and bool(lp) and not lp.get("credit_required")
               and _spend(_use_media(os.path.join(MEDIA_DIR, lp["cover"]), cover_dst)))
         if not ok:

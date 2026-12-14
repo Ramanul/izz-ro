@@ -88,3 +88,55 @@ def test_verbele_literale_nu_sunt_metafore():
     assert ton.violenta_in_titlu("Un incendiu a distrus 50 de tone de fân") == []
     assert ton.violenta_in_titlu("Un bărbat a ucis un om") == []
     assert ton.violenta_in_titlu("") == []
+
+
+# --- D1 (Fable, 14.12.2026): greu_pagina = titlu sau corp cu lexic strict ---
+
+def test_pagina_prinde_moartea_doar_din_rezumat():
+    titlu = "Explozie puternică la o fabrică din Serbia"
+    rezumat = "Deflagrația a cuprins uzina. Bilanțul a urcat la 11 morți, iar alte persoane au fost rănite."
+    assert not ton.subiect_greu(titlu, "extern")
+    assert ton.subiect_greu_pagina(titlu, rezumat, "extern")
+
+
+def test_pagina_v_de_corp_fara_cuvinte_de_moarte():
+    rezumat = "Polițiștii au deschis un dosar pentru violență domestică, după ce bărbatul și-a bătut concubina."
+    assert ton.subiect_greu_pagina("Bărbat reținut în urma unui scandal la domiciliu", rezumat, "local")
+
+
+@pytest.mark.parametrize("rezumat", [
+    "Bărbatul a rămas victima unei escrocherii online și a pierdut toți banii.",   # „victima" e exclus
+    "Registrul de decese a fost actualizat de primărie, conform noilor reguli.",   # „decese" nominal, exclus
+    "Testamentul prevede că moștenirea va fi împărțită între cei trei copii.",     # context juridic
+    "Nimeni nu a murit în urma incidentului, a precizat purtătorul de cuvânt.",   # negație verbală
+])
+def test_pagina_nu_declanseaza_pe_fals_pozitivele_masurate(rezumat):
+    assert not ton.subiect_greu_pagina("Anunț oficial al autorităților", rezumat, "local")
+
+
+def test_stratul_v_in_titlu_prinde_violenta_fara_moarte():
+    assert ton.subiect_greu("Copil bătut de educatoare, anchetă deschisă la inspectorat", "local")
+    assert ton.subiect_greu("Campanie împotriva violenței domestice, organizată de primărie", "local")
+    assert ton.subiect_greu("Bărbat trimis în judecată pentru viol asupra a două minore", "local")
+
+
+def test_pagina_pastreaza_titlul_greu_si_fara_rezumat():
+    assert ton.subiect_greu_pagina("Doi tineri au murit într-un accident", "", "local")
+    assert not ton.subiect_greu_pagina("Ședință de consiliu local, buget aprobat", "", "local")
+
+
+def test_audit_corpus_prezenta_marcajelor_doar_din_corp():
+    """Poarta de activare D1: ≥90% din primele 100 de marcaje venite doar din
+    rezumat, etichetate uman (14.12.2026), sunt corecte. Eșantionul integral,
+    cu etichete, trăiește în tests/fixtures/subiect_greu_pagina_audit.json."""
+    import json
+    import pathlib
+
+    f = pathlib.Path(__file__).parent / "fixtures" / "subiect_greu_pagina_audit.json"
+    campioni = json.loads(f.read_text(encoding="utf-8"))
+    assert len(campioni) == 100
+    corecte = sum(
+        1 for c in campioni
+        if ton.subiect_greu_pagina(c["titlu"], c["rezumat"], c["rubrica"]) == c["corect"]
+    )
+    assert corecte >= 90, f"audit D1: doar {corecte}/100 marcaje corecte (prag Fable: 90)"

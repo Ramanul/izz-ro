@@ -42,3 +42,45 @@ def test_garda_chiar_prinde_ce_trebuie():
     for t in ("Contactul Ra, volumul 1", "nivel spiritual", "densitățile", "Liberul Arbitru"):
         assert INTERZISE.search(t), t
     assert not INTERZISE.search("spirit civic, la 100.000 de locuitori")
+
+
+def _articol_iesire(**extra):
+    article = {
+        "category": "general",
+        "slug": "test-garda",
+        "title": "Titlu de test",
+        "display_title": "Titlu de test",
+        "published": "2026-08-19T09:00:00+00:00",
+        "published_human": "19 august 2026, 12:00",
+        "updated_human": "19 august 2026, 14:00",
+        "model": "C",
+        "synthesis": "O sinteză de test bazată pe două surse publice.",
+        "teaser": "",
+        "source_name": "Sursa A",
+        "original_link": "https://example.test/a",
+        "sources": [{"name": "Sursa A", "url": "https://example.test/a"}],
+        "first_source": "Sursa A",
+        "anunt_fara_corp": False,
+        "ai_generat": True,
+        "art_path": None,
+        "art_webp": None,
+        "lead_credit": None,
+    }
+    article.update(extra)
+    return article
+
+
+def test_garda_scaneaza_si_iesirea_construita():
+    """D2 (Fable): garda privește și HTML-ul final randat, nu doar sursele —
+    singurul loc unde o mențiune din repo ar putea ajunge la cititori.
+    Contra-proba: un titlu otrăvit trezește aceeași expresie pe ieșire."""
+    from generator import render
+
+    def randeaza(**extra):
+        return render._env().get_template("article.html").render(**render._base_ctx(
+            "/general/test-garda/", a=_articol_iesire(**extra), active_cat="general",
+            topics=[], people=[], related=[]))
+
+    assert not INTERZISE.search(randeaza())
+    assert INTERZISE.search(randeaza(title="Contactul Ra, volumul 1",
+                                     display_title="Contactul Ra, volumul 1"))
