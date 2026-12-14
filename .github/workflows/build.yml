@@ -86,11 +86,10 @@ jobs:
 
       # Suita rapida (~1 min de la IZZ-0415: fixtura randeaza un esantion de 200 articole)
       # inainte de cheltuirea bugetului AI, ca un cod regresat sa nu consume 40 de apeluri
-      # si sa nu comite stare deasupra unui defect. RAPORT-ONLY la aterizare: content job-ul
-      # e pulsul site-ului, iar un test fragil ar ingheta publicarea tăcut — comutatorul
-      # (scoaterea `continue-on-error`) se aplica dupa o saptamana de rulari verzi.
-      - name: Suita de teste (raport-only, IZZ-0415)
-        continue-on-error: true
+      # si sa nu comite stare deasupra unui defect. BLOCANTA din 14.12.2026 (audit Fable,
+      # PR #624): CI verde 4/4 rulari zilnice (10-13.12) + pytest verde pe PR; o rosie aici
+      # opreste rularea asta inainte de orice cheltuiala AI, cadenta reincearca ora urmatoare.
+      - name: Suita de teste (blocanta, IZZ-0415)
         run: python -m pytest -q
 
       - name: Chromium pentru imagini (best-effort)
