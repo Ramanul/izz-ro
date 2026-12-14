@@ -82,7 +82,7 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r requirements-dev.txt
 
       # Suita rapida (~1 min de la IZZ-0415: fixtura randeaza un esantion de 200 articole)
       # inainte de cheltuirea bugetului AI, ca un cod regresat sa nu consume 40 de apeluri
