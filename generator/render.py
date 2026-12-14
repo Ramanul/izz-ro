@@ -199,6 +199,12 @@ def _foto_arhiva(a: dict, portraits: dict, ents: dict) -> dict | None:
     fotografiile lead. Aici creditul complet e mereu langa poza, deci ambele sunt permise
     (`content/legal/images.md`). Orice alta licenta -> None.
     """
+    # D5: la subiect greu pagina nu arata fotografia de arhiva (templates/
+    # article.html o suprima) — nici nu o copiem in output (bijectie portrete).
+    if ton.subiect_greu_pagina(a.get("display_title") or a.get("title") or "",
+                               a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
+                               a.get("category") or ""):
+        return None
     ales = htmlart.subiect_titlu(a, portraits)
     if not ales:
         return None
@@ -1738,7 +1744,13 @@ def build(articles: list, mod: dict | None = None) -> None:
             arhiva = None if (a.get("photo_path") or a.get("art_path")) \
                 else _foto_arhiva(a, portraits, ents)
             people = []
-            for e in (a.get("entities") or []):
+            # D5: sectiunea „In imagini" e suprimata la subiect greu in sablon;
+            # portretele ei nici nu se copiaza (bijectie portrete vs fisiere).
+            greu_a = ton.subiect_greu_pagina(
+                a.get("display_title") or a.get("title") or "",
+                a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
+                a.get("category") or "")
+            for e in (() if greu_a else (a.get("entities") or [])):
                 if arhiva and _norm_name(e) == arhiva["key"]:
                     continue   # e deja fotografia de sus a paginii; o a doua copie e zgomot
                 # „In imagini" arata oamenii din stire, nu omonimii lor: entitatea AI
