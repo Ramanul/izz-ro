@@ -1486,10 +1486,13 @@ def build(articles: list, mod: dict | None = None) -> None:
         # IZZ-0249: o poza cu credit obligatoriu (CC BY/CC BY-SA) NU poate deveni og:image --
         # acolo nu exista loc pentru legenda ceruta de licenta. Garda e aici, nu doar la
         # apelant, ca sursa unica de adevar sa fie functia care chiar scrie fisierul.
-        ok = (bool(lp) and not lp.get("credit_required")
+        # Subiect greu (Felia 1): coperta publica e intotdeauna tipografica, fara
+        # fotografie reala -- previzualizarea sociala nu arata o victima.
+        greu = ton.subiect_greu(a.get("title") or "", a.get("category") or "")
+        ok = (not greu and bool(lp) and not lp.get("credit_required")
               and _spend(_use_media(os.path.join(MEDIA_DIR, lp["cover"]), cover_dst)))
         if not ok:
-            ok = _spend((not a.get("correction") and _use_media(os.path.join(MEDIA_DIR, f"{aid}.c.jpg"), cover_dst))
+            ok = _spend((not greu and not a.get("correction") and _use_media(os.path.join(MEDIA_DIR, f"{aid}.c.jpg"), cover_dst))
                         or covers.generate(a, cover_dst))
         if ok:
             a["cover_url"] = (f"{config.SITE['url']}/{a['category']}/{a['slug']}/cover.jpg"
@@ -3052,7 +3055,7 @@ def _feed_xml(articles: list, title: str, link: str, description: str,
             f"      <guid>{xml_escape(alink)}</guid>\n"
             + (f"      <pubDate>{xml_escape(pub)}</pubDate>\n" if pub else "")
             + extra
-            + f"      <description>{xml_escape(body or '')}</description>\n"
+            + f"      <description>{xml_escape(('Rezumat generat automat de IZZ.ro. ' if a.get('model') in ('B', 'C') else '') + (body or ''))}</description>\n"
             "    </item>")
     # `atom:link rel="self"` = adresa canonica a FEEDULUI (nu a paginii din `<link>`). O cer
     # validatoarele RSS si o folosesc agregatoarele ca sa recunoasca acelasi flux mutat sau

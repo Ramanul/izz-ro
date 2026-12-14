@@ -156,6 +156,17 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
 
+      # Felia 5 minima: jurnalul per-apel AI (generator/jurnal_ai.py) e materia
+      # prima pentru pragurile de oprire; fara artefact dispare cu runner-ul.
+      - name: Salveaza jurnalul AI (Felia 5)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jurnal-ai-${{ github.run_id }}
+          path: data/jurnal_ai.jsonl
+          retention-days: 30
+          if-no-files-found: ignore
+
       - name: Genereaza imagini per-articol (HTML/Chromium, best-effort)
         continue-on-error: true
         env:

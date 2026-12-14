@@ -23,7 +23,7 @@ INTERZISE = re.compile(
 
 
 def _fisiere():
-    for pattern in ("content/**/*.md", "templates/**/*.html", "static/*.js"):
+    for pattern in ("content/**/*.md", "templates/**/*.html", "static/*.js", "infra/*.js"):
         yield from ROOT.glob(pattern)
 
 

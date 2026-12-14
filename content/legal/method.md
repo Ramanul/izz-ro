@@ -56,7 +56,7 @@ Pagina [Principii](/principii/) explică de ce există IZZ.ro. Aceasta arată **
 
 **Regulă adoptată:** tot ce e generat automat se marchează; nimic generat nu se prezintă ca „verificat de om" dacă nu este.
 
-**Ce face site-ul:** articolele poartă marcaj explicit de generare automată în pagină și în metadate. Înainte de publicare, un filtru automat blochează textele în care modelul introduce citate sau cifre absente din sursă, iar un set de verificări automate respinge titlurile corupte sau trunchiate.
+**Ce face site-ul:** articolele poartă marcaj explicit de generare automată în pagină și în metadate. Înainte de publicare, un filtru automat blochează textele în care modelul introduce citate sau cifre absente din sursă, iar un set de verificări automate respinge titlurile corupte sau trunchiate. Bugetul implicit de apeluri AI este de 40 pe rulare pentru fiecare furnizor AI configurat, stabilit în configurația de publicare.
 
 **Unde verifici:** marcajul de sub orice sinteză, apoi istoricul intervențiilor pe [/legal/corrections/](/legal/corrections/).
 
