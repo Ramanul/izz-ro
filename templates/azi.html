@@ -9,13 +9,13 @@
 </nav>
 <section class="briefing-azi" aria-labelledby="azi-title">
   <h1 class="section-title" id="azi-title">Ce s-a întâmplat azi</h1>
-  <p class="section-intro">Doar titluri deja publicate, linkul către știre și câte surse stau în spate. Nu e un rezumat nou și nu e un e-mail: pagina se reface la fiecare publicare.</p>
+  <p class="section-intro">Doar titluri deja publicate, linkul către știre și câte surse stau în spate. Nu e un rezumat nou și nu e un e-mail: pagina se reface la fiecare publicare. Titlurile sunt generate automat, din sursele arătate pe pagina fiecărei știri.</p>
   {% if items %}
   <ol>
     {% for a in items %}
     <li>
       <a href="{{ base }}/{{ a.category }}/{{ a.slug }}/">{{ a.title }}</a>
-      <span>{{ a.category | cat_label }} · {{ a.n_surse }} {{ 'sursă' if a.n_surse == 1 else 'surse' }}</span>
+      <span>{{ a.category | cat_label }} · {{ a.n_surse }} {{ 'sursă' if a.n_surse == 1 else 'surse' }}{% if a.surse %} · {{ a.surse | join(', ') }}{% endif %}</span>
     </li>
     {% endfor %}
   </ol>

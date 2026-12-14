@@ -88,6 +88,7 @@
     {% if a.updated_human %}<span class="article-updated">Actualizat: {{ a.updated_human }}</span>{% endif %}
     {% if a.ai_generat %}<span class="ai-mark"><img src="{{ base }}/static/icons/ai-generated.svg" alt="" width="18" height="18"><a href="{{ base }}/legal/method/">Titlu și rezumat sintetizate automat</a></span>{% endif %}
   </div>
+  <p class="articol-sesizari"><a href="{{ base }}/legal/corrections/">Corecții</a> · <a href="{{ base }}/legal/ranit/?url={{ (site.url ~ '/' ~ a.category ~ '/' ~ a.slug ~ '/') | urlencode }}">M-a rănit</a> · <a href="mailto:contact@izz.ro?subject=Raport%20eroare%20IZZ.ro&amp;body=Pagina%3A%20%0A%0ACe%20trebuie%20corectat%3A%0A%0ASursa%20sau%20contextul%20relevant%3A">Raportează o eroare</a></p>
 
   {#- Banda de context: unde se intampla si despre ce e vorba, inainte de corp. Cine ajunge
       pe articol dintr-un link nu stia pana acum decat categoria, scrisa deasupra titlului;

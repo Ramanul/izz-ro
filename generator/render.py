@@ -1543,8 +1543,9 @@ def build(articles: list, mod: dict | None = None) -> None:
             if (lp.get("webp")
                     and _spend(_use_media(os.path.join(MEDIA_DIR, lp["webp"]), webp_dst))):
                 a["art_webp"] = f"/{a['category']}/{a['slug']}/art.webp?v={_content_ver(webp_dst)}"
-            if lp.get("kind") == "locality":
-                a["art_credit"] = lp
+            # Creditul se afiseaza mereu cand exista metadate (inclusiv PD/CC0):
+            # pagina de articol il arata oricum; cardul nu ascunde provenienta.
+            a["art_credit"] = lp
         elif config.ARTICLE_IMAGE_FILES and a.get("event_chart") and not a.get("correction"):
             # Imagine DIN DATE (harta epicentrului, graficul meteo): nu e decor derivat din
             # seed, e continut, deci nu se poate desena din `art_style`. Ramane fisier cat
@@ -2078,7 +2079,10 @@ def _ataseaza_legaturi(articole: list) -> None:
     for a in articole:
         if not isinstance(a, dict):
             continue
-        a["judet"] = a.get("editorial_county") or geo.judet_sursa(a.get("source")) or ""
+        # Pastila Context arata judetul EVENIMENTULUI, nu al sursei: pentru o
+        # stire internationala reluata de presa locala, judetul sursei (ex. Dolj
+        # pentru o explozie in Serbia) e o eticheta falsa de loc.
+        a["judet"] = a.get("editorial_county") or ""
         a["ghid"] = _ghid_pentru(a, index)
         # Source headlines may repeat the very statement that was corrected.
         a["timeline"] = None if a.get("correction") or a.get("moderation_note") else _timeline(a)
@@ -2130,6 +2134,10 @@ def _render_azi(env: Environment, articole: list) -> None:
             "category": a.get("category"),
             "slug": a.get("slug"),
             "n_surse": _nr_surse(a),
+            "surse": ([s.get("name") for s in (a.get("sources") or [])
+                       if isinstance(s, dict) and s.get("name")][:2]
+                      if a.get("model") == "C" and a.get("sources")
+                      else ([a.get("source_name")] if a.get("source_name") else [])),
             "published": a.get("published") or "",
         })
     _write(os.path.join(OUT_DIR, "azi", "index.html"),
@@ -2883,6 +2891,11 @@ def _write_headers() -> None:
     for _dir in ("script-src", "connect-src", "frame-src"):
         _val = csp_ranit.split(f"{_dir} ", 1)[1].split(";", 1)[0]
         assert gazda_turnstile in _val, f"csp_ranit lipseste {gazda_turnstile} in {_dir}"
+    # /cauta/ ruleaza Pagefind: compilarea modulului WASM cere 'wasm-unsafe-eval'
+    # in script-src, altfel cautarea cade tacut pe modul simplificat (doar titluri).
+    # Exceptia sta doar pe calea /cauta/, ca la /legal/ranit/ mai sus.
+    csp_cauta = csp.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", 1)
+    assert "'wasm-unsafe-eval'" in csp_cauta.split("script-src ", 1)[1].split(";", 1)[0]
     _write(os.path.join(OUT_DIR, "_headers"),
            "/*\n"
            f"  Content-Security-Policy: {csp}\n"
@@ -2893,6 +2906,8 @@ def _write_headers() -> None:
            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n"
            "/legal/ranit/*\n  ! Content-Security-Policy\n"
            f"  Content-Security-Policy: {csp_ranit}\n"
+           "/cauta/*\n  ! Content-Security-Policy\n"
+           f"  Content-Security-Policy: {csp_cauta}\n"
            "/static/*\n  Cache-Control: public, max-age=2592000, immutable\n"
            # Service workerul e singurul fisier pe care browserul il reciteste SINGUR, la
            # fiecare navigare, ca sa vada daca s-a schimbat. Servit cu cache lung, un SW
@@ -2927,9 +2942,9 @@ def _write_headers() -> None:
            "/search-index.json\n  ! Cache-Control\n"
            "  Cache-Control: public, max-age=0, must-revalidate\n"
            "/favicon.svg\n  Cache-Control: public, max-age=2592000\n"
-           "/*.jpg\n  Cache-Control: public, max-age=86400\n"
-           "/*.png\n  Cache-Control: public, max-age=86400\n"
-           "/*.webp\n  Cache-Control: public, max-age=86400\n"
+           "/*.jpg\n  Cache-Control: public, max-age=2592000\n"
+           "/*.png\n  Cache-Control: public, max-age=2592000\n"
+           "/*.webp\n  Cache-Control: public, max-age=2592000\n"
            "/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"
            "/*/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"
            "/*/*/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"

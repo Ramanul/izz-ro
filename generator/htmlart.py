@@ -1012,10 +1012,13 @@ def _portrete_toate() -> dict[str, dict]:
                     rec = {"img": img, "name": (v.get("name") or k).strip(),
                            "taiere": (incadrare.get(img) or {}).get("taiere"),
                            "credit_required": not _CREDIT_FREE_RE.match(lic)}
-                    if rec["credit_required"]:
-                        page = url_https(v.get("page"))
-                        if not page:
-                            continue   # fara pagina-sursa https creditul ar fi incomplet sau nesigur
+                    page = url_https(v.get("page"))
+                    if rec["credit_required"] and not page:
+                        continue   # fara pagina-sursa https creditul ar fi incomplet sau nesigur
+                    if page:
+                        # Creditul se ataseaza si portretelor PD/CC0: cardul il
+                        # arata mereu cand exista metadate, ca provenienta sa nu
+                        # dispara doar pentru ca licenta nu o cere (audit vizual V7).
                         rec["credit"] = {"artist": (v.get("artist") or "").strip(), "page": page,
                                          "license": lic, "license_url": license_url_cc(lic)}
                     out[k] = rec

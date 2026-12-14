@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Caută — {{ site.name }}{% endblock %}
 {% block description %}Caută în știrile {{ site.name }} — {{ site.tagline }}.{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
 {% block content %}
 {# `data-pagefind` / `data-index` duc la indexul generat la build (generator/pagefind_index.py)
    si la mapa de rezultate. Atribute, nu cai fixe in search.js: pe preview-urile cu SITE_BASE
@@ -14,6 +15,7 @@
   <form id="search-form" role="search">
     <label class="visually-hidden" for="q">Termen de căutare</label>
     <input id="q" type="search" placeholder="ex.: buget, inundații, Wimbledon…" autocomplete="off" autofocus>
+    <button type="submit" class="search-submit">Caută</button>
     <div class="search-controls">
       <label class="search-filter-label" for="search-category">Categorie</label>
       <select id="search-category" class="search-filter">
