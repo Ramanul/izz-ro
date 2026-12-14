@@ -20,7 +20,7 @@ from xml.sax.saxutils import escape as xml_escape
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from slugify import slugify
 
-from . import (config, covers, dossiers, editorial, fetch_deep, geo, guard,
+from . import (ajutor, config, covers, dossiers, editorial, fetch_deep, geo, guard,
                htmlart, memorie, pagefind_index, publication, source_publishers, ton)
 from .select import (_dedup, _dedup_sources, _diversify, _entity_index,
                      _pick_hero, _quality_gate, anunt_oficial_fara_corp, filtru_cautare_rapida,
@@ -199,6 +199,10 @@ def _foto_arhiva(a: dict, portraits: dict, ents: dict) -> dict | None:
     fotografiile lead. Aici creditul complet e mereu langa poza, deci ambele sunt permise
     (`content/legal/images.md`). Orice alta licenta -> None.
     """
+    # D5: la subiect greu pagina nu arata fotografia de arhiva (templates/
+    # article.html o suprima) — nici nu o copiem in output (bijectie portrete).
+    if ton.subiect_greu_pagina_articol(a):
+        return None
     ales = htmlart.subiect_titlu(a, portraits)
     if not ales:
         return None
@@ -259,7 +263,7 @@ def _asset_ver() -> dict:
         _ASSET_VER = {name: _content_ver(os.path.join(STATIC_DIR, name))
                       for name in ("styles.css", "judet.js", "search.js", "theme.js", "fonts.css",
                                    "calc-salariu.js", "site.webmanifest", "pwa.js", "push.js",
-                                   "editorial-updates.js", "ranit.js")}
+                                   "editorial-updates.js", "ranit.js", "copiaza-adresa.js")}
     return _ASSET_VER
 
 
@@ -303,6 +307,12 @@ def _env() -> Environment:
     # Semnul „Subiect greu” (Felia 1): calculat la randare din titlu, nestocat, deterministic.
     env.filters["subiect_greu"] = lambda a: ton.subiect_greu(
         a.get("display_title") or a.get("title") or "", a.get("category") or "")
+    # D1 (hibrid Fable): pagina întreagă — titlul SAU rezumatul cu lexic strict.
+    # Decide nota, fotografia, distribuirea și ajutorul; insigna de pe card
+    # rămâne pe `subiect_greu` (doar titlu).
+    env.filters["subiect_greu_pagina"] = ton.subiect_greu_pagina_articol
+    # Felia 3: intrările de ajutor (doar `activ` + verificate, vezi generator/ajutor.py).
+    env.filters["ajutor_pentru"] = lambda a: ajutor.intrari_pentru(a)
     # Codul de judet din date e „CONSTANTA”, „TIMIS”; banda de context din articol are nevoie
     # de forma cu diacritice („Constanța”), din aceeasi sursa ca etichetele de pe coperti.
     env.filters["judet_label"] = geo.eticheta_judet
@@ -1486,10 +1496,13 @@ def build(articles: list, mod: dict | None = None) -> None:
         # IZZ-0249: o poza cu credit obligatoriu (CC BY/CC BY-SA) NU poate deveni og:image --
         # acolo nu exista loc pentru legenda ceruta de licenta. Garda e aici, nu doar la
         # apelant, ca sursa unica de adevar sa fie functia care chiar scrie fisierul.
-        ok = (bool(lp) and not lp.get("credit_required")
+        # Subiect greu (Felia 1): coperta publica e intotdeauna tipografica, fara
+        # fotografie reala -- previzualizarea sociala nu arata o victima.
+        greu = ton.subiect_greu_pagina_articol(a)
+        ok = (not greu and bool(lp) and not lp.get("credit_required")
               and _spend(_use_media(os.path.join(MEDIA_DIR, lp["cover"]), cover_dst)))
         if not ok:
-            ok = _spend((not a.get("correction") and _use_media(os.path.join(MEDIA_DIR, f"{aid}.c.jpg"), cover_dst))
+            ok = _spend((not greu and not a.get("correction") and _use_media(os.path.join(MEDIA_DIR, f"{aid}.c.jpg"), cover_dst))
                         or covers.generate(a, cover_dst))
         if ok:
             a["cover_url"] = (f"{config.SITE['url']}/{a['category']}/{a['slug']}/cover.jpg"
@@ -1540,8 +1553,9 @@ def build(articles: list, mod: dict | None = None) -> None:
             if (lp.get("webp")
                     and _spend(_use_media(os.path.join(MEDIA_DIR, lp["webp"]), webp_dst))):
                 a["art_webp"] = f"/{a['category']}/{a['slug']}/art.webp?v={_content_ver(webp_dst)}"
-            if lp.get("kind") == "locality":
-                a["art_credit"] = lp
+            # Creditul se afiseaza mereu cand exista metadate (inclusiv PD/CC0):
+            # pagina de articol il arata oricum; cardul nu ascunde provenienta.
+            a["art_credit"] = lp
         elif config.ARTICLE_IMAGE_FILES and a.get("event_chart") and not a.get("correction"):
             # Imagine DIN DATE (harta epicentrului, graficul meteo): nu e decor derivat din
             # seed, e continut, deci nu se poate desena din `art_style`. Ramane fisier cat
@@ -1722,7 +1736,10 @@ def build(articles: list, mod: dict | None = None) -> None:
             arhiva = None if (a.get("photo_path") or a.get("art_path")) \
                 else _foto_arhiva(a, portraits, ents)
             people = []
-            for e in (a.get("entities") or []):
+            # D5: sectiunea „In imagini" e suprimata la subiect greu in sablon;
+            # portretele ei nici nu se copiaza (bijectie portrete vs fisiere).
+            greu_a = ton.subiect_greu_pagina_articol(a)
+            for e in (() if greu_a else (a.get("entities") or [])):
                 if arhiva and _norm_name(e) == arhiva["key"]:
                     continue   # e deja fotografia de sus a paginii; o a doua copie e zgomot
                 # „In imagini" arata oamenii din stire, nu omonimii lor: entitatea AI
@@ -2075,7 +2092,10 @@ def _ataseaza_legaturi(articole: list) -> None:
     for a in articole:
         if not isinstance(a, dict):
             continue
-        a["judet"] = a.get("editorial_county") or geo.judet_sursa(a.get("source")) or ""
+        # Pastila Context arata judetul EVENIMENTULUI, nu al sursei: pentru o
+        # stire internationala reluata de presa locala, judetul sursei (ex. Dolj
+        # pentru o explozie in Serbia) e o eticheta falsa de loc.
+        a["judet"] = a.get("editorial_county") or ""
         a["ghid"] = _ghid_pentru(a, index)
         # Source headlines may repeat the very statement that was corrected.
         a["timeline"] = None if a.get("correction") or a.get("moderation_note") else _timeline(a)
@@ -2127,6 +2147,10 @@ def _render_azi(env: Environment, articole: list) -> None:
             "category": a.get("category"),
             "slug": a.get("slug"),
             "n_surse": _nr_surse(a),
+            "surse": ([s.get("name") for s in (a.get("sources") or [])
+                       if isinstance(s, dict) and s.get("name")][:2]
+                      if a.get("model") == "C" and a.get("sources")
+                      else ([a.get("source_name")] if a.get("source_name") else [])),
             "published": a.get("published") or "",
         })
     _write(os.path.join(OUT_DIR, "azi", "index.html"),
@@ -2880,6 +2904,11 @@ def _write_headers() -> None:
     for _dir in ("script-src", "connect-src", "frame-src"):
         _val = csp_ranit.split(f"{_dir} ", 1)[1].split(";", 1)[0]
         assert gazda_turnstile in _val, f"csp_ranit lipseste {gazda_turnstile} in {_dir}"
+    # /cauta/ ruleaza Pagefind: compilarea modulului WASM cere 'wasm-unsafe-eval'
+    # in script-src, altfel cautarea cade tacut pe modul simplificat (doar titluri).
+    # Exceptia sta doar pe calea /cauta/, ca la /legal/ranit/ mai sus.
+    csp_cauta = csp.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", 1)
+    assert "'wasm-unsafe-eval'" in csp_cauta.split("script-src ", 1)[1].split(";", 1)[0]
     _write(os.path.join(OUT_DIR, "_headers"),
            "/*\n"
            f"  Content-Security-Policy: {csp}\n"
@@ -2890,6 +2919,8 @@ def _write_headers() -> None:
            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n"
            "/legal/ranit/*\n  ! Content-Security-Policy\n"
            f"  Content-Security-Policy: {csp_ranit}\n"
+           "/cauta/*\n  ! Content-Security-Policy\n"
+           f"  Content-Security-Policy: {csp_cauta}\n"
            "/static/*\n  Cache-Control: public, max-age=2592000, immutable\n"
            # Service workerul e singurul fisier pe care browserul il reciteste SINGUR, la
            # fiecare navigare, ca sa vada daca s-a schimbat. Servit cu cache lung, un SW
@@ -2924,9 +2955,9 @@ def _write_headers() -> None:
            "/search-index.json\n  ! Cache-Control\n"
            "  Cache-Control: public, max-age=0, must-revalidate\n"
            "/favicon.svg\n  Cache-Control: public, max-age=2592000\n"
-           "/*.jpg\n  Cache-Control: public, max-age=86400\n"
-           "/*.png\n  Cache-Control: public, max-age=86400\n"
-           "/*.webp\n  Cache-Control: public, max-age=86400\n"
+           "/*.jpg\n  Cache-Control: public, max-age=2592000\n"
+           "/*.png\n  Cache-Control: public, max-age=2592000\n"
+           "/*.webp\n  Cache-Control: public, max-age=2592000\n"
            "/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"
            "/*/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"
            "/*/*/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"
@@ -3052,7 +3083,7 @@ def _feed_xml(articles: list, title: str, link: str, description: str,
             f"      <guid>{xml_escape(alink)}</guid>\n"
             + (f"      <pubDate>{xml_escape(pub)}</pubDate>\n" if pub else "")
             + extra
-            + f"      <description>{xml_escape(body or '')}</description>\n"
+            + f"      <description>{xml_escape(('Rezumat generat automat de IZZ.ro. ' if a.get('model') in ('B', 'C') else '') + (body or ''))}</description>\n"
             "    </item>")
     # `atom:link rel="self"` = adresa canonica a FEEDULUI (nu a paginii din `<link>`). O cer
     # validatoarele RSS si o folosesc agregatoarele ca sa recunoasca acelasi flux mutat sau

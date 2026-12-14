@@ -5,7 +5,7 @@
 IZZ.ro („noi") respectă confidențialitatea vizitatorilor. Această politică explică ce date prelucrăm, în ce scop și ce drepturi ai, în conformitate cu Regulamentul (UE) 2016/679 (**GDPR**) și **Legea nr. 190/2018**.
 
 ## Operator de date
-Operatorul site-ului IZZ.ro este o **persoană fizică** din **România**, identificată prin inițialele **S.A.N.** Pentru orice solicitare privind datele tale — inclusiv datele complete de identificare ale operatorului, furnizate la cerere — scrie la **contact@izz.ro**.
+Operatorul site-ului IZZ.ro este o **persoană fizică** din **România**, identificată pe pagina [Despre](/despre/). Pentru orice solicitare privind datele tale scrie la [contact@izz.ro](mailto:contact@izz.ro).
 
 ## Ce date prelucrăm
 

@@ -65,9 +65,11 @@
      push.js asteapta inregistrarea prin `serviceWorker.ready`. #}
   <script defer src="{{ base }}/static/pwa.js?v={{ asset_ver['pwa.js'] }}"></script>
   <script defer src="{{ base }}/static/editorial-updates.js?v={{ asset_ver['editorial-updates.js'] }}"></script>
+  <script defer src="{{ base }}/static/copiaza-adresa.js?v={{ asset_ver['copiaza-adresa.js'] }}"></script>
   <script defer src="{{ base }}/static/push.js?v={{ asset_ver['push.js'] }}"></script>
 </head>
 <body{% block body_attrs %}{% endblock %}>
+  <a class="skip-link" href="#continut">Sari la conținut</a>
   <div class="site-header-group">
   <header class="site-header">
     <a class="brand" href="{{ base }}/">
@@ -116,7 +118,7 @@
     {% if zi %}<span class="day-numbers">{% if zi.relatari and zi.relatari > zi.stiri %}<b>{{ zi.relatari }}</b> {{ zi.relatari | de_ro }}articole → {% endif %}<b>{{ zi.stiri }}</b> {{ zi.stiri | de_ro }}{{ 'subiecte' if zi.relatari and zi.relatari > zi.stiri else 'știri' }} · <b>{{ zi.surse }}</b> {{ zi.surse | de_ro }}surse · <b>{{ zi.judete }}</b> {{ zi.judete | de_ro }}județe în ultimele 24 de ore</span>{% endif %}
   </p>
 
-  <main>
+  <main id="continut">
     <div id="editorial-copy-status" class="notice" role="status" hidden></div>
     {% block content %}{% endblock %}
   </main>
