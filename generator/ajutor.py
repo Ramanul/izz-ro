@@ -43,7 +43,15 @@ def _incarca() -> dict:
 
 
 def _re(phrase: str) -> re.Pattern:
-    return re.compile(r"\b" + re.escape(ton.normalizeaza(phrase)) + r"\b")
+    # Flexiune romaneasca la final de cuvant: forma definita/genensiva trebuie
+    # sa se potriveasca pe cuvantul de baza (sinucidere -> sinuciderea,
+    # depresie -> depresia/depresiei). Fara asta, titlurile reale cu forme
+    # definite scapau nedetectate (verificat live, 15.12.2026).
+    p = ton.normalizeaza(phrase)
+    suffix = r"(?:ea|e|a|ei|ele|elor|i|ul|ului)?"
+    if len(p) >= 4 and p[-1] in "ea":
+        return re.compile(r"\b" + re.escape(p[:-1]) + suffix + r"\b")
+    return re.compile(r"\b" + re.escape(p) + suffix + r"\b")
 
 
 def _contine(text_normalizat: str, fraze) -> bool:
