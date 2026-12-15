@@ -81,7 +81,7 @@ def test_initiale_si_varianta_fara_diacritice():
 def test_zero_hit_in_html_randat():
     a = _art("Ion Popescu", "Bărbat reținut pentru agresiune în Cluj",
              "Ion Popescu a fost reținut de polițiști după incident.",
-             slug="test-anonimizare", source_name="Sursa A",
+             slug="ion-popescu-retinut-pentru-agresiune-in-cluj", source_name="Sursa A",
              original_link="https://example.test/a", published_human="1 decembrie 2026",
              sources=[{"name": "Sursa A", "url": "https://example.test/a"}],
              first_source="Sursa A", anunt_fara_corp=False, ai_generat=False,
@@ -93,3 +93,7 @@ def test_zero_hit_in_html_randat():
         topics=[], people=[], related=[]))
     assert "Popescu" not in html
     assert "I. P." in html
+    # Slug-ul (drumul URL-ului, deci sitemap si feed, care deriva din el)
+    # nu contine numele integral la articolele anonimizate.
+    assert "popescu" not in p["slug"]
+    assert p["slug"] == "i-p-retinut-pentru-agresiune-in-cluj"

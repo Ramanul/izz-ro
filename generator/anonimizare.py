@@ -180,5 +180,19 @@ def pregateste_articol(a: dict, idx: dict) -> dict:
     if copie.get("entities"):
         harta = {n.casefold(): _initiale(n) for n in nume}
         copie["entities"] = [harta.get(str(e).casefold(), e) for e in copie["entities"]]
+    # Slug-ul e suprafata publica cu nume (drumul URL-ului, sitemap, feed):
+    # inlocuim secventa de tokenuri a numelui cu initialele ei (tranșa 1;
+    # tier-urile de slug la 90 zile sunt tranșa 2, revizia juristului (v)).
+    slug = copie.get("slug")
+    if isinstance(slug, str) and slug:
+        tokeni = slug.split("-")
+        for n in sorted(nume, key=len, reverse=True):
+            sir_nume = ton.normalizeaza(n).split()
+            sir_initiale = [p[0].lower() for p in re.split(r"[\s\-]+", n.strip()) if p]
+            for i in range(len(tokeni) - len(sir_nume) + 1):
+                if tokeni[i:i + len(sir_nume)] == sir_nume:
+                    tokeni[i:i + len(sir_nume)] = sir_initiale
+                    break
+        copie["slug"] = "-".join(tokeni)
     copie["_anonimizat_privat"] = True
     return copie
