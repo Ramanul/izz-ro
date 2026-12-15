@@ -33,10 +33,13 @@ def test_persoana_privata_in_context_penal_se_anonimizeaza():
 
 
 def test_public_prin_frecventa_fara_semnale():
+    # Idx construit pe productie include SI articolul curent (revizia seq 7560
+    # obs. (a)); contextul penal vine din „anchetata/dosar penal", fara semnal
+    # sensibil (fara arest/retinut/acuzat in titlu sau teaser).
     seria = _serie("Maria Ionescu")
-    idx = anonimizare.index_persoane(seria)
-    a = _art("Maria Ionescu", "Maria Ionescu a fost reținută pentru mărturie falsă",
-             "Maria Ionescu este cercetată de procurori în dosar penal.")
+    a = _art("Maria Ionescu", "Maria Ionescu, anchetată în dosar penal pentru furt",
+             "Maria Ionescu este anchetată de procurori.")
+    idx = anonimizare.index_persoane(seria + [a])
     p = anonimizare.pregateste_articol(a, idx)
     assert "_anonimizat_privat" not in p
     assert "Maria Ionescu" in p["title"]
@@ -44,18 +47,25 @@ def test_public_prin_frecventa_fara_semnale():
 
 def test_semnal_sensibil_in_seria_calificanta_taie_publicul():
     seria = _serie("Maria Ionescu", sensibil=True)
-    idx = anonimizare.index_persoane(seria)
-    a = _art("Maria Ionescu", "Maria Ionescu a fost reținută pentru mărturie falsă",
-             "Maria Ionescu este cercetată de procurori în dosar penal.")
+    a = _art("Maria Ionescu", "Maria Ionescu, anchetată în dosar penal pentru furt",
+             "Maria Ionescu este anchetată de procurori.")
+    idx = anonimizare.index_persoane(seria + [a])
     p = anonimizare.pregateste_articol(a, idx)
     assert p.get("_anonimizat_privat") is True
 
 
 def test_rol_public_trece_dar_minorul_taie_tot():
     idx = anonimizare.index_persoane([])
-    a_primar = _art("Ion Popescu", "Primarul Ion Popescu, reținut pentru corupție",
-                    "Ion Popescu este cercetat de DNA.")
-    assert "_anonimizat_privat" not in anonimizare.pregateste_articol(a_primar, idx)
+    # Revizia seq 7560 pct. 1: rolul public NU trece peste semnalul sensibil
+    # obisnuit (retinut) — primarul retinut ramane privat si e anonimizat.
+    a_primar_retinut = _art("Ion Popescu", "Primarul Ion Popescu, reținut pentru corupție",
+                            "Ion Popescu este cercetat de DNA.")
+    assert anonimizare.pregateste_articol(a_primar_retinut, idx).get("_anonimizat_privat") is True
+    # Cazul pozitiv separat: primar in context penal fara niciun semnal
+    # sensibil (anchetat pentru furt) ramane public, cu numele integral.
+    a_primar_neutru = _art("Ion Popescu", "Primarul Ion Popescu, anchetat în dosar penal pentru furt",
+                           "Ion Popescu este anchetat de procurori.")
+    assert "_anonimizat_privat" not in anonimizare.pregateste_articol(a_primar_neutru, idx)
     a_minor = _art("Ion Popescu", "Primarul Ion Popescu, anchetat după ce un minor a fost rănit",
                    "Ion Popescu apare în anchetă.")
     assert anonimizare.pregateste_articol(a_minor, idx).get("_anonimizat_privat") is True
@@ -97,3 +107,8 @@ def test_zero_hit_in_html_randat():
     # nu contine numele integral la articolele anonimizate.
     assert "popescu" not in p["slug"]
     assert p["slug"] == "i-p-retinut-pentru-agresiune-in-cluj"
+    # Sitemap si feed-urile deriva din slug + titlu (render.py le construieste
+    # din aceleasi copii pregatite): suprafetele lor sunt curate prin slug.
+    cale_sitemap = f"https://izz.ro/local/{p['slug']}/"
+    assert "popescu" not in cale_sitemap
+    assert "Popescu" not in p["title"]  # titlul de item in feed

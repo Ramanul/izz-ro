@@ -10,9 +10,12 @@ Principii (revizia juristului, seq 7466):
 - Anonimizarea e post-procesare la randare (nu prompt): aceleași suprafețe
   publice (titlu, rezumat, meta, feed, index) primesc textul anonimizat pentru
   că mutația se face pe copia articolului înainte de orice șablon. Originalul
-  din stare rămâne neatins. Reziduu declarat: variantele de nume în afara
+  din stare rămâne neatins. Reziduuri declarate: variantele de nume în afara
   formei complete (doar numele de familie, diminutive, co-referințe) nu sunt
-  înlocuite în tranșa 1; slug-ul rămâne neschimbat (tranșa 2).
+  înlocuite în tranșa 1; persoane neextrase ca entități de upstream nu sunt
+  anonimizate (acoperirea = acoperirea extractorului); aceeași cheie
+  (nume, județ) contopește omonimi din același județ — direcția de eroare e
+  spre privat, acceptată. Slug-ul e anonimizat din tranșa 1 (revizia seq 7560).
 """
 from __future__ import annotations
 
@@ -107,7 +110,9 @@ SEMNALE_MAJORE = (
 
 
 def _este_publica(cheie: tuple[str, str], idx: dict, a: dict) -> bool:
-    if _contine_stem(_text_node(a), SEMNALE_MAJORE):
+    # Revizia juristului (seq 7560, pct. 1): si ramura de rol cere ZERO semnal
+    # sensibil in articolul curent — „primar retinut" ramane privat, nu public.
+    if _contine_stem(_text_node(a), SEMNALE_SENSIBILE + SEMNALE_MAJORE):
         return False
     titlu_norm = ton.normalizeaza(a.get("display_title") or a.get("title") or "")
     if any(rol in titlu_norm for rol in ROLURI_PUBLICE):
