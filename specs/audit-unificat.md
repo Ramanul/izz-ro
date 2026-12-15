@@ -69,9 +69,9 @@ il tine acolo.
 Aceeasi clasa de defect ca §2.1, dar in cod, nu in registru. `guard._gazda_interna` isi
 declara explicit golul si numeste compensarea:
 
-> „un domeniu public care REZOLVA catre o adresa interna trece de aici; ala e treaba lui
-> `fetch._deschizator_sigur`, care verifica fiecare salt de redirectare, acolo unde cererea
-> chiar se face."
+> „un domeniu public care REZOLVA catre o adresa interna trece de aici"; compensarea
+> declarată este `fetch._deschizator_sigur`, care verifică fiecare salt de
+> redirectare, acolo unde cererea chiar se face.
 
 Masurat pe 2026-09-11: `grep -rn deschizator_sigur` peste tot repo-ul returna **o singura
 aparitie — chiar citarea de mai sus**. Functia nu exista. Nu exista nici opener, nici
