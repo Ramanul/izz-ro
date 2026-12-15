@@ -82,6 +82,18 @@ def test_omonimia_cade_pe_privat_in_cheie_separata():
     assert p.get("_anonimizat_privat") is True
 
 
+def test_slug_cu_initiala_diacritica_ramane_ascii():
+    # Regresie html-gate (15.12.2026): initiala Ș bruta in slug pica
+    # validarea editoriala PATH_RE ([a-z0-9-]) si oprea toata randarea.
+    a = _art("Ana Ștefănescu", "Ana Ștefănescu, reținută pentru furt",
+             "Ana Ștefănescu a fost reținută de polițiști.",
+             slug="ana-stefanescu-retinuta-pentru-furt")
+    idx = anonimizare.index_persoane([a])
+    p = anonimizare.pregateste_articol(a, idx)
+    assert p["slug"] == "a-s-retinuta-pentru-furt"
+    assert "tefănescu" not in p["slug"] and "Ștefănescu" not in p["title"]
+
+
 def test_initiale_si_varianta_fara_diacritice():
     assert anonimizare._initiale("Maria Elena Ionescu") == "M. E. I."
     text = "ana stefanescu a fost retinuta"

@@ -193,11 +193,16 @@ def pregateste_articol(a: dict, idx: dict) -> dict:
         tokeni = slug.split("-")
         for n in sorted(nume, key=len, reverse=True):
             sir_nume = ton.normalizeaza(n).split()
-            sir_initiale = [p[0].lower() for p in re.split(r"[\s\-]+", n.strip()) if p]
+            # Initialele in slug sunt ASCII (validarea editoriala cere
+            # [a-z0-9-]): „Ș" brut in slug pica public_path — pliem prin ton.
+            sir_initiale = [ton.normalizeaza(p)[:1] for p in re.split(r"[\s\-]+", n.strip()) if ton.normalizeaza(p)]
             for i in range(len(tokeni) - len(sir_nume) + 1):
                 if tokeni[i:i + len(sir_nume)] == sir_nume:
                     tokeni[i:i + len(sir_nume)] = sir_initiale
                     break
-        copie["slug"] = "-".join(tokeni)
+        candidat = "-".join(t for t in tokeni if t)
+        if re.fullmatch(r"[a-z0-9-]+", candidat) and "--" not in candidat:
+            copie["slug"] = candidat
+        # Altfel slug-ul original ramane (reziduu declarat, nu crash la randare).
     copie["_anonimizat_privat"] = True
     return copie
