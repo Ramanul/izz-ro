@@ -137,7 +137,7 @@ intrari:
     telefon: "116 123"
     program: null
     url_oficial: "https://www.ancom.ro/reglementare-ro/numerotatie-ro/deschidere-numere-armonizate/registrul-numerelor-scurte-armonizate-pentru-servicii-cu-caracter-social-de-forma-116-xyz-3/"
-    categorii: [suicid, sanatate_mintala]
+    categorii: [sanatate_mintala]
     prioritate: 20
     stare: activ
     verificat_la: 2026-12-15
@@ -204,7 +204,7 @@ intrari:
     program: null
     url_oficial: "https://www.oradenet.ro/linia-de-raportare/"
     categorii: [violenta_sexuala, copil_in_pericol]
-    prioritate: 15
+    prioritate: 25
     stare: activ
     verificat_la: 2026-12-15
   - id: mj-compensatii
