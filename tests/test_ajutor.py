@@ -35,6 +35,15 @@ def test_nicio_intrare_activa_fara_verificare_oficiala():
             assert e["stare"] == "de_verificat", e["id"]
 
 
+def test_sinuciderea_cu_forma_definita_primeste_112():
+    # Regresie live (15.12.2026): titlul real are forma definita
+    # „sinuciderea", care nu se potrivea pe cuvantul de baza din lista.
+    ids = [e["id"] for e in ajutor.intrari_pentru(_articol(
+        "O anchetă oficială a fost deschisă după sinuciderea unei femei",
+        "Autoritățile verifică circumstanțele tragediei.", "extern"))]
+    assert ids == ["urgenta-112"]
+
+
 def test_sinucidere_primeste_112_fallback():
     # antisuicid nu mai e activ (fara temei in act normativ, 15.12.2026):
     # categoria suicid ramane acoperita de fallback-ul 112.
