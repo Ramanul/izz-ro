@@ -21,6 +21,16 @@ oglindă prin `tools/curata_oglinda.py retrase`.
   se face prin commit orfan force-push depth=1 pe gh-pages — altfel textul
   „șters" rămâne în istoricul Git public. `noindex` + banner **nu** este suficient
   singur la (a): oprește motoarele de căutare, nu accesul direct.
+
+  **Excepție punctuală (în vigoare din 15.12.2026, la recomandarea juristului):**
+  pentru retrageri grave — minori sau victime identificabile — scoaterea din
+  oglindă prin commit orfan force-push (depth=1) pe gh-pages se face punctual,
+  fără să aștepte designul feliei (a) complete; istoricul gh-pages e singura urmă
+  care mai expune pagina retrasă. Procedura: pe clonul oglinzii se scot căile
+  retrase, se creează un commit orfan cu arborele rezultat și se face force-push;
+  verificarea = URL-urile retrase nu mai răspund pe domeniul oglinzii și istoricul
+  nu le mai conține. Până azi nu există retrageri înregistrate, deci n-a fost
+  nevoie de nicio operațiune retroactivă.
 - **(b) Persoane publice:** rămâne public substanțial (interes public); banner +
   `noindex` la 90 de zile, acceptabil ca măsură intermediară; ștergere doar la
   cerere, cu test de echilibru documentat (GDPR art. 17/21 + excepția jurnalistică,
