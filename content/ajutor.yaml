@@ -8,6 +8,10 @@
 # 6 luni. Abatere asumată de la planul din 30.10: 20 de candidați naționali
 # în loc de 40-60 — restul pragului real sunt DGASPC-urile pe județe, care
 # cer potrivire geografică (versiune ulterioară).
+# Politica (decizie Alexandru, 15.12.2026): numărul rămâne activ numai cu temei
+# într-un act normativ (câmpul `act_normativ`); fără act, intrarea stă
+# `de_verificat` și, la celelalte categorii potrivite, intervine fallback-ul 112
+# din generator/ajutor.py (ajutor la urgență, îndrumare în rest).
 versiune: 1
 aprobat_de: "delegare proprietar către Fable (D3), cu verificare pe surse oficiale la activare"
 aprobat_la: 2026-12-14
@@ -60,6 +64,7 @@ intrari:
     telefon: "112"
     program: "non-stop, 24/7"
     url_oficial: "https://sts.ro/en/servicii/despre-112"
+    act_normativ: "OUG nr. 34/2008, art. 2"
     categorii: [suicid, copil_in_pericol, violenta_domestica, copil_disparut]
     prioritate: 90
     stare: activ
@@ -71,6 +76,7 @@ intrari:
     telefon: "113"
     program: "SMS, cu înregistrare prealabilă"
     url_oficial: "https://sts.ro/ro/servicii/despre-112/numarul-de-urgenta-113"
+    act_normativ: "OUG nr. 34/2008, art. 2 alin. (2^1)"
     categorii: [copil_in_pericol, dezastru]
     prioritate: 30
     stare: activ
@@ -82,6 +88,7 @@ intrari:
     telefon: "0800 500 333"
     program: "non-stop, 24/7"
     url_oficial: "https://anes.gov.ro/asistenta-pentru-victime/call-center"
+    act_normativ: "Legea nr. 217/2003, art. 16 alin. (4) lit. a) si art. 25; Legea nr. 30/2016, art. 24 (Conventia de la Istanbul)"
     categorii: [violenta_domestica, violenta_sexuala]
     prioritate: 10
     stare: activ
@@ -93,6 +100,7 @@ intrari:
     telefon: "119"
     program: null
     url_oficial: "https://copii.gov.ro/1/suna-la-119-curajul-incepe-cu-un-apel"
+    act_normativ: "OUG nr. 105/2021"
     categorii: [copil_in_pericol]
     prioritate: 10
     stare: activ
@@ -104,6 +112,7 @@ intrari:
     telefon: "116 111"
     program: null
     url_oficial: "https://telefonulcopilului.ro/cum-ajutam"
+    act_normativ: "Decizia ANRCTI nr. 321/2008 (alocare ANCOM); Decizia CE 2007/116/CE"
     categorii: [copil_in_pericol]
     prioritate: 20
     stare: activ
@@ -115,6 +124,7 @@ intrari:
     telefon: "116 000"
     program: "non-stop, 24/7"
     url_oficial: "https://www.salvaticopiii.ro/copii-disparuti"
+    act_normativ: "Decizia ANRCTI nr. 321/2008 (alocare ANCOM); Decizia CE 2007/116/CE"
     categorii: [copil_disparut]
     prioritate: 10
     stare: activ
@@ -126,9 +136,10 @@ intrari:
     telefon: "0800 801 200"
     program: "vineri-duminică, 19:00-07:00"
     url_oficial: "https://www.antisuicid.ro/contact"
+    act_normativ: null
     categorii: [suicid]
     prioritate: 10
-    stare: activ
+    stare: de_verificat
     verificat_la: 2026-12-14
   - id: suport-emotional-116123
     nume: "Linie de sprijin emoțional"
@@ -137,6 +148,7 @@ intrari:
     telefon: "116 123"
     program: null
     url_oficial: "https://www.ancom.ro/reglementare-ro/numerotatie-ro/deschidere-numere-armonizate/registrul-numerelor-scurte-armonizate-pentru-servicii-cu-caracter-social-de-forma-116-xyz-3/"
+    act_normativ: "Decizia ANRCTI nr. 321/2008 (alocare ANCOM); Decizia CE 2007/116/CE"
     categorii: [sanatate_mintala]
     prioritate: 20
     stare: activ
@@ -148,9 +160,10 @@ intrari:
     telefon: "0374 456 420"
     program: "non-stop, 24/7"
     url_oficial: "https://deprehub.ro/helpline-2"
+    act_normativ: null
     categorii: [sanatate_mintala]
     prioritate: 10
-    stare: activ
+    stare: de_verificat
     verificat_la: 2026-12-15
   - id: csm-lista
     nume: "Centre de sănătate mintală (lista oficială HG 65/2025)"
@@ -159,6 +172,7 @@ intrari:
     telefon: null
     program: null
     url_oficial: "https://legislatie.just.ro/Public/DetaliiDocument/294910"
+    act_normativ: "HG nr. 65/2025"
     categorii: [sanatate_mintala]
     prioritate: 30
     stare: activ
@@ -170,6 +184,7 @@ intrari:
     telefon: "0800 8700 700"
     program: null
     url_oficial: null
+    act_normativ: null
     categorii: [dependente]
     prioritate: 10
     stare: de_verificat
@@ -181,9 +196,10 @@ intrari:
     telefon: "0800 800 099"
     program: "luni-vineri, 09:00-17:00"
     url_oficial: "https://jocresponsabil.ro/primeste-ajutor/"
+    act_normativ: null
     categorii: [dependente]
     prioritate: 20
-    stare: activ
+    stare: de_verificat
     verificat_la: 2026-12-15
   - id: anitp-trafic
     nume: "TelVerde pentru victimele traficului de persoane"
@@ -192,6 +208,7 @@ intrari:
     telefon: "0800 800 678"
     program: null
     url_oficial: "https://anitp.mai.gov.ro/contact"
+    act_normativ: "Legea nr. 678/2001 (infiintarea ANITP)"
     categorii: [trafic_persoane]
     prioritate: 10
     stare: activ
@@ -203,9 +220,10 @@ intrari:
     telefon: null
     program: null
     url_oficial: "https://www.oradenet.ro/linia-de-raportare/"
+    act_normativ: null
     categorii: [violenta_sexuala, copil_in_pericol]
     prioritate: 25
-    stare: activ
+    stare: de_verificat
     verificat_la: 2026-12-15
   - id: mj-compensatii
     nume: "Compensații pentru victimele infracțiunilor"
@@ -214,6 +232,7 @@ intrari:
     telefon: null
     program: null
     url_oficial: "https://www.just.ro/drepturile-victimelor-infractiunilor/"
+    act_normativ: "Legea nr. 211/2004"
     categorii: [victime_infractions]
     prioritate: 20
     stare: activ
@@ -225,6 +244,7 @@ intrari:
     telefon: "116 006"
     program: null
     url_oficial: null
+    act_normativ: null
     categorii: [victime_infractions]
     prioritate: 10
     stare: de_verificat
@@ -236,6 +256,7 @@ intrari:
     telefon: null
     program: null
     url_oficial: "https://copii.gov.ro/1/date-de-contact-dgaspc-uri/"
+    act_normativ: "Legea nr. 272/2004, art. 91 (telefonul copilului la fiecare DGASPC)"
     categorii: [varstnic]
     prioritate: 20
     stare: activ
@@ -247,9 +268,10 @@ intrari:
     telefon: "0800 460 001"
     program: "luni-vineri 08:00-20:00, sâmbătă 08:00-16:00"
     url_oficial: "https://fundatiaregala.ro/telefonul-varstnicului/"
+    act_normativ: null
     categorii: [varstnic]
     prioritate: 10
-    stare: activ
+    stare: de_verificat
     verificat_la: 2026-12-15
   - id: fii-pregatit
     nume: "Ghid pentru situații de urgență"
@@ -258,6 +280,7 @@ intrari:
     telefon: null
     program: null
     url_oficial: "https://fiipregatit.ro/ghiduri"
+    act_normativ: "OUG nr. 1/2014 (infiintarea DSU); OUG nr. 21/2004 (SNMSU)"
     categorii: [dezastru]
     prioritate: 10
     stare: activ
@@ -269,6 +292,7 @@ intrari:
     telefon: "0725 826 668"
     program: null
     url_oficial: "https://www.salvamontromania.ro/dispecerat.php"
+    act_normativ: "HG nr. 77/2003 (organizarea activitatii de salvare montana)"
     categorii: [munte]
     prioritate: 10
     stare: activ

@@ -28,15 +28,19 @@ def test_nicio_intrare_activa_fara_verificare_oficiala():
         if e["stare"] == "activ":
             assert e["url_oficial"], e["id"]
             assert e["verificat_la"], e["id"]
+            # Politica 15.12.2026: activ doar cu temei intr-un act normativ.
+            assert e.get("act_normativ"), e["id"]
             date.fromisoformat(str(e["verificat_la"])[:10])
         else:
             assert e["stare"] == "de_verificat", e["id"]
 
 
-def test_sinucidere_primeste_antisuicid_si_112():
+def test_sinucidere_primeste_112_fallback():
+    # antisuicid nu mai e activ (fara temei in act normativ, 15.12.2026):
+    # categoria suicid ramane acoperita de fallback-ul 112.
     ids = [e["id"] for e in ajutor.intrari_pentru(
         _articol("Tentativă de sinucidere, un tânăr a fost salvat de polițiști"))]
-    assert ids == ["antisuicid", "urgenta-112"]
+    assert ids == ["urgenta-112"]
 
 
 def test_accident_rutier_obisnuit_primeste_lista_goala():
@@ -52,12 +56,14 @@ def test_copil_in_pericol_limiteaza_la_doua_si_face_fara_112():
 
 
 def test_intrarile_neactivate_nu_apar_niciodata():
-    # ana-antidrog ramane de_verificat (pagina oficiala curenta nu mai publica
-    # numarul; verificat 15.12.2026) — nu are voie sa ajunga la cititori.
+    # ana-antidrog (neconfirmat curent) si joc-responsabil (fara act normativ)
+    # raman de_verificat — nu au voie sa ajunga la cititori; categoria
+    # dependente ramane acoperita de fallback-ul 112.
     ids = [e["id"] for e in ajutor.intrari_pentru(
         _articol("Tânăr a murit după o supradoză de droguri, anchetă deschisă"))]
     assert "ana-antidrog" not in ids
-    assert "joc-responsabil" in ids
+    assert "joc-responsabil" not in ids
+    assert ids == ["urgenta-112"]
 
 
 def test_intrarea_expirata_dupa_190_de_zile_nu_se_randeaza():

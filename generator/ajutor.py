@@ -51,7 +51,10 @@ def _contine(text_normalizat: str, fraze) -> bool:
 
 
 def _activ_proaspata(intrare: dict, acum: date, valabilitate: int) -> bool:
-    if intrare.get("stare") != "activ" or not intrare.get("url_oficial"):
+    # Politica (15.12.2026): fara temei intr-un act normativ, intrarea nu se
+    # randeaza nici daca e marcata activ — fallback-ul 112 acopera categoria.
+    if (intrare.get("stare") != "activ" or not intrare.get("url_oficial")
+            or not intrare.get("act_normativ")):
         return False
     verificat = intrare.get("verificat_la")
     if not verificat:
@@ -108,10 +111,14 @@ def intrari_pentru(articol: dict, acum: date | None = None) -> list[dict]:
         key=lambda e: e.get("prioritate", 99),
     )
     rezultat = candidati[:2]
-    if potrivite[0] in CU_112 and len(rezultat) < 2:
-        e112 = next((e for e in valide if e.get("id") == "urgenta-112"), None)
-        if e112:
-            rezultat = rezultat + [e112]
+    e112 = next((e for e in valide if e.get("id") == "urgenta-112"), None)
+    if potrivite[0] in CU_112 and len(rezultat) < 2 and e112:
+        rezultat = rezultat + [e112]
+    elif not rezultat and e112:
+        # Fallback universal (decizia proprietarului, 15.12.2026): categoria e
+        # potrivita, dar niciun candidat activ cu temei normativ — 112 ramane
+        # singur (ajutor la urgenta, indrumare in rest).
+        rezultat = [e112]
 
     iesire = []
     for e in rezultat:

@@ -67,3 +67,8 @@ Opțiune separată, de decizie la proprietar (nu o impune regula): abstractizare
 specurilor (principii numite, nu titluri de cărți) sau mutarea specurilor în repo
 privat — asocierea publică a unui portal de știri factuale cu literatura ezoterică
 este un risc reputațional, distinct de cel juridic.
+
+**Decizie consemnată (Alexandru, 15.12.2026): varianta A rămâne permanentă** —
+specurile rămân publice, cu numele cărților-sursă; nu ne ascundem și nu facem
+prozelitism pe site (garda zero mențiuni către cititori rămâne). Judecățile altora
+sunt normale și sunt acceptate ca atare.
