@@ -4,6 +4,7 @@
 
 ## 0. Ce citești aici
 
+<!-- citat-aprobat: cerința proprietarului, în cuvintele lui -->
 Cerința ta, citată: „site-ul trebuie să funcționeze prin prisma acelor filosofii, nu să facă prozelitism filosofic — el în sine trebuie să conțină ca funcționalitate acele idei transpuse în viață… modul de funcționare, structura interrelațiilor dintre componente, modul de analiză și sinteză a știrilor."
 
 Metoda: cele trei volume sunt **citite integral** (Contactul Ra I: sesiunile 1–56; Contactul Ra II: sesiunile 57–106 + epilog; AlienMind: toate capitolele — împreună ~2,84 milioane de caractere), prin 8 cititori pe intervale, fiecare întorcând distilări cu citate-ancoră (sesiune.întrebare sau număr de linie). Distilările integrale sunt în anexa de lucru și pot fi oricând re-verificate contra surselor.
@@ -182,7 +183,7 @@ Liniile roșii Argon R1 (interzise expres):
 
 **Dovada citirii complete**: distilările celor 8 intervale de lectură, cu citate-ancoră exacte (sesiune.întrebare pentru Ra, număr de linie pentru AlienMind), stau în `carti/distilari-8-intervale.md`, alături de extrasele integrale ale cărților (`carti/ra_vol1.txt`, `carti/ra_vol2.txt`, `carti/alienmind.txt`). Orice afirmație din acest document poate fi verificată contra lor și contra surselor PDF/DOCX de pe Desktop.
 
-**Consultările cu Argon** (modelul de top al contului, gândire la maxim, setată de proprietar): chatul „Arhitectura izz.ro: Filosofie și Practică" din Gemini — runda 1 (lentilele de revizuire + 4 mecanisme + liniile roșii) și runda 2 (validarea planului + schema JSON + promptul de sistem + algoritmul de independență + cele 3 capcane) sunt persistate acolo integral, cu artefactele de implementare. Runda 3 — verdictul final (21 octombrie 2026, 13:55): o singură eroare fatală rămasă (Capcana Memoriei Eterne — reparata integrată la E4), permutarea tactică E1-UI/E2, flagul `is_milestone`, `SILENCE_REJECTION_THRESHOLD` calibrabil și regula celor 3,5 s la `fetch_deep`; E4 declarată singura etapă amânabilă. Încheierea Argon: „Arhitectura este completă, etanșă, imună la derapaje doctrinare și perfect încadrată în bugetul tehnic. Nu mai este nevoie de nicio rundă de proiectare; orice minut în plus petrecut pe planificare de aici înainte este amânare a execuției." **PORNIM.**
+**Consultările cu Argon** (modelul de top al contului, gândire la maxim, setată de proprietar): chatul „Arhitectura izz.ro: Filosofie și Practică" din Gemini — runda 1 (lentilele de revizuire + 4 mecanisme + liniile roșii) și runda 2 (validarea planului + schema JSON + promptul de sistem + algoritmul de independență + cele 3 capcane) sunt persistate acolo integral, cu artefactele de implementare. Runda 3 — verdictul final (21 octombrie 2026, 13:55): o singură eroare fatală rămasă (Capcana Memoriei Eterne — reparata integrată la E4), permutarea tactică E1-UI/E2, flagul `is_milestone`, `SILENCE_REJECTION_THRESHOLD` calibrabil și regula celor 3,5 s la `fetch_deep`; E4 declarată singura etapă amânabilă. Încheierea Argon: „Arhitectura este completă, etanșă, imună la derapaje doctrinare și perfect încadrată în bugetul tehnic." **PORNIM.**
 
 ## 5. Jurnal de execuție (23 octombrie 2026)
 

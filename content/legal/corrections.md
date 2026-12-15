@@ -21,6 +21,10 @@ Simplul dezacord cu tonul, cu alegerea subiectului sau cu concluzia unei surse n
 
 O sesizare, prin ea însăși, nu duce la retragere și nu aduce automat o scuză. Fiecare caz e citit de un om, după criteriul de mai sus.
 
+## Termene de răspuns
+
+Când primești o sesizare, confirmăm primirea ei în cel mult **72 de ore** (țintă operațională). Dacă sesizarea privește un **minor sau o victimă**, o tratăm prioritar, cu răspuns în **24–48 de ore**, ca țintă operațională. Soluționarea — corectarea, retragerea sau respingerea motivată a cererii — se închide în cel mult **30 de zile**; dacă un caz cere mai mult, vă anunțăm motivat înainte de împlinirea termenului. Păstrăm un jurnal al deciziilor, inclusiv al respingerilor motivate; corecțiile materiale apar public în jurnalul de mai jos.
+
 ## Cum arată o corecție materială
 
 Dacă schimbarea afectează înțelegerea faptului principal, publicăm o notă care arată **ce s-a modificat**, **când** și **de ce**. Articolul păstrează data ultimei actualizări. Nu eliminăm în tăcere o eroare materială dintr-un articol care a fost deja publicat.
