@@ -70,11 +70,11 @@ intrari:
     tip_sursa: stat
     telefon: "113"
     program: "SMS, cu înregistrare prealabilă"
-    url_oficial: null
+    url_oficial: "https://sts.ro/ro/servicii/despre-112/numarul-de-urgenta-113"
     categorii: [copil_in_pericol, dezastru]
     prioritate: 30
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: anes-violenta-domestica
     nume: "Linia gratuită pentru victimele violenței domestice"
     operator: "ANES"
@@ -110,15 +110,15 @@ intrari:
     verificat_la: 2026-12-14
   - id: copil-disparut-116000
     nume: "Linia pentru copii dispăruți"
-    operator: null
+    operator: "Asociația Telefonul Copilului"
     tip_sursa: nr_116
     telefon: "116 000"
-    program: null
-    url_oficial: null
+    program: "non-stop, 24/7"
+    url_oficial: "https://www.salvaticopiii.ro/copii-disparuti"
     categorii: [copil_disparut]
     prioritate: 10
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: antisuicid
     nume: "Linia antisuicid"
     operator: "Alianța Română de Prevenție a Suicidului"
@@ -132,37 +132,37 @@ intrari:
     verificat_la: 2026-12-14
   - id: suport-emotional-116123
     nume: "Linie de sprijin emoțional"
-    operator: null
+    operator: "Direcția Generală de Asistență Socială a Municipiului București"
     tip_sursa: nr_116
     telefon: "116 123"
     program: null
-    url_oficial: null
-    categorii: [suicid, sanatate_mintala]
+    url_oficial: "https://www.ancom.ro/reglementare-ro/numerotatie-ro/deschidere-numere-armonizate/registrul-numerelor-scurte-armonizate-pentru-servicii-cu-caracter-social-de-forma-116-xyz-3/"
+    categorii: [sanatate_mintala]
     prioritate: 20
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: deprehub
     nume: "Helpline pentru depresie"
     operator: "DepreHUB"
     tip_sursa: ong
-    telefon: "037 445 6420"
-    program: null
-    url_oficial: null
+    telefon: "0374 456 420"
+    program: "non-stop, 24/7"
+    url_oficial: "https://deprehub.ro/helpline-2"
     categorii: [sanatate_mintala]
     prioritate: 10
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: csm-lista
-    nume: "Centre de sănătate mintală"
+    nume: "Centre de sănătate mintală (lista oficială HG 65/2025)"
     operator: "Ministerul Sănătății"
     tip_sursa: stat
     telefon: null
     program: null
-    url_oficial: null
+    url_oficial: "https://legislatie.just.ro/Public/DetaliiDocument/294910"
     categorii: [sanatate_mintala]
     prioritate: 30
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: ana-antidrog
     nume: "TelVerde antidrog"
     operator: "Agenția Națională Antidrog"
@@ -176,15 +176,15 @@ intrari:
     verificat_la: null
   - id: joc-responsabil
     nume: "Linie de ajutor pentru dependența de jocuri de noroc"
-    operator: null
+    operator: "Asociația Joc Responsabil"
     tip_sursa: ong
     telefon: "0800 800 099"
-    program: null
-    url_oficial: null
+    program: "luni-vineri, 09:00-17:00"
+    url_oficial: "https://jocresponsabil.ro/primeste-ajutor/"
     categorii: [dependente]
     prioritate: 20
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: anitp-trafic
     nume: "TelVerde pentru victimele traficului de persoane"
     operator: "ANITP"
@@ -202,22 +202,22 @@ intrari:
     tip_sursa: ong
     telefon: null
     program: null
-    url_oficial: null
+    url_oficial: "https://www.oradenet.ro/linia-de-raportare/"
     categorii: [violenta_sexuala, copil_in_pericol]
-    prioritate: 15
-    stare: de_verificat
-    verificat_la: null
+    prioritate: 25
+    stare: activ
+    verificat_la: 2026-12-15
   - id: mj-compensatii
     nume: "Compensații pentru victimele infracțiunilor"
     operator: "Ministerul Justiției"
     tip_sursa: stat
     telefon: null
     program: null
-    url_oficial: null
+    url_oficial: "https://www.just.ro/drepturile-victimelor-infractiunilor/"
     categorii: [victime_infractions]
     prioritate: 20
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: victime-116006
     nume: "Linie pentru victimele infracțiunilor"
     operator: null
@@ -235,41 +235,41 @@ intrari:
     tip_sursa: stat
     telefon: null
     program: null
-    url_oficial: null
+    url_oficial: "https://copii.gov.ro/1/date-de-contact-dgaspc-uri/"
     categorii: [varstnic]
     prioritate: 20
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: telefonul-varstnicului
     nume: "Telefonul Vârstnicului"
     operator: "Fundația Regală Margareta a României"
     tip_sursa: ong
     telefon: "0800 460 001"
-    program: null
-    url_oficial: null
+    program: "luni-vineri 08:00-20:00, sâmbătă 08:00-16:00"
+    url_oficial: "https://fundatiaregala.ro/telefonul-varstnicului/"
     categorii: [varstnic]
     prioritate: 10
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: fii-pregatit
     nume: "Ghid pentru situații de urgență"
     operator: "Departamentul pentru Situații de Urgență"
     tip_sursa: stat
     telefon: null
     program: null
-    url_oficial: null
+    url_oficial: "https://fiipregatit.ro/ghiduri"
     categorii: [dezastru]
     prioritate: 10
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15
   - id: salvamont
     nume: "Dispeceratul Salvamont"
-    operator: null
+    operator: "Asociația Națională a Salvatorilor Montani din România"
     tip_sursa: stat
     telefon: "0725 826 668"
     program: null
-    url_oficial: null
+    url_oficial: "https://www.salvamontromania.ro/dispecerat.php"
     categorii: [munte]
     prioritate: 10
-    stare: de_verificat
-    verificat_la: null
+    stare: activ
+    verificat_la: 2026-12-15

@@ -52,10 +52,12 @@ def test_copil_in_pericol_limiteaza_la_doua_si_face_fara_112():
 
 
 def test_intrarile_neactivate_nu_apar_niciodata():
+    # ana-antidrog ramane de_verificat (pagina oficiala curenta nu mai publica
+    # numarul; verificat 15.12.2026) — nu are voie sa ajunga la cititori.
     ids = [e["id"] for e in ajutor.intrari_pentru(
-        _articol("Sinucidere în rândul persoanelor cu depresie netratată"))]
-    assert "deprehub" not in ids
-    assert "suport-emotional-116123" not in ids
+        _articol("Tânăr a murit după o supradoză de droguri, anchetă deschisă"))]
+    assert "ana-antidrog" not in ids
+    assert "joc-responsabil" in ids
 
 
 def test_intrarea_expirata_dupa_190_de_zile_nu_se_randeaza():
