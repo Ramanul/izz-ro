@@ -67653,5 +67653,264 @@
   "name": "Oituz",
   "kind": "locality",
   "qid": "Q1027663"
+ },
+ "0538b1f8361934c6": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "6b6d146e29b1b040": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "b230fd9d9dab6c19": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_p18"
+ },
+ "b7f224b53a7fe53c": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "34abd2e150cc8997": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "5fbdfefedca6392f": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "88a26a84a79a15c1": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_licenta_sau_format"
+ },
+ "f455c5628084abfb": {
+  "cover": "leads/ursula-von-der-leyen.c.jpg",
+  "art": "leads/ursula-von-der-leyen.jpg",
+  "webp": "leads/ursula-von-der-leyen.webp",
+  "artist": "European People's Party",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ursula_von_der_Leyen_2024.jpg",
+  "name": "Ursula von der Leyen",
+  "kind": "entity"
+ },
+ "3748a46b20b5aefb": {
+  "cover": "leads/cristian-busoi.c.jpg",
+  "art": "leads/cristian-busoi.jpg",
+  "webp": "leads/cristian-busoi.webp",
+  "artist": "euranet_plus",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cristian-Silviu_Busoi_-_English_part_-_Citizens%E2%80%99_Corner_debate_on_Europe%E2%80%99s_public_health_systems-_Facing_the_future_(33192780005)_(cropped).jpg",
+  "name": "Cristian Bușoi",
+  "kind": "entity"
+ },
+ "22cde650b8edc4b3": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_exclus_tematic",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "9a7dfa2a523d839d": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "9b1f9e8484f3a3e3": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "673c2cb01271a38c": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_licenta_sau_format"
+ },
+ "55469eadf86641e9": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "01f3f7e29e7545f8": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f5365ac32533d342": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "a58adf1fafc1a056": {
+  "cover": "leads/loc-Q1076947.c.jpg",
+  "art": "leads/loc-Q1076947.jpg",
+  "webp": "leads/loc-Q1076947.webp",
+  "artist": "Thaler Tamas",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:PurkerecFotoThalerTamas.jpg",
+  "name": "Tărlungeni",
+  "kind": "locality",
+  "qid": "Q1076947"
+ },
+ "90ef99344cfaebf0": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "ca00996c50035a39": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "58183cb57c708245": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "d42a891751c8faa6": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "b98e46003e10abfe": {
+  "cover": "leads/loc-Q666373.c.jpg",
+  "art": "leads/loc-Q666373.jpg",
+  "webp": "leads/loc-Q666373.webp",
+  "artist": "Dan1967",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primaria_Seini.jpg",
+  "name": "Seini",
+  "kind": "locality",
+  "qid": "Q666373"
+ },
+ "90e9c0f4eadc4f0e": {
+  "cover": "leads/loc-Q666373.c.jpg",
+  "art": "leads/loc-Q666373.jpg",
+  "webp": "leads/loc-Q666373.webp",
+  "artist": "Dan1967",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primaria_Seini.jpg",
+  "name": "Seini",
+  "kind": "locality",
+  "qid": "Q666373"
+ },
+ "a0a6c5b7df60e140": {
+  "cover": "leads/loc-Q666373.c.jpg",
+  "art": "leads/loc-Q666373.jpg",
+  "webp": "leads/loc-Q666373.webp",
+  "artist": "Dan1967",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primaria_Seini.jpg",
+  "name": "Seini",
+  "kind": "locality",
+  "qid": "Q666373"
+ },
+ "d1e77005d64406d0": {
+  "cover": "leads/loc-Q666373.c.jpg",
+  "art": "leads/loc-Q666373.jpg",
+  "webp": "leads/loc-Q666373.webp",
+  "artist": "Dan1967",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primaria_Seini.jpg",
+  "name": "Seini",
+  "kind": "locality",
+  "qid": "Q666373"
+ },
+ "97bc130e38905b23": {
+  "cover": "leads/loc-Q666373.c.jpg",
+  "art": "leads/loc-Q666373.jpg",
+  "webp": "leads/loc-Q666373.webp",
+  "artist": "Dan1967",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primaria_Seini.jpg",
+  "name": "Seini",
+  "kind": "locality",
+  "qid": "Q666373"
+ },
+ "069eb0907d5b6587": {
+  "cover": "leads/loc-Q666373.c.jpg",
+  "art": "leads/loc-Q666373.jpg",
+  "webp": "leads/loc-Q666373.webp",
+  "artist": "Dan1967",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primaria_Seini.jpg",
+  "name": "Seini",
+  "kind": "locality",
+  "qid": "Q666373"
+ },
+ "54d8f34eb15185e3": {
+  "cover": "leads/loc-Q666373.c.jpg",
+  "art": "leads/loc-Q666373.jpg",
+  "webp": "leads/loc-Q666373.webp",
+  "artist": "Dan1967",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primaria_Seini.jpg",
+  "name": "Seini",
+  "kind": "locality",
+  "qid": "Q666373"
+ },
+ "651c310c5e72561c": {
+  "cover": "leads/loc-Q252061.c.jpg",
+  "art": "leads/loc-Q252061.jpg",
+  "webp": "leads/loc-Q252061.webp",
+  "artist": "Nicu farcas",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:RO_BH_Valea_lui_Mihai.jpg",
+  "name": "Valea lui Mihai",
+  "kind": "locality"
+ },
+ "2fd55f8e7d54dec8": {
+  "cover": "leads/loc-Q1653578.c.jpg",
+  "art": "leads/loc-Q1653578.jpg",
+  "webp": "leads/loc-Q1653578.webp",
+  "artist": "Andrei Stroe",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:RO_IF_Dobroesti_panorama.jpg",
+  "name": "Dobroești",
+  "kind": "locality",
+  "qid": "Q1653578"
+ },
+ "b12568f4592782a8": {
+  "cover": "leads/loc-Q1653578.c.jpg",
+  "art": "leads/loc-Q1653578.jpg",
+  "webp": "leads/loc-Q1653578.webp",
+  "artist": "Andrei Stroe",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:RO_IF_Dobroesti_panorama.jpg",
+  "name": "Dobroești",
+  "kind": "locality",
+  "qid": "Q1653578"
+ },
+ "8f60fe1cf2fb9198": {
+  "cover": "leads/loc-Q999551.c.jpg",
+  "art": "leads/loc-Q999551.jpg",
+  "webp": "leads/loc-Q999551.webp",
+  "artist": "Țetcu Mircea Rareș",
+  "license": "CC BY-SA 3.0 ro",
+  "page": "https://commons.wikimedia.org/wiki/File:SalasuDeSusHD_(39).JPG",
+  "name": "Sălașu de Sus",
+  "kind": "locality",
+  "qid": "Q999551"
  }
 }
