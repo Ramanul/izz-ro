@@ -20,7 +20,7 @@ from xml.sax.saxutils import escape as xml_escape
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from slugify import slugify
 
-from . import (ajutor, config, covers, dossiers, editorial, fetch_deep, geo, guard,
+from . import (ajutor, anonimizare, config, covers, dossiers, editorial, fetch_deep, geo, guard,
                htmlart, memorie, pagefind_index, publication, source_publishers, ton)
 from .select import (_dedup, _dedup_sources, _diversify, _entity_index,
                      _pick_hero, _quality_gate, anunt_oficial_fara_corp, filtru_cautare_rapida,
@@ -201,7 +201,7 @@ def _foto_arhiva(a: dict, portraits: dict, ents: dict) -> dict | None:
     """
     # D5: la subiect greu pagina nu arata fotografia de arhiva (templates/
     # article.html o suprima) — nici nu o copiem in output (bijectie portrete).
-    if ton.subiect_greu_pagina_articol(a):
+    if ton.subiect_greu_pagina_articol(a) or a.get("_anonimizat_privat"):
         return None
     ales = htmlart.subiect_titlu(a, portraits)
     if not ales:
@@ -1405,6 +1405,12 @@ def build(articles: list, mod: dict | None = None) -> None:
         dossier_catalog, by_date, annotations, editorial_now)
     for a in by_date:
         a["editorial_relations"] = relation_index.get(editorial.annotation_key(a), [])
+    # Felia (a) retentie, trasa 1: anonimizare determinista la randare pentru
+    # persoane private in context penal (decizia juristului seq 7291/7466).
+    # Indexul pe lista completa (nu doar fereastra publicata), ca pragul de
+    # frecventa >=5 articole pe >=90 zile sa fie masurabil.
+    _idx_persoane = anonimizare.index_persoane(articles)
+    by_date = [anonimizare.pregateste_articol(a, _idx_persoane) for a in by_date]
     publication_manifest = publication.manifest(by_date, corrections)
     _write(os.path.join(OUT_DIR, "editorial-publication.json"),
            json.dumps(publication_manifest, ensure_ascii=False, sort_keys=True))
@@ -1525,7 +1531,7 @@ def build(articles: list, mod: dict | None = None) -> None:
         aid = htmlart.art_id(a)
         art_dst = os.path.join(cdir, "art.jpg")
         webp_dst = os.path.join(cdir, "art.webp")
-        lp = None if a.get("correction") else leadphotos.get(aid)
+        lp = None if (a.get("correction") or a.get("_anonimizat_privat")) else leadphotos.get(aid)
         if lp and lp.get("credit_required"):
             # CC BY / CC BY-SA: fisier si variabile SEPARATE de art.jpg/art_path, ca poza sa
             # nu poata ajunge pe card, hero sau og:image nici din greseala -- cardurile citesc
@@ -1739,7 +1745,7 @@ def build(articles: list, mod: dict | None = None) -> None:
             # D5: sectiunea „In imagini" e suprimata la subiect greu in sablon;
             # portretele ei nici nu se copiaza (bijectie portrete vs fisiere).
             greu_a = ton.subiect_greu_pagina_articol(a)
-            for e in (() if greu_a else (a.get("entities") or [])):
+            for e in (() if (greu_a or a.get("_anonimizat_privat")) else (a.get("entities") or [])):
                 if arhiva and _norm_name(e) == arhiva["key"]:
                     continue   # e deja fotografia de sus a paginii; o a doua copie e zgomot
                 # „In imagini" arata oamenii din stire, nu omonimii lor: entitatea AI
