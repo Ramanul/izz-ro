@@ -71111,12 +71111,6 @@
   "motiv_loc": "loc_neeligibil",
   "motiv_ent": "ent_nenotabila"
  },
- "e47baf84709cf9ed": {
-  "miss": true,
-  "v": 3,
-  "motiv_loc": "loc_neeligibil",
-  "motiv_ent": "ent_licenta_sau_format"
- },
  "161f4edb6547a09b": {
   "miss": true,
   "v": 3,
@@ -71573,6 +71567,134 @@
   "miss": true,
   "v": 3,
   "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "5a7a4e10b8742ed0": {
+  "cover": "leads/marcus-thuram.c.jpg",
+  "art": "leads/marcus-thuram.jpg",
+  "webp": "leads/marcus-thuram.webp",
+  "artist": "Bryan Berlin",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Marcus_Thuram_France_v_Senegal_16_June_2026-261_(cropped).jpg",
+  "name": "Marcus Thuram",
+  "kind": "entity"
+ },
+ "756bf22a36d83056": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f71227440e46ebae": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "7fdbeead83111705": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_respinsa_de_judecator"
+ },
+ "b200e3ff724a6834": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "79e516f9ca667693": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "9e2a472d605b92a2": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "d7a43933134cb1a6": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_respinsa_de_judecator"
+ },
+ "d66caf81c28108ef": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "988ad9e15fe424f9": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_exclus_tematic",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "ff2211e9421e7bd6": {
+  "cover": "leads/nicolaus-copernic.c.jpg",
+  "art": "leads/nicolaus-copernic.jpg",
+  "webp": "leads/nicolaus-copernic.webp",
+  "artist": "Unknown author Unknown author",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Nikolaus_Kopernikus_MOT.jpg",
+  "name": "Nicolaus Copernic",
+  "kind": "entity"
+ },
+ "c48e292abb887bf5": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_exclus_tematic",
+  "motiv_ent": "ent_fara_p18"
+ },
+ "279f3946072e7aec": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "4353a1bb9782720a": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "660def3cf2d41da5": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "2927fabac7bdc188": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "cb225d570b92c5f1": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "7d789a57e420317e": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f16e5e3be12a018a": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "9bc7ef19fb97f564": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
   "motiv_ent": "ent_fara_entitati"
  }
 }
