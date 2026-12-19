@@ -71217,12 +71217,6 @@
   "motiv_loc": "loc_neeligibil",
   "motiv_ent": "ent_fara_p18"
  },
- "0b88e9fd29534513": {
-  "miss": true,
-  "v": 3,
-  "motiv_loc": "loc_neeligibil",
-  "motiv_ent": "ent_nenotabila"
- },
  "33e4777b2be7e8cb": {
   "miss": true,
   "v": 3,
@@ -71294,5 +71288,173 @@
   "v": 3,
   "motiv_loc": "loc_negasit_sau_fara_imagine",
   "motiv_ent": "ent_fara_entitati"
+ },
+ "055cd66ba0fb7424": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_exclus_tematic",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "96226c1a1f969973": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_exclus_tematic",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "b10f9083ca5bfda0": {
+  "cover": "leads/edi-iordanescu.c.jpg",
+  "art": "leads/edi-iordanescu.jpg",
+  "webp": "leads/edi-iordanescu.webp",
+  "artist": "Biser Todorov",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Edward_yordanescu.jpg",
+  "name": "Edi Iordănescu",
+  "kind": "entity"
+ },
+ "7ec3ac421914186e": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "d712fa7a779534fb": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_exclus_tematic",
+  "motiv_ent": "ent_licenta_sau_format"
+ },
+ "54734dd354685d80": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "112d9c0d2237815b": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "9b1abf3bb8c6cf00": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "a308a8caa6894a13": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "48ab1bb11162fc49": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_licenta_sau_format"
+ },
+ "2821858558b86862": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "3e19a52785dbd536": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_p18"
+ },
+ "434fb20899e581af": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "5932fd7e09304476": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "6fc5a596523e1f79": {
+  "cover": "leads/loc-Q587746.c.jpg",
+  "art": "leads/loc-Q587746.jpg",
+  "webp": "leads/loc-Q587746.webp",
+  "artist": "Cezar Suceveanu",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Statuia_Margaretei_Mu%C5%9Fat1.jpg",
+  "name": "Siret",
+  "kind": "locality",
+  "qid": "Q587746"
+ },
+ "649da87d24057da0": {
+  "cover": "leads/loc-Q587746.c.jpg",
+  "art": "leads/loc-Q587746.jpg",
+  "webp": "leads/loc-Q587746.webp",
+  "artist": "Cezar Suceveanu",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Statuia_Margaretei_Mu%C5%9Fat1.jpg",
+  "name": "Siret",
+  "kind": "locality",
+  "qid": "Q587746"
+ },
+ "c48e292abb887bf5": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_exclus_tematic",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "1bc02a9fa4931648": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "5532543867ff1a0a": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "01930035bca0d9de": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "35d8ab1cd6388c88": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_licenta",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "0045c9360daf82e9": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "9240983a83653bdc": {
+  "cover": "leads/loc-Q587746.c.jpg",
+  "art": "leads/loc-Q587746.jpg",
+  "webp": "leads/loc-Q587746.webp",
+  "artist": "Cezar Suceveanu",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Statuia_Margaretei_Mu%C5%9Fat1.jpg",
+  "name": "Siret",
+  "kind": "locality",
+  "qid": "Q587746"
+ },
+ "736ac87bc1cd26fb": {
+  "cover": "leads/loc-Q587746.c.jpg",
+  "art": "leads/loc-Q587746.jpg",
+  "webp": "leads/loc-Q587746.webp",
+  "artist": "Cezar Suceveanu",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Statuia_Margaretei_Mu%C5%9Fat1.jpg",
+  "name": "Siret",
+  "kind": "locality",
+  "qid": "Q587746"
  }
 }
