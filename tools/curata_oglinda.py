@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Curata oglinda GitHub Pages printr-un commit normal: fara checkout, fara force-push.
 
-Doua comenzi, amandoua pe simulare pana la `--aplica`:
+Comenzi, toate pe simulare pana la `--aplica`:
 
   imagini  O singura data. Sterge toate imaginile de articol (`cover`, `art`, `photo`) si
            rescrie paginile care inca le cer: scoate fotografia cu creditul ei si muta
@@ -10,6 +10,13 @@ Doua comenzi, amandoua pe simulare pana la `--aplica`:
   plafon   La fiecare rulare a jobului `mirror`, dupa publicare. Masoara oglinda; peste 950 MB
            taie cele mai vechi pagini de articol pana la 850 MB. Paginile raman in istoricul
            git, deci se pot recupera. Refuzul inseamna job rosu, adica e-mail la proprietar.
+  retrase  Scoate de pe oglinda paginile din `data/takedown_log.jsonl` + `moderation.yaml`,
+           printr-un commit normal. Fara pagini retrase nu publica nimic.
+  orphan   TRANSA 2, activare dupa confirmarea juristului. Scoate paginile din treapta
+           `grav` ajunse la pragul de 90 de zile (manifestul de retentie) printr-un commit
+           FARA parinte, impins cu `--force-with-lease` doar pe ramura oglinzii. Rupe
+           ancestry-ul, ca paginile sa nu mai fie accesibile nici prin istoricul public.
+           Simulare implicita: fara `--aplica` construieste commitul si raporteaza.
 
 DE CE COMMIT CONSTRUIT, NU CHECKOUT. Oglinda are zeci de mii de fisiere, iar imaginile nu
 trebuie descarcate ca sa fie sterse. Clona ramane fara fisiere, se aduc doar paginile HTML in
@@ -307,6 +314,152 @@ def retrage(sursa: str, aplica: bool, pagini: set[str], tinta: str | None = None
         return {"fisiere": len(sterse), "commit": commit, "sterse": directoare}
 
 
+def listeaza_meta(depozit: str, commit: str) -> dict[str, tuple[str, str]]:
+    """Cale -> (mod, sha) din arbore. Modul conteaza: mktree il cere explicit."""
+    fisiere = {}
+    for rand in git(depozit, "ls-tree", "-r", "-z", commit).decode().split("\0"):
+        if rand:
+            meta, cale = rand.split("\t", 1)
+            mod, tip, sha = meta.split()
+            if tip == "blob":
+                fisiere[cale] = (mod, sha)
+    return fisiere
+
+
+def _scrie_arbore(depozit: str, fisiere: dict[str, tuple[str, str]], prefix: str = "") -> str:
+    """Arbore git construit din (cale -> (mod, sha)), fără să ceară blobs.
+
+    `mktree --missing` scrie obiectul arbore chiar dacă blobs-urile nu sunt descărcate
+    local: clona e parțială (`--filter=blob:none`), iar conținutul există deja pe remote.
+    """
+    noduri: dict = {}
+    for cale, meta in fisiere.items():
+        rest = cale[len(prefix):]
+        if "/" in rest:
+            cap, _, _ = rest.partition("/")
+            noduri.setdefault(cap, {})[cale] = meta
+        else:
+            noduri[rest] = meta
+    linii = []
+    for nume, val in noduri.items():
+        if isinstance(val, dict):
+            sub = _scrie_arbore(depozit, val, f"{prefix}{nume}/")
+            linii.append((f"{nume}/", f"040000 tree {sub}\t{nume}\n"))
+        else:
+            mod, sha = val
+            linii.append((nume, f"{mod} blob {sha}\t{nume}\n"))
+    linii.sort(key=lambda x: x[0])          # git cere ordinea arborilor ca nume + "/"
+    return git(depozit, "mktree", "--missing",
+               intrare="".join(linie for _, linie in linii).encode()).decode().strip()
+
+
+def comite_orphan(depozit: str, parinte: str, sterse: list[str], mesaj: str) -> str:
+    """Commit fără părinte care conține arborele lui `parinte` minus `sterse`.
+
+    „Orphan-push": bucla de istoric a oglinzii se rupe — commitul nou nu are părinte,
+    deci paginile grave nu mai rămân în arborele public nici prin ancestry. Arborele se
+    rescrie din blobs-urile existente, fără checkout și fără descărcarea fișierelor.
+    """
+    for cale in sterse:
+        if not CALE_SIGURA.fullmatch(cale):
+            raise Refuz(f"cale neasteptata, nu o trimit in arborele orphan: {cale!r}")
+    fisiere = listeaza_meta(depozit, parinte)
+    lipsa = sorted(c for c in sterse if c not in fisiere)
+    if lipsa:
+        raise Refuz(f"pagini cerute pentru orphan, dar inexistente in arbore: {lipsa[:3]}")
+    scoase = set(sterse)
+    arbore = _scrie_arbore(depozit, {c: m for c, m in fisiere.items() if c not in scoase})
+    return git(depozit, "-c", "user.name=izz-oglinda",
+               "-c", "user.email=actions@users.noreply.github.com",
+               "commit-tree", arbore, intrare=mesaj.encode("utf-8")).decode().strip()
+
+
+def impinge_orphan(depozit: str, commit: str, parinte: str, tinta: str | None = None) -> None:
+    """Push cu `--force-with-lease` fixat pe `parinte`: dacă oglinda s-a mișcat între timp,
+    push-ul e respins, nu suprascrie munca altcuiva."""
+    mediu = dict(FARA_DESCARCARI)
+    ref = f"refs/heads/{masurare.RAMURA}"
+    with tempfile.TemporaryDirectory() as tmp:
+        cheie = os.environ.get("MIRROR_DEPLOY_KEY")
+        if cheie and tinta is None:
+            fisier = os.path.join(tmp, "cheie")
+            with open(fisier, "w", encoding="ascii", newline="\n") as f:
+                f.write(cheie.strip() + "\n")
+            os.chmod(fisier, stat.S_IRUSR | stat.S_IWUSR)
+            mediu["GIT_SSH_COMMAND"] = (f"ssh -i {fisier} -o IdentitiesOnly=yes "
+                                        "-o StrictHostKeyChecking=accept-new")
+            tinta = URL_SSH
+        # Un singur push per rulare. Lease-ul cere ca remote-ul sa fie exact `parinte`.
+        # Pack THIN, deliberat: clona e partiala (`--filter=blob:none`), iar arborele
+        # orphan refera blobs care exista doar pe remote. Un pack complet ar cere
+        # descarcarea intregii oglinzi; pack-ul thin se bazeaza pe ce are deja remote-ul.
+        git(depozit, "push", f"--force-with-lease={ref}:{parinte}",
+            tinta or URL_CITIRE, f"{commit}:{ref}", mediu=mediu)
+
+
+def orphan(sursa: str, aplica: bool, pagini: set[str], ramura: str | None = None,
+           tinta: str | None = None) -> dict:
+    """Scoate paginile grave printr-un commit fără părinte, doar pe oglindă.
+
+    Gărzi (decizia Fable): doar pe ramura oglinzii (`RAMURA`), un singur push per
+    rulare, `--force-with-lease`; fără pagini nu clonează și nu pushă nimic. Fără
+    `--aplica` doar construiește commitul și raportează — dry-run implicit.
+    """
+    if ramura is not None and ramura != masurare.RAMURA:
+        raise Refuz(f"orphan-push doar pe ramura oglinzii ({masurare.RAMURA}), nu pe {ramura!r}")
+    verifica_pagini(pagini)
+    if not pagini:
+        return {"fisiere": 0, "commit": None, "sterse": [], "orphan": True}
+    with tempfile.TemporaryDirectory() as tmp:
+        depozit = os.path.join(tmp, "oglinda.git")
+        parinte = cloneaza(sursa, depozit)
+        fisiere = listeaza(depozit, parinte)
+        sterse = selecteaza_retrase(fisiere, pagini)
+        if not sterse:
+            return {"fisiere": 0, "commit": None, "sterse": [], "orphan": True}
+        directoare = pagini_din(sterse)
+        mesaj = (f"orphan: {len(directoare)} pagini grave scoase din istoricul public "
+                 f"(retentie 90 zile)")
+        commit = comite_orphan(depozit, parinte, sterse, mesaj)
+        # Commitul nu are părinte; arborele lui trebuie să fie exact arborele vechi minus sterse.
+        parinti = git(depozit, "rev-list", "--parents", "-n", "1", commit).decode().split()
+        if len(parinti) != 1:
+            raise Refuz(f"commitul orphan are parinti ({parinti[1:]}), ar fi rescris istoricul")
+        dupa = listeaza(depozit, commit)
+        if set(fisiere) - set(dupa) != set(sterse) or set(dupa) - set(fisiere):
+            raise Refuz("commitul orphan nu sterge exact paginile grave cerute")
+        if aplica:
+            impinge_orphan(depozit, commit, parinte, tinta)
+        return {"fisiere": len(sterse), "commit": commit, "sterse": directoare, "orphan": True}
+
+
+def pagini_grave() -> set[str]:
+    """Paginile din treapta `grav` care au atins pragul de 90 de zile (marcate în manifest)."""
+    from generator import anonimizare
+    from tools import manifest_retentie
+
+    manifest = manifest_retentie.incarca_manifest()
+    return {
+        rec["pagina_veche"]
+        for rec in manifest.get("decizii", {}).values()
+        if rec.get("tier") == anonimizare.GRAVITATE_GRAV
+        and rec.get("tier_aplicat_la")
+        and rec.get("pagina_veche")
+    }
+
+
+def comanda_orphan(aplica: bool) -> int:
+    pagini = pagini_grave()
+    if not pagini:
+        print(">> orphan: nicio pagina grava la pragul de 90 de zile")
+        return 0
+    rezultat = orphan(URL_CITIRE, aplica, pagini)
+    print(f">> orphan: {len(pagini)} pagini grave la prag, {rezultat['fisiere']} fisiere scoase; " + (
+        "nimic de publicat" if rezultat["commit"] is None
+        else f"{'PUBLICAT' if aplica else 'simulare'}: {rezultat['commit']}"))
+    return 0
+
+
 def comanda_retrase(aplica: bool) -> int:
     from generator import moderation
 
@@ -360,11 +513,11 @@ def comanda_plafon(aplica: bool) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Curata oglinda GitHub Pages printr-un commit normal.")
-    parser.add_argument("comanda", choices=["imagini", "plafon", "retrase"])
+    parser.add_argument("comanda", choices=["imagini", "plafon", "retrase", "orphan"])
     parser.add_argument("--aplica", action="store_true", help="publica; fara el e simulare")
     argumente = parser.parse_args()
     comanda = {"imagini": comanda_imagini, "plafon": comanda_plafon,
-               "retrase": comanda_retrase}[argumente.comanda]
+               "retrase": comanda_retrase, "orphan": comanda_orphan}[argumente.comanda]
     try:
         return comanda(argumente.aplica)
     except Refuz as refuz:

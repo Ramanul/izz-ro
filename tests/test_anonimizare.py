@@ -124,3 +124,53 @@ def test_zero_hit_in_html_randat():
     cale_sitemap = f"https://izz.ro/local/{p['slug']}/"
     assert "popescu" not in cale_sitemap
     assert "Popescu" not in p["title"]  # titlul de item in feed
+
+
+# --- Tranșa 2: treptele de retenție (decizia Fable, consult Arena 4/4) ---
+
+def test_gravitatea_e_monotona_pe_semnal_major():
+    # Fail-safe: un semnal major NU poate fi „ridicat" de contextul penal.
+    # „minor" + „reținut" rămâne grav; inversul ar fi o scăpare.
+    a = _art("Ion Popescu", "Bărbat reținut după ce un minor a fost rănit",
+             "Ion Popescu a fost reținut; un minor e implicat.")
+    assert anonimizare.classify_gravity(a) == anonimizare.GRAVITATE_GRAV
+    a2 = _art("Ion Popescu", "Profesor reținut pentru agresiune sexuală asupra unui elev",
+              "Ion Popescu e acuzat de agresiune sexuala.")
+    assert anonimizare.classify_gravity(a2) == anonimizare.GRAVITATE_GRAV
+
+
+def test_gravitatea_mediu_pe_context_penal_fara_semnal_major():
+    a = _art("Ion Popescu", "Ion Popescu, reținut pentru furt",
+             "Ion Popescu a fost reținut de polițiști.")
+    assert anonimizare.classify_gravity(a) == anonimizare.GRAVITATE_MEDIU
+
+
+def test_gravitatea_public_fara_semnal():
+    a = _art(None, "Anunț important: întrerupere temporară a energiei electrice",
+             "Detalii pe sursa.")
+    assert anonimizare.classify_gravity(a) == anonimizare.GRAVITATE_PUBLIC
+
+
+def test_gravitatea_nu_foloseste_semnale_noi():
+    # Decizia Fable: „SEMNALE_MAJORE neschimbat; fără semnale text noi în T2".
+    # Un spec despre cărți nu are semnal de retenție.
+    a = _art(None, "Despre Legea lui Unu și Alien Mind", "Text despre cărți.")
+    assert anonimizare.classify_gravity(a) == anonimizare.GRAVITATE_PUBLIC
+
+
+def test_motivele_sunt_coduri_interne():
+    a = _art("Ion Popescu", "Un minor a fost rănit", "Text.")
+    motive = anonimizare.motive_gravitate(a)
+    assert any(m.startswith("SEMNAL_MAJOR:") for m in motive)
+    assert all(" " not in m for m in motive)
+
+
+def test_slugul_nu_se_generaza_la_randare():
+    # Decizia Fable: slug-ul opac se generează la BUILD, nu la randare. `pregateste_articol`
+    # rămâne exact tranșa 1: doar inițialele, fără slug HMAC, fără flaguri de tier.
+    a = _art("Ion Popescu", "Bărbat reținut după ce un minor a fost rănit",
+             "Ion Popescu a fost reținut.", slug="ion-popescu-retinut")
+    idx = anonimizare.index_persoane([a])
+    p = anonimizare.pregateste_articol(a, idx)
+    assert p["slug"] == "i-p-retinut"
+    assert "_410_gone" not in p and "_orphan_push" not in p and "_gravitate" not in p
