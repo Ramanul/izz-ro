@@ -519036,7 +519036,7 @@
   }
  },
  "https://rasunetul.ro/incendiu-la-o-casa-lunca-ilvei": {
-  "sha256": "9de73e2d24a69b4fe9b0f695e05384d3d2d2c5303a7869bd527448045a84764b",
+  "sha256": "e182e9c65f6a28c2e8ff4714a86bbb6a61a8870ef4a689e64e5250efa5283b47",
   "anchors": [
    "ACR:smurd",
    "ENT:amplasat",
@@ -519057,13 +519057,13 @@
   "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T09:15:32+00:00",
-  "fetched_at": "2026-12-20T22:36:30.619126+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513072+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 2,
+   "comparisons": 3,
    "changed": 0,
    "first_at": "2026-12-20T13:31:25+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://timponline.ro/lunca-ilvei-o-afumatoare-a-declansat-un-incendiu-care-s-a-extins-la-casa-si-anexa": {
@@ -519081,19 +519081,19 @@
    "NUM:60"
   ],
   "mode": "FULL_TEXT",
-  "role": "ECHO",
+  "role": "INDEPENDENT_CONTRIBUTOR",
   "published": "2026-12-20T10:20:00+00:00",
-  "fetched_at": "2026-12-20T22:36:30.620321+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513115+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 2,
+   "comparisons": 3,
    "changed": 0,
    "first_at": "2026-12-20T13:31:25+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://aradon.ro/mapamond/ucraina-a-atacat-podul-crimeei-cu-peste-200-de-drone-si-rachete-2287095": {
-  "sha256": "1bbeca3fe54abfd55eeed8508530cc78c9ae626c5acbbe7d25adb3213122c674",
+  "sha256": "44f08e5606486193fc850290a82bac668f7f47ef735582dcc06b9a72fdb369fa",
   "anchors": [
    "ENT:aksiomov",
    "ENT:crimeea",
@@ -519103,7 +519103,6 @@
    "ENT:marea",
    "ENT:moscova",
    "ENT:neagra",
-   "ENT:podul",
    "ENT:presedin",
    "ENT:putin",
    "ENT:rusia",
@@ -519125,13 +519124,13 @@
   "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T08:38:36+00:00",
-  "fetched_at": "2026-12-20T13:31:25.494258+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513474+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T13:31:25+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://jurnalulolteniei.ro/pieton-lovit-de-o-masina-la-matasari": {
@@ -519538,7 +519537,7 @@
   }
  },
  "https://bizbrasov.ro/2026/12/20/politistii-comerciantii-targul-craciun": {
-  "sha256": "f3b4e753c4af23b7d306d4797636ba22b7890afbc76666ccf0b8270fedd25c02",
+  "sha256": "956859caaa474c7be7bdc31545c9a0055cb2f38f4eff62bafd7999ee18b2a775",
   "anchors": [
    "ACR:afaceri",
    "ACR:biz",
@@ -519622,13 +519621,13 @@
   "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T09:42:08+00:00",
-  "fetched_at": "2026-12-20T22:36:30.622289+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512758+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 2,
+   "comparisons": 3,
    "changed": 1,
    "first_at": "2026-12-20T13:31:25+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://dobrogeaonline.ro/cs-medgidia-termina-anul-cu-o-victorie-clara-in-fata-coronei-brasov-scor-3-0-la-volei": {
@@ -520431,13 +520430,13 @@
   "mode": "FULL_TEXT",
   "role": "INDEPENDENT_CONTRIBUTOR",
   "published": "2026-12-20T15:04:17+00:00",
-  "fetched_at": "2026-12-20T22:36:30.618932+00:00",
+  "fetched_at": "2026-12-21T02:16:21.511278+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://hotnews.ro/noile-lovituri-ale-ucrainei-asupra-podului-lui-putin-din-crimeea-au-blocat-complet-traficul-imaginile-difuzate-de-kiev-2438024": {
@@ -520582,13 +520581,13 @@
   "mode": "FULL_TEXT",
   "role": "CLONE",
   "published": "2026-12-20T21:32:00+00:00",
-  "fetched_at": "2026-12-20T22:36:30.619313+00:00",
+  "fetched_at": "2026-12-21T02:16:21.511193+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://stirileprotv.ro/stiri/sport/papa-leon-al-xiv-lea-a-salutat-delegatia-romaniei-la-vatican-suveranul-pontif-a-amintit-de-festivalul-olimpic-brasov-2027.html": {
@@ -520829,13 +520828,13 @@
   "mode": "FULL_TEXT",
   "role": "ECHO",
   "published": "2026-12-20T18:05:53+00:00",
-  "fetched_at": "2026-12-20T22:36:30.621571+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512504+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://bzi.ro/bugetul-pentru-2027-aproape-gata-alexandru-nazare-anunta-cand-va-fi-finalizat-proiectul-si-cati-bani-primesc-primariile-5663672": {
@@ -521510,17 +521509,17 @@
   "mode": "FULL_TEXT",
   "role": "CLONE",
   "published": "2026-12-20T16:55:25+00:00",
-  "fetched_at": "2026-12-20T22:36:30.622156+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512573+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://economica.net/ucraina-afirma-ca-a-blocat-complet-traficul-pe-podul-crimeei_1006849.html": {
-  "sha256": "efee01e22478748cc4cea32dacc87dca6879677ac17130246a3fab7aabd5d0c7",
+  "sha256": "56978998c96cd7dcab3ddcda866cae5b19def0f6caa838ab1ad24fdb2434b303",
   "anchors": [
    "ENT:adauga",
    "ENT:aksionov",
@@ -521535,7 +521534,6 @@
    "ENT:negre",
    "ENT:podul",
    "ENT:serghei",
-   "ENT:ucraina",
    "ENT:ucrainei",
    "NUM:20",
    "NUM:200",
@@ -521545,17 +521543,17 @@
   "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T15:19:15+00:00",
-  "fetched_at": "2026-12-20T22:36:30.622103+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513290+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://digi24.ro/stiri/actualitate/europarlamentarul-victor-negrescu-e-momentul-ca-ue-si-nato-sa-lanseze-o-misiune-de-securitate-maritima-la-marea-neagra-4088421": {
-  "sha256": "ee6b1fac0e19e23139c681cb83a2c1cc36d31836f37721f002f4f480f05318ec",
+  "sha256": "ad5498b66d4a820d09c97a961eba935d6ba87a58950a8825f8c57df38001d0f2",
   "anchors": [
    "ACR:aspides",
    "ACR:nato",
@@ -521596,13 +521594,13 @@
   "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T12:14:17+00:00",
-  "fetched_at": "2026-12-20T22:36:30.620616+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512610+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://digi24.ro/stiri/actualitate/social/rezultate-loto-20-decembrie-2026-report-de-peste-5-milioane-de-lei-la-6-49-la-joker-sunt-in-joc-peste-125-milioane-de-lei-4087013": {
@@ -522181,14 +522179,22 @@
   }
  },
  "https://economica.net/atac-informatic-la-cel-mai-mare-lant-de-magazine-din-franta_1006870.html": {
-  "sha256": "d7c48069b724fe58ad155731d924355259ceae0531b7d633d00707d62ce06a02",
+  "sha256": "fef1b000956e3c00c04c85ed56fc8357a04aef6b8bdac5cd04b01c7a72278b80",
   "anchors": [
-   "ENT:franta"
+   "ACR:sms",
+   "ENT:adauga",
+   "ENT:cnil",
+   "ENT:comisia",
+   "ENT:commissi",
+   "ENT:europa",
+   "ENT:franta",
+   "ENT:informat",
+   "ENT:leclerc"
   ],
-  "mode": "RSS_FALLBACK",
+  "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T17:27:40+00:00",
-  "fetched_at": "2026-12-20T22:36:30.621099+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512457+00:00",
   "text_observations": {
    "v": 1,
    "comparisons": 0,
@@ -522290,7 +522296,7 @@
   }
  },
  "https://alba24.ro/salariul-minim-2027-de-ce-a-fost-propusa-suma-de-4-600-de-lei-desi-a-fost-analizata-si-varianta-de-5-079-de-lei-1173736.html": {
-  "sha256": "1daab59e1b28fdb011c5586099c08c3ae788ac7b0f68851003a804703f55b249",
+  "sha256": "d27d0b372e66d1f122cb58b8f173eaa158b22ddb9dafc5c8052a5b8c857c4aef",
   "anchors": [
    "ACR:oug",
    "ACR:stirea",
@@ -522369,13 +522375,13 @@
   "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T12:40:48+00:00",
-  "fetched_at": "2026-12-20T22:36:30.621304+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512136+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://pressalert.ro/2026/12/o-femeie-si-patru-copii-au-fost-salvati-dintr-o-padure-dupa-ce-masina-le-a-ramas-impotmolita-pe-un-drum-forestier": {
@@ -522540,17 +522546,17 @@
   "mode": "FULL_TEXT",
   "role": "DERIVED",
   "published": "2026-12-20T15:00:21+00:00",
-  "fetched_at": "2026-12-20T22:36:30.621432+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512063+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://economica.net/un-conac-din-transilvania-din-1750-e-scos-la-vanzare-cu-235-000-de-euro_1006836.html": {
-  "sha256": "7931e665c3bd235735a26df96bd55def8dd6b764ef9476ad8217d205c6925950",
+  "sha256": "8d00c3619330f2cb77d0b64b0b19427618b205bcadb72e93de80ddb3fb9993cd",
   "anchors": [
    "ACR:xviii",
    "ENT:adauga",
@@ -522582,13 +522588,13 @@
   "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T12:03:25+00:00",
-  "fetched_at": "2026-12-20T22:36:30.622439+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513213+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://observatorulph.ro/international/2807836-cutremur-cu-magnitudinea-57-in-estul-turciei-cinci-persoane-au-fost-ranite": {
@@ -522903,13 +522909,13 @@
   "mode": "FULL_TEXT",
   "role": "DERIVED",
   "published": "2026-12-20T15:00:27+00:00",
-  "fetched_at": "2026-12-20T22:36:30.621476+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512548+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 1,
+   "comparisons": 2,
    "changed": 0,
    "first_at": "2026-12-20T18:34:21+00:00",
-   "last_at": "2026-12-20T22:36:30+00:00"
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://gorjeanul.ro/ultima-ora/mai-multi-bani-pentru-bugetele-locale-in-2027": {
@@ -524114,7 +524120,7 @@
   }
  },
  "https://gsp.ro/sporturi/handbal/soc-la-campionatul-european-norvegia-a-depus-contestatie-contra-rezultatului-din-finala-mica-1011143.html": {
-  "sha256": "0f927704d457065f214b32fcb7f58bb01e5faab14e1353d5443592cc96b2330a",
+  "sha256": "e16cb126d8229e3f1a883bf1d3cc0c82567ca3a0f021ab6daeb13f101260bbb0",
   "anchors": [
    "ACR:aparitie",
    "ACR:bravo",
@@ -524126,7 +524132,6 @@
    "ENT:an",
    "ENT:andrea",
    "ENT:antrenor",
-   "ENT:articol",
    "ENT:atena",
    "ENT:campion",
    "ENT:campiona",
@@ -524142,6 +524147,7 @@
    "ENT:european",
    "ENT:fotbalis",
    "ENT:foto",
+   "ENT:germania",
    "ENT:ghenea",
    "ENT:gjekstad",
    "ENT:golovin",
@@ -524198,19 +524204,19 @@
    "Q:e2dc00626b16"
   ],
   "mode": "FULL_TEXT",
-  "role": "ROOT",
+  "role": "ECHO",
   "published": "2026-12-20T18:21:56+00:00",
-  "fetched_at": "2026-12-20T22:36:30.619104+00:00",
+  "fetched_at": "2026-12-21T02:16:21.511921+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T22:36:30+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://gsp.ro/sporturi/handbal/live-franta-germania-marea-finala-de-la-campionatul-european-de-handbal-feminin-1010998.html": {
-  "sha256": "fc4f70a93124a4b99adc9ce2b852c26a892a43cacd4cb838033dfa857927c234",
+  "sha256": "83155508395d5854ba38a620164801fea482ce1794c1cbe0ea62147db657ac73",
   "anchors": [
    "ACR:aparitie",
    "ACR:ehf",
@@ -524296,13 +524302,13 @@
   "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T18:25:00+00:00",
-  "fetched_at": "2026-12-20T22:36:30.619277+00:00",
+  "fetched_at": "2026-12-21T02:16:21.511425+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T22:36:30+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://as.ro/fotbal/liga-1/dinamo-rapid-1-2-daniel-pancu-a-castigat-duelul-cu-nuno-campos-si-e-lider-in-liga-1-727396.html": {
@@ -524775,7 +524781,7 @@
   }
  },
  "https://g4media.ro/franta-a-castigat-campionatul-european-de-handbal-feminin-2026-dupa-o-victorie-clara-in-fata-germaniei.html": {
-  "sha256": "f90622b75e69d61cdd57bfcca286bb0d87f519dc55076460aaa5eaa6161a35db",
+  "sha256": "c748b4b1fea4ec5fc880bcbad308db10588b8c20ba86712791459499f755a152",
   "anchors": [
    "ACR:afp",
    "ACR:ehf",
@@ -524820,7 +524826,6 @@
    "ENT:markus",
    "ENT:medalia",
    "ENT:mediafax",
-   "ENT:minko",
    "ENT:nicolas",
    "ENT:nieke",
    "ENT:njinkeu",
@@ -524856,18 +524861,19 @@
    "NUM:53",
    "NUM:57.14",
    "NUM:6",
-   "NUM:8.845"
+   "NUM:8.845",
+   "NUM:923"
   ],
   "mode": "FULL_TEXT",
   "role": "DERIVED",
   "published": "2026-12-20T19:06:55+00:00",
-  "fetched_at": "2026-12-20T22:36:30.620411+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512325+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T22:36:30+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://economica.net/zelenski-anunta-ca-pana-la-sfarsitul-anului-ucraina-va-primi-din-partea-ue-aproape-10-miliarde-de-euro_1006877.html": {
@@ -524900,13 +524906,13 @@
   "mode": "FULL_TEXT",
   "role": "ROOT",
   "published": "2026-12-20T19:12:41+00:00",
-  "fetched_at": "2026-12-20T22:36:30.620433+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512481+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T22:36:30+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://alba24.ro/solstitiul-de-iarna-2026-pe-21-decembrie-cea-mai-scurta-zi-si-cea-mai-lunga-noapte-din-an-cat-dureaza-ziua-in-alba-1173710.html": {
@@ -525040,13 +525046,13 @@
   "mode": "FULL_TEXT",
   "role": "INDEPENDENT_CONTRIBUTOR",
   "published": "2026-12-20T19:27:16+00:00",
-  "fetched_at": "2026-12-20T22:36:30.620519+00:00",
+  "fetched_at": "2026-12-21T02:16:21.511052+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T22:36:30+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://prosport.ro/fotbal-intern/daniel-pancu-derby-dinamo-rapid-nuno-campos-20593001": {
@@ -525156,13 +525162,13 @@
   "mode": "FULL_TEXT",
   "role": "CLONE",
   "published": "2026-12-20T20:34:21+00:00",
-  "fetched_at": "2026-12-20T22:36:30.620587+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512691+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T22:36:30+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://focuspress.ro/cs-navodari-la-erasmus-sport-info-day-2027-florentina-oprea-bruxelles-mi-a-oferit-bucuria-de-a-intalni-oameni-care-impartasesc-aceeasi-pasiune-pentru-sport-efd5d54a4": {
@@ -525262,7 +525268,7 @@
   }
  },
  "https://cvlpress.ro/20.12.2026/franta-campioana-europeana-la-handbal-feminin": {
-  "sha256": "cc62e6bfa4a868b4861588559a328f6ccee253a16397f80a3054497c556baa49",
+  "sha256": "090ef744dcc5b9511d19d9e738dd36fef2bfda84dceef7ce429fb6e776a0c69f",
   "anchors": [
    "ACR:mvp",
    "ENT:gardillo",
@@ -525277,6 +525283,7 @@
    "ENT:rapid",
    "ENT:sebastie",
    "ENT:ungariei",
+   "NUM:1",
    "NUM:15",
    "NUM:18",
    "NUM:19",
@@ -525284,22 +525291,20 @@
    "NUM:28",
    "NUM:33",
    "NUM:38",
-   "NUM:4",
    "NUM:41",
    "NUM:51",
-   "NUM:6",
-   "NUM:8"
+   "NUM:6"
   ],
   "mode": "FULL_TEXT",
   "role": "ECHO",
   "published": "2026-12-20T20:52:46+00:00",
-  "fetched_at": "2026-12-20T22:36:30.620800+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512890+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T22:36:30+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://sfatulparintilor.ro/discover-hub/horoscopul-solstitiului-de-iarna-din-21-decembrie-cea-mai-lunga-noapte-din-2026-aduce-mesaje-puternice-pentru-toate-zodiile": {
@@ -525435,13 +525440,13 @@
   "mode": "FULL_TEXT",
   "role": "DERIVED",
   "published": "2026-12-20T18:43:49+00:00",
-  "fetched_at": "2026-12-20T22:36:30.620952+00:00",
+  "fetched_at": "2026-12-21T02:16:21.511766+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T22:36:30+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://focuspress.ro/varujan-vosganian-trage-un-semnal-de-alarma-privind-declinul-pietei-de-carte-din-romania-guvernul-a-ales-sa-fie-de-partea-inteligentei-artificiale-impotriva-cartii-tiparite-52e0eee38": {
@@ -525743,12 +525748,13 @@
   }
  },
  "https://cvlpress.ro/20.12.2026/rapid-lider-cel-putin-o-zi": {
-  "sha256": "cfd00868e3f6833b24c51dfe639733dd6504347aaf7cb605f14089453c08e33e",
+  "sha256": "815b801649f0ba21e4fc297af926e8e648b5f137afc95d2ab6fc255de4d1b776",
   "anchors": [
    "ACR:cfr",
    "ACR:fcsb",
    "ACR:uta",
    "ENT:arena",
+   "ENT:bucurest",
    "ENT:cirjan",
    "ENT:cluj",
    "ENT:corvin",
@@ -525772,19 +525778,18 @@
    "NUM:4",
    "NUM:54",
    "NUM:6",
-   "NUM:8",
    "NUM:89"
   ],
   "mode": "FULL_TEXT",
-  "role": "ECHO",
+  "role": "INDEPENDENT_CONTRIBUTOR",
   "published": "2026-12-20T21:20:20+00:00",
-  "fetched_at": "2026-12-20T22:36:30.621250+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513403+00:00",
   "text_observations": {
    "v": 1,
-   "comparisons": 0,
+   "comparisons": 1,
    "changed": 0,
-   "first_at": null,
-   "last_at": null
+   "first_at": "2026-12-20T22:36:30+00:00",
+   "last_at": "2026-12-21T02:16:21+00:00"
   }
  },
  "https://dobrogeaonline.ro/varujan-vosganian-avertizeaza-asupra-declinului-pietei-de-carte-din-romania-guvernul-a-ales-inteligenta-artificiala-in-detrimentul-cartii-tiparite": {
@@ -526349,6 +526354,535 @@
   "role": "DERIVED",
   "published": "2026-12-20T18:14:14+00:00",
   "fetched_at": "2026-12-20T22:36:30.622621+00:00",
+  "text_observations": {
+   "v": 1,
+   "comparisons": 0,
+   "changed": 0,
+   "first_at": null,
+   "last_at": null
+  }
+ },
+ "https://gsp.ro/opinii/cele-mai-tari-imagini-de-la-campionatul-european-romania-nou-lider-1010278.html": {
+  "sha256": "7f6b542c67bbe868805a974f242a39d92464ef99da04e5aa9303054fd60168d7",
+  "anchors": [
+   "ACR:aparitie",
+   "ACR:ehf",
+   "ACR:gsp",
+   "ENT:adrian",
+   "ENT:bistrita",
+   "ENT:boiciuc",
+   "ENT:brnovic",
+   "ENT:campion",
+   "ENT:campiona",
+   "ENT:chiar",
+   "ENT:cluj",
+   "ENT:comentar",
+   "ENT:como",
+   "ENT:crina",
+   "ENT:cristi",
+   "ENT:danemarc",
+   "ENT:david",
+   "ENT:deila",
+   "ENT:dincolo",
+   "ENT:discover",
+   "ENT:doua",
+   "ENT:euro",
+   "ENT:europa",
+   "ENT:europene",
+   "ENT:franta",
+   "ENT:gardillo",
+   "ENT:ghenea",
+   "ENT:gloriei",
+   "ENT:golovin",
+   "ENT:goog",
+   "ENT:istrate",
+   "ENT:julie",
+   "ENT:katowice",
+   "ENT:kerekes",
+   "ENT:ligii",
+   "ENT:livescor",
+   "ENT:lorena",
+   "ENT:madalina",
+   "ENT:mihaela",
+   "ENT:mihai",
+   "ENT:mihaila",
+   "ENT:milan",
+   "ENT:napoca",
+   "ENT:news",
+   "ENT:oradea",
+   "ENT:ostase",
+   "ENT:pagina",
+   "ENT:pintea",
+   "ENT:polonia",
+   "ENT:preda",
+   "ENT:publicat",
+   "ENT:raicea",
+   "ENT:reistad",
+   "ENT:romania",
+   "ENT:romaniei",
+   "ENT:rushfeld",
+   "ENT:scaglion",
+   "ENT:siro",
+   "ENT:spania",
+   "ENT:tatjana",
+   "ENT:thale",
+   "ENT:ultima",
+   "ENT:ungaria",
+   "ENT:ungariei",
+   "ENT:urmarest",
+   "ENT:vladimir",
+   "ENT:whatsapp",
+   "NUM:0",
+   "NUM:00",
+   "NUM:01",
+   "NUM:150",
+   "NUM:2024",
+   "NUM:21",
+   "NUM:27",
+   "NUM:31",
+   "NUM:52",
+   "NUM:59",
+   "NUM:8",
+   "NUM:88.9",
+   "Q:0f3f02a0c138"
+  ],
+  "mode": "FULL_TEXT",
+  "role": "ECHO",
+  "published": "2026-12-20T22:52:50+00:00",
+  "fetched_at": "2026-12-21T02:16:21.511856+00:00",
+  "text_observations": {
+   "v": 1,
+   "comparisons": 0,
+   "changed": 0,
+   "first_at": null,
+   "last_at": null
+  }
+ },
+ "https://as.ro/fotbal/rapid/daniel-pancu-ingandurat-dupa-victoria-cu-dinamo-probleme-sunt-la-ce-capitol-spune-tehnicianul-ca-a-facut-istorie-cu-rapid-727645.html": {
+  "sha256": "68f7d09e02806719b6ab529dfbbf2af3d92db8b411b483cf1be5fd737cb4fe54",
+  "anchors": [
+   "ENT:antena",
+   "ENT:bucurest",
+   "ENT:craiova",
+   "ENT:daniel",
+   "ENT:digi",
+   "ENT:dinamo",
+   "ENT:echipa",
+   "ENT:favorita",
+   "ENT:liga",
+   "ENT:pancu",
+   "ENT:probleme",
+   "ENT:rapid",
+   "ENT:sport",
+   "ENT:sunt",
+   "ENT:superlig",
+   "NUM:1",
+   "NUM:2",
+   "NUM:20",
+   "Q:2d36a6c5b53a",
+   "Q:d4a79e76351e"
+  ],
+  "mode": "FULL_TEXT",
+  "role": "ROOT",
+  "published": "2026-12-20T20:46:03+00:00",
+  "fetched_at": "2026-12-21T02:16:21.512951+00:00",
+  "text_observations": {
+   "v": 1,
+   "comparisons": 0,
+   "changed": 0,
+   "first_at": null,
+   "last_at": null
+  }
+ },
+ "https://cursdeguvernare.ro/nyt-rusia-in-spatele-distrugerii-fabricii-sarbe-de-explozivi.html": {
+  "sha256": "3aee40b2d09df210bec2ebcb54e7397b84366ed192077f976e8adc57be075650",
+  "anchors": [
+   "ACR:cia",
+   "ACR:gru",
+   "ACR:nyt",
+   "ACR:odni",
+   "ACR:robor",
+   "ACR:sua",
+   "ACR:ue",
+   "ENT:agerpres",
+   "ENT:aleksand",
+   "ENT:artico",
+   "ENT:associat",
+   "ENT:autostra",
+   "ENT:baric",
+   "ENT:belgrad",
+   "ENT:biro",
+   "ENT:bratisla",
+   "ENT:britanie",
+   "ENT:cele",
+   "ENT:chirlesa",
+   "ENT:consili",
+   "ENT:criminal",
+   "ENT:director",
+   "ENT:dominanc",
+   "ENT:drone",
+   "ENT:etichete",
+   "ENT:eurojust",
+   "ENT:faci",
+   "ENT:france",
+   "ENT:goog",
+   "ENT:harta",
+   "ENT:informat",
+   "ENT:iskra",
+   "ENT:legoland",
+   "ENT:listei",
+   "ENT:marea",
+   "ENT:miercuri",
+   "ENT:moldovei",
+   "ENT:moody",
+   "ENT:nationa",
+   "ENT:news",
+   "ENT:occident",
+   "ENT:parchet",
+   "ENT:pentagon",
+   "ENT:postare",
+   "ENT:presse",
+   "ENT:raport",
+   "ENT:razboi",
+   "ENT:reteaua",
+   "ENT:romania",
+   "ENT:rusia",
+   "ENT:rusiei",
+   "ENT:securita",
+   "ENT:serbia",
+   "ENT:serbiei",
+   "ENT:state",
+   "ENT:student",
+   "ENT:studiu",
+   "ENT:tanjug",
+   "ENT:times",
+   "ENT:twitter",
+   "ENT:ucraina",
+   "ENT:ucrainei",
+   "ENT:unite",
+   "ENT:vucic",
+   "ENT:york",
+   "NUM:1.553",
+   "NUM:1.800",
+   "NUM:11",
+   "NUM:12",
+   "NUM:16",
+   "NUM:17",
+   "NUM:2.000",
+   "NUM:2022",
+   "NUM:27",
+   "NUM:30",
+   "NUM:321",
+   "NUM:8",
+   "NUM:800",
+   "NUM:914",
+   "Q:df45d4910dd5"
+  ],
+  "mode": "FULL_TEXT",
+  "role": "ROOT",
+  "published": "2026-12-20T08:34:08+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513014+00:00",
+  "text_observations": {
+   "v": 1,
+   "comparisons": 0,
+   "changed": 0,
+   "first_at": null,
+   "last_at": null
+  }
+ },
+ "https://spotmedia.ro/stiri/eveniment/ziua-1761-sapte-explozii-in-patru-minute-la-harkov-ucraina-a-lovit-o-baza-de-drone-shahed-si-o-mare-rafinarie-ruseasca-noi-explozii-la-podul-crimeei": {
+  "sha256": "f2b975218878061803daa0b60b3ab05d507a8979543a36d0ffadf5b578b27479",
+  "anchors": [
+   "ACR:firms",
+   "ACR:osint",
+   "ENT:adauga",
+   "ENT:akhtarsk",
+   "ENT:autorita",
+   "ENT:bridge",
+   "ENT:crimean",
+   "ENT:crimeei",
+   "ENT:defense",
+   "ENT:emmanuel",
+   "ENT:fire",
+   "ENT:flamingo",
+   "ENT:forces",
+   "ENT:general",
+   "ENT:goog",
+   "ENT:harkov",
+   "ENT:herson",
+   "ENT:kerci",
+   "ENT:krai",
+   "ENT:krasnoda",
+   "ENT:macron",
+   "ENT:marco",
+   "ENT:marea",
+   "ENT:ministry",
+   "ENT:neagra",
+   "ENT:odesa",
+   "ENT:pod",
+   "ENT:point",
+   "ENT:primorsk",
+   "ENT:razboi",
+   "ENT:rubio",
+   "ENT:rusia",
+   "ENT:rusiei",
+   "ENT:russia",
+   "ENT:russian",
+   "ENT:shahed",
+   "ENT:staff",
+   "ENT:ucraina",
+   "ENT:ucrainei",
+   "ENT:ukraine",
+   "ENT:ukrainia",
+   "ENT:washingt",
+   "ENT:zaporoji",
+   "ENT:zelenski",
+   "NUM:1.000",
+   "NUM:125",
+   "NUM:1761",
+   "NUM:2.200",
+   "NUM:20",
+   "NUM:200",
+   "NUM:230",
+   "NUM:25",
+   "NUM:311",
+   "NUM:40.000",
+   "NUM:5",
+   "NUM:5.046",
+   "NUM:50.000",
+   "NUM:65"
+  ],
+  "mode": "FULL_TEXT",
+  "role": "INDEPENDENT_CONTRIBUTOR",
+  "published": "2026-12-20T21:50:00+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513057+00:00",
+  "text_observations": {
+   "v": 1,
+   "comparisons": 0,
+   "changed": 0,
+   "first_at": null,
+   "last_at": null
+  }
+ },
+ "https://europalibera.md/a/serviciile-americane-de-informatii-vad-mana-gru-in-exploziile-de-la-fabrica-de-armament-din-serbia/33924408.html": {
+  "sha256": "0e4844adf6d43f51993ee0120b3bccced3ed5db26a9ba41a7cb3d9fa7be4f6c0",
+  "anchors": [
+   "ACR:cia",
+   "ACR:gru",
+   "ACR:nato",
+   "ACR:rfe",
+   "ACR:sua",
+   "ACR:ue",
+   "ACR:washington",
+   "ENT:alba",
+   "ENT:aleksand",
+   "ENT:belgrad",
+   "ENT:britanie",
+   "ENT:bulgarie",
+   "ENT:cehia",
+   "ENT:centru",
+   "ENT:comisiei",
+   "ENT:cooperar",
+   "ENT:craciun",
+   "ENT:cred",
+   "ENT:este",
+   "ENT:europa",
+   "ENT:europei",
+   "ENT:europene",
+   "ENT:externe",
+   "ENT:germania",
+   "ENT:goog",
+   "ENT:iskra",
+   "ENT:kiev",
+   "ENT:kremlin",
+   "ENT:leyen",
+   "ENT:libera",
+   "ENT:marea",
+   "ENT:marii",
+   "ENT:minister",
+   "ENT:moscova",
+   "ENT:moscovei",
+   "ENT:neagra",
+   "ENT:news",
+   "ENT:nicusor",
+   "ENT:presedin",
+   "ENT:prin",
+   "ENT:putin",
+   "ENT:romania",
+   "ENT:romaniei",
+   "ENT:rusia",
+   "ENT:rusiei",
+   "ENT:rusii",
+   "ENT:securita",
+   "ENT:serbia",
+   "ENT:serbiei",
+   "ENT:servicii",
+   "ENT:state",
+   "ENT:times",
+   "ENT:ucraina",
+   "ENT:ucrainei",
+   "ENT:uniunea",
+   "ENT:ursula",
+   "ENT:vladimir",
+   "ENT:washingt",
+   "ENT:wilson",
+   "ENT:wiswesse",
+   "ENT:york",
+   "NUM:1.700",
+   "NUM:12",
+   "NUM:14",
+   "NUM:16",
+   "NUM:19",
+   "NUM:200",
+   "NUM:2022",
+   "NUM:25",
+   "NUM:6.000",
+   "NUM:70",
+   "Q:04f080b5ea9f",
+   "Q:11ff865a8b2c",
+   "Q:1451e7e96dc2",
+   "Q:1ef403ee0c42",
+   "Q:3fcad5008987",
+   "Q:8848d3cbb7ab",
+   "Q:daa70f6b2dc4",
+   "Q:dd983a234d4e",
+   "Q:ff6b297bf2eb"
+  ],
+  "mode": "FULL_TEXT",
+  "role": "INDEPENDENT_CONTRIBUTOR",
+  "published": "2026-12-20T09:08:46+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513190+00:00",
+  "text_observations": {
+   "v": 1,
+   "comparisons": 0,
+   "changed": 0,
+   "first_at": null,
+   "last_at": null
+  }
+ },
+ "https://g4media.ro/rapid-bucuresti-castiga-derby-ul-etapei-cu-dinamo-si-urca-provizoriu-pe-primul-loc.html": {
+  "sha256": "dad60e1295a0426989c5455c901927244c4e9076b485c0c18f9c94a7ee01c3cf",
+  "anchors": [
+   "ACR:fcsb",
+   "ENT:adauga",
+   "ENT:aioani",
+   "ENT:alberto",
+   "ENT:alexandr",
+   "ENT:arena",
+   "ENT:armstron",
+   "ENT:asculta",
+   "ENT:bubanja",
+   "ENT:bucurest",
+   "ENT:campos",
+   "ENT:catalin",
+   "ENT:cirjan",
+   "ENT:cluj",
+   "ENT:craiova",
+   "ENT:daniel",
+   "ENT:danny",
+   "ENT:dinamo",
+   "ENT:facebook",
+   "ENT:galati",
+   "ENT:hintsa",
+   "ENT:ianis",
+   "ENT:kamara",
+   "ENT:kramer",
+   "ENT:lars",
+   "ENT:marian",
+   "ENT:mediafax",
+   "ENT:mohammed",
+   "ENT:musi",
+   "ENT:national",
+   "ENT:nuno",
+   "ENT:oliver",
+   "ENT:onea",
+   "ENT:oprut",
+   "ENT:otel",
+   "ENT:pancu",
+   "ENT:pascual",
+   "ENT:rapid",
+   "ENT:raul",
+   "ENT:razvan",
+   "ENT:rosca",
+   "ENT:soro",
+   "ENT:superlig",
+   "ENT:sursa",
+   "ENT:tarba",
+   "ENT:universi",
+   "ENT:vladan",
+   "ENT:vulturar",
+   "NUM:0",
+   "NUM:1",
+   "NUM:11",
+   "NUM:2",
+   "NUM:20",
+   "NUM:2026",
+   "NUM:21",
+   "NUM:24",
+   "NUM:35",
+   "NUM:38",
+   "NUM:39",
+   "NUM:4",
+   "NUM:42",
+   "NUM:44",
+   "NUM:54",
+   "NUM:88",
+   "NUM:89"
+  ],
+  "mode": "FULL_TEXT",
+  "role": "DERIVED",
+  "published": "2026-12-20T20:22:43+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513377+00:00",
+  "text_observations": {
+   "v": 1,
+   "comparisons": 0,
+   "changed": 0,
+   "first_at": null,
+   "last_at": null
+  }
+ },
+ "https://aradon.ro/mapamond/nyt-rusia-ar-fi-in-spatele-distrugerii-fabricii-sarbe-de-explozivi-cred-serviciile-secrete-americane-2287344": {
+  "sha256": "7ddf89579061d0f5871e114fa9fa7f98ae55bd9947c490e9752fa20ac376a2aa",
+  "anchors": [
+   "ACR:cia",
+   "ACR:gru",
+   "ACR:odni",
+   "ACR:sua",
+   "ACR:ue",
+   "ENT:aleksand",
+   "ENT:baric",
+   "ENT:belgrad",
+   "ENT:biro",
+   "ENT:director",
+   "ENT:france",
+   "ENT:informat",
+   "ENT:iskra",
+   "ENT:listei",
+   "ENT:nationa",
+   "ENT:occident",
+   "ENT:presse",
+   "ENT:prva",
+   "ENT:rusia",
+   "ENT:rusiei",
+   "ENT:save",
+   "ENT:serbia",
+   "ENT:student",
+   "ENT:times",
+   "ENT:ucraina",
+   "ENT:ucrainei",
+   "ENT:vucic",
+   "ENT:york",
+   "NUM:1.800",
+   "NUM:11",
+   "NUM:12",
+   "NUM:16",
+   "NUM:2022",
+   "NUM:27"
+  ],
+  "mode": "FULL_TEXT",
+  "role": "ECHO",
+  "published": "2026-12-20T19:19:58+00:00",
+  "fetched_at": "2026-12-21T02:16:21.513545+00:00",
   "text_observations": {
    "v": 1,
    "comparisons": 0,

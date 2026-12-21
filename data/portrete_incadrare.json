@@ -9762,6 +9762,11 @@
 "respins": "fata-mica",
 "sha256": "68e7b7f22c39386453de1e81c0188a57ada9b575b7fab334d0f4094db86a1ec9"
 },
+"portraits/ioan-de-hunedoara.jpg": {
+"fete": 2,
+"respins": "grup",
+"sha256": "f2d9b58afbc21497627c4fb09e9877d209b8e1387be2b7f9ddb6fbf0194fa187"
+},
 "portraits/ioan-ovidiu-sabau.jpg": {
 "fete": 1,
 "poz": "50% 0%",
@@ -22541,6 +22546,16 @@
 "pw": 130.38,
 "px": -13.86,
 "py": -11.22
+}
+},
+"portraits/walt-disney.jpg": {
+"fete": 1,
+"poz": "50% 50%",
+"sha256": "e28e0b1643250d108accb3713833e9510fcb9c5ed5930583dee35205a199cc35",
+"taiere": {
+"pw": 100.0,
+"px": 0.0,
+"py": -24.94
 }
 },
 "portraits/walter-mazzarri.jpg": {
