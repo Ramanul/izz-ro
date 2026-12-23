@@ -2912,7 +2912,7 @@ def _write_headers() -> None:
         assert gazda_turnstile in _val, f"csp_ranit lipseste {gazda_turnstile} in {_dir}"
     # /cauta/ ruleaza Pagefind: compilarea modulului WASM cere 'wasm-unsafe-eval'
     # in script-src, altfel cautarea cade tacut pe modul simplificat (doar titluri).
-    # Exceptia sta doar pe calea /cauta/, ca la /legal/ranit/ mai sus.
+    # Exceptia sta doar pe calea /cauta/ si pe scriptul workerului Pagefind (mai jos).
     csp_cauta = csp.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", 1)
     assert "'wasm-unsafe-eval'" in csp_cauta.split("script-src ", 1)[1].split(";", 1)[0]
     _write(os.path.join(OUT_DIR, "_headers"),
@@ -2958,6 +2958,11 @@ def _write_headers() -> None:
            "  Cache-Control: public, max-age=0, must-revalidate\n"
            "/_pagefind/pagefind.js\n  ! Cache-Control\n"
            "  Cache-Control: public, max-age=0, must-revalidate\n"
+           # Pagefind compileaza WASM-ul intr-un Web Worker, iar un worker NU mosteneste CSP-ul
+           # paginii: il ia din antetele propriului script. Cu exceptia doar pe /cauta/*,
+           # fiecare cautare cadea cu CompileError (masurat live 2026-12-23).
+           "/_pagefind/pagefind-worker.js\n  ! Content-Security-Policy\n"
+           f"  Content-Security-Policy: {csp_cauta}\n"
            "/search-index.json\n  ! Cache-Control\n"
            "  Cache-Control: public, max-age=0, must-revalidate\n"
            "/favicon.svg\n  Cache-Control: public, max-age=2592000\n"

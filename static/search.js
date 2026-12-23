@@ -342,6 +342,9 @@
       }).catch(function () {
         if (idCerere !== cerere) return;
         out.setAttribute("aria-busy", "false");
+        // Motorul s-a incarcat, dar nu poate cauta (ex. WASM blocat). Il scoatem din uz, ca
+        // pagina sa SPUNA ca e in modul simplificat: altfel „Niciun rezultat" ar fi neadevarat.
+        pagefind = null;
         var rezultat = cautaInTitluri(termeni);
         deseneaza(rezultat.hits, rezultat.total, termeni, cat);
       });
