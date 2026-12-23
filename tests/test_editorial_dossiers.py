@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from jinja2 import ChoiceLoader, DictLoader, Environment, FileSystemLoader, select_autoescape
 
-from generator import dossiers, editorial, publication, render
+from generator import ajutor, dossiers, editorial, publication, render, ton
 
 ROOT = Path(__file__).resolve().parents[1]
 NOW = datetime(2026, 10, 19, tzinfo=timezone.utc)
@@ -64,6 +64,15 @@ def html(template, **ctx):
     ]), autoescape=select_autoescape(["html"]))
     env.filters["cat_label"] = lambda category: category
     env.filters["href_extern"] = render._href_extern
+    # Aceleasi filtre ca in render._env() pentru _card.html (D1/D5, 14.12.2026):
+    # fara ele, macro-ul cardului nu compileaza in mediul gol de aici.
+    env.filters["subiect_greu"] = lambda a: ton.subiect_greu(
+        a.get("display_title") or a.get("title") or "", a.get("category") or "")
+    env.filters["subiect_greu_pagina"] = lambda a: ton.subiect_greu_pagina(
+        a.get("display_title") or a.get("title") or "",
+        a.get("synthesis") if a.get("model") == "C" else a.get("teaser"),
+        a.get("category") or "")
+    env.filters["ajutor_pentru"] = lambda a: ajutor.intrari_pentru(a)
     return env.get_template(template).render(base="", site={"name": "izz.ro"}, **ctx)
 
 

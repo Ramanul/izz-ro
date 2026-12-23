@@ -126,7 +126,9 @@ def crop_to(im, w: int, h: int, focus_y: float | None = None):
         top = target_y - h // 2
         top = max(0, min(top, nh - h))
     else:
-        top = (nh - h) // 2
+        # Fara focus masurat: sursele portret (oameni) se ancoreaza in treimea
+        # superioara -- decuparea centrala taia fetele la ochi (V7, foto Chirica).
+        top = (nh - h) // 4 if sh > sw else (nh - h) // 2
     return im.crop((left, top, left + w, top + h))
 
 

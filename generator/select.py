@@ -13,6 +13,7 @@ NU s-a mutat `assign_slugs`, desi atribuie sloguri: cheama `_human_date`, deci a
 identitatea articolului cu formatarea pentru afisare. Ar trage randarea dupa el aici.
 """
 import re
+from collections import Counter
 
 from slugify import slugify
 
@@ -163,6 +164,69 @@ def _entity_index(articles: list) -> dict:
             d["articles"].append(a)
     return {s: d for s, d in idx.items()
             if len(d["articles"]) >= config.SUBJECT_MIN_ARTICLES}
+
+def dupa_acoperire(articles: list, in_fata: int = 7, pe_categorie: int = 2,
+                   arhiva: list | None = None) -> list:
+    """Stirile in ordinea acoperirii: intai subiectele despre care au scris mai multe publicatii.
+
+    „Acelasi subiect" = minimum `RELATED_MIN_SHARED` entitati comune, dintre care macar una nu e
+    larga; daca toate sunt largi, titlurile trebuie sa aiba si trei cuvinte comune. Larga = apare
+    in peste 0,5% din `arhiva` (minimum 50 de stiri): „România" si „Rusia" impreuna nu fac un
+    subiect. Pe 2026-12-20, fara regula asta, 15 stiri diferite despre Rusia treceau drept una
+    singura si deschideau pagina.
+
+    Din fiecare subiect vine intai o stire: cea cu cele mai multe surse. Celelalte raman la
+    coada, nu dispar. In primele `in_fata` locuri (blocul de pe prima pagina)
+    o categorie are cel mult `pe_categorie`.
+
+    De ce acoperirea si nu un scor: e singurul semn de importanta pe care il putem numara si
+    arata cititorului. Masurat 2026-12-23: cronologic, prima pagina deschidea cu pachetele de
+    Revelion ale unui hotel, iar asumarea bugetului pe 2027 nici nu aparea.
+    """
+    def entitatile(a):
+        return {slugify(e)[:60] for e in a.get("entities") or []} - {""}
+
+    entitati = [entitatile(a) for a in articles]
+    ale_zilei = set().union(*entitati)
+    in_arhiva = Counter(e for a in arhiva or [] for e in entitatile(a) if e in ale_zilei)
+    prag = max(50, 0.005 * len(arhiva or []))
+    largi = {e for e, n in in_arhiva.items() if n > prag}
+    publicatii = [({domain_of(s.get("url") or "") for s in a.get("sources") or [] if isinstance(s, dict)}
+                   | {domain_of(a.get("original_link") or "") or a.get("source_name") or ""}) - {""}
+                  for a in articles]
+    titluri = [title_tokens(a.get("title") or "") for a in articles]
+    unde: dict[str, list[int]] = {}
+    for i, ents in enumerate(entitati):
+        for e in ents:
+            unde.setdefault(e, []).append(i)
+    rand, vecini = [], []
+    for i, a in enumerate(articles):
+        comune = Counter(j for e in entitati[i] for j in unde[e])
+        acelasi = {j for j, n in comune.items() if j != i and n >= config.RELATED_MIN_SHARED
+                   and ((entitati[i] & entitati[j]) - largi or len(titluri[i] & titluri[j]) >= 3)}
+        cate = len(publicatii[i].union(*(publicatii[j] for j in acelasi)))
+        vecini.append(acelasi)
+        altii = sum(1 for j in acelasi if publicatii[j] - publicatii[i])
+        rand.append((cate, altii, a.get("published") or "", a.get("url") or "", i))
+    rand.sort(reverse=True)
+    loc = {r[-1]: n for n, r in enumerate(rand)}
+
+    fata, restul, vazute, pe_cat = [], [], set(), {}
+    for *_, i in rand:
+        if i in vazute:
+            continue
+        subiect = (vecini[i] | {i}) - vazute
+        vazute |= subiect
+        cap = max(subiect, key=lambda j: (len(publicatii[j]), -loc[j]))
+        cat = articles[cap].get("category")
+        if len(fata) < in_fata and pe_cat.get(cat, 0) < pe_categorie:
+            pe_cat[cat] = pe_cat.get(cat, 0) + 1
+            fata.append(cap)
+        else:
+            restul.append(cap)
+    puse = {*fata, *restul}
+    return [articles[i] for i in fata + restul + [r[-1] for r in rand if r[-1] not in puse]]
+
 
 def _pick_hero(articles: list) -> list:
     featured = [a for a in articles if a.get("featured")]

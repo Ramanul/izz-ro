@@ -1,0 +1,15 @@
+{#- „Întrebări despre această știre" (specs/intreaba-stirile.md). Rânduri numai unde datele au
+    răspunsul (generator/intrebari.py). Bara e pusă de static/intreaba.js în locul linkului:
+    fără JavaScript rămâne linkul, nu un câmp mort. Markup scurt dinadins: e pe fiecare
+    pagină de articol, iar oglinda are plafon de volum. -#}
+{% set pv = intrebari.provenienta %}
+{% if intrebari.bara or pv %}
+<section class="intrebari" aria-labelledby="intrebari-t" data-pagefind-ignore>
+  <h2 id="intrebari-t">Întrebări despre această știre</h2>
+  {% if intrebari.bara %}<p class="intrebari-bara"><a href="{{ base }}/cauta/">Caută în știrile din ultimele {{ zile_arhiva }} de zile</a></p>{% endif %}
+  {% for s in intrebari.subiecte %}<a class="intrebare" href="{{ base }}/subiect/{{ s.slug }}/"><span>Ce s-a mai scris despre {{ s.nume }}?</span> <small>{{ s.altele }} {{ s.altele | de_ro }}știri</small></a>
+  {% endfor %}
+  {%- if pv %}<details class="intrebare-d"><summary class="intrebare"><span>De unde vine această știre?</span></summary>
+  <p>{% if pv.stare == 'ASSUMED_SILENCE' %}Din {{ pv.publicatii }} publicații ale căror relatări nu se potrivesc. Le-am lăsat una lângă alta, fără să alegem noi.{% elif pv.stare == 'SINGLE_ORIGIN' and pv.origini > 1 %}Din {{ pv.publicatii }} publicații, fiecare cu faptele ei. Niciun fapt nu e confirmat de o a doua.{% elif pv.stare == 'SINGLE_ORIGIN' %}Din {{ pv.publicatii }} publicații care pornesc de la aceeași relatare, deci nu se confirmă între ele.{% else %}Din {{ pv.publicatii }} publicații. {{ pv.comune }} {{ 'fapt apare' if pv.comune == 1 else pv.comune | de_ro ~ 'fapte apar' }} la mai multe dintre ele{% if pv.singure %}, {{ pv.singure }} doar la una{% endif %}.{% endif %}{% if pv.prima %} Prima relatare văzută de noi: {{ pv.prima }}.{% endif %} IZZ.ro a rezumat automat ce au scris; nu a verificat la fața locului. Textele originale sunt la <a href="#surse">Surse</a>.</p></details>{% endif %}
+</section>
+{% endif %}

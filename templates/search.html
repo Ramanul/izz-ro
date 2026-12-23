@@ -1,19 +1,22 @@
 {% extends "base.html" %}
 {% block title %}Caută — {{ site.name }}{% endblock %}
 {% block description %}Caută în știrile {{ site.name }} — {{ site.tagline }}.{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
 {% block content %}
 {# `data-pagefind` / `data-index` duc la indexul generat la build (generator/pagefind_index.py)
    si la mapa de rezultate. Atribute, nu cai fixe in search.js: pe preview-urile cu SITE_BASE
    setat, o cale absoluta ar trimite cautarea pe domeniul gresit. #}
 <article class="static-page search-page" id="search-app"
          data-pagefind="{{ base }}/_pagefind/"
+         data-felii="{{ base }}/search-map/"
          data-index="{{ base }}/search-index.json">
   <h1>Caută în știri și dosare</h1>
-  <p class="search-hint">Caută în titlurile și rezumatele celor {{ search_count }} știri păstrate în ultimele {{ search_days }} zile. Sunt incluse și dosarele documentare. Diacriticele nu contează: „inundatii” găsește „inundații”.</p>
+  <p class="search-hint">Caută în titlurile și rezumatele celor {{ search_count }} știri păstrate în ultimele {{ search_days }} zile. Sunt incluse și dosarele documentare. Diacriticele nu contează: „inundatii” găsește „inundații”. Poți scrie și o întrebare întreagă, de exemplu „Când începe extracția de gaze din Neptun Deep?”.</p>
   {# submit-ul e anulat in search.js (CSP fara 'unsafe-inline' pe scripturi) #}
   <form id="search-form" role="search">
     <label class="visually-hidden" for="q">Termen de căutare</label>
     <input id="q" type="search" placeholder="ex.: buget, inundații, Wimbledon…" autocomplete="off" autofocus>
+    <button type="submit" class="search-submit">Caută</button>
     <div class="search-controls">
       <label class="search-filter-label" for="search-category">Categorie</label>
       <select id="search-category" class="search-filter">
@@ -28,6 +31,7 @@
       </span>
     </div>
   </form>
+  <section id="pasaje" class="pasaje" aria-live="polite" hidden></section>
   <nav class="search-quick-filters" aria-label="Filtre rapide pentru anunțuri oficiale">
     <span class="search-quick-label">Acces rapid:</span>
     <button type="button" class="search-quick-filter" data-quick-filter="" aria-pressed="true">Toate</button>
@@ -43,5 +47,6 @@
   <p id="search-status" role="status" aria-live="polite" data-result-limit="50"></p>
   <ul id="search-results" class="search-results"></ul>
 </article>
+<script defer src="{{ base }}/static/pasaje.js?v={{ asset_ver['pasaje.js'] }}"></script>
 <script defer src="{{ base }}/static/search.js?v={{ asset_ver['search.js'] }}"></script>
 {% endblock %}

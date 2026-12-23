@@ -33,6 +33,20 @@ suppress_sources:
   # titlul n-are niciun marker ostil — doar e in engleza pe o sursa 100% romaneasca. Vezi
   # `guard.anomalie` si comentariul din `local_sources._DEAD_SLUGS`.
   - pl_suceava_oras_cajvana
+# RETRAGERE (frâna) — articolul dispare de pe site ȘI de pe oglinda-arhivă.
+# Cheia: linkul sursei (orice sursă a unei sinteze retrage toată sinteza) SAU adresa paginii
+# de pe izz.ro (https://izz.ro/<rubrică>/<slug>/), utilă când articolul a ieșit deja din
+# fereastră. Motivul e obligatoriu: fără el, build-ul refuză să publice.
+# Durata, spusă deschis: o rulare completă, 25-39 de minute, plus până la 5 minute cache.
+# Limită: istoricul git al oglinzii (repo public) păstrează pagina; ștergerea din istoric
+# cere rescriere forțată, decizia proprietarului. Jurnalul public (data/takedown_log.jsonl)
+# NU păstrează titlul, dar păstrează linkul sursei, cheia, motivul și pagina — iar slugul
+# paginii e făcut din titlu, deci poate conține un nume. Scrie motivul fără nume.
+# Ridici o retragere ștergând rândul: articolul revine și oglinda nu-l mai șterge.
+# O adresă izz.ro greșită (alt format decât /<rubrică>/<slug>/) oprește build-ul.
+#   takedowns:
+#     "https://sursa.ro/articol": "date personale ale unei victime"
+takedowns: {}
 corrections:                # corectezi un titlu/teaser greșit de AI, pe un URL anume
   # "https://sursa.ro/articol": { title: "Titlu corect", teaser: "Rezumat corect." }
 featured: []                # URL-uri pe care le forțezi în hero (sus de tot)

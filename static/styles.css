@@ -327,6 +327,13 @@ picture { display: contents; }
    e cu o treapta mai tare decat `--ink-3` al meta-ului, ca sa fie „clara si distincta" fara sa
    tipe. Locul pictogramei oficiale UE („Fully AI-Generated") e inaintea textului, daca se adauga
    fisierul in static/ — pictograma e OPTIONALA, dezvaluirea in sine nu. Vezi REGULI-SINTEZA.md §4. */
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--paper); padding: .7rem 1rem; z-index: 200; border-radius: 0 0 8px 0; }
+.skip-link:focus { left: 0; }
+.articol-sesizari { margin: .4rem 0 0; font-size: .92rem; }
+.articol-sesizari a { display: inline-flex; align-items: center; min-height: 44px; padding: .2rem .35rem; }
+.sources-inline a { display: inline-flex; align-items: center; min-height: 44px; }
+.izz-citire button { min-height: 44px; }
+.distribuie a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .ai-mark { color: var(--ink-2); }
 /* pictograma oficiala UE (Basic icon, static/icons/ai-generated.svg, IZZ-0420): fisier
    unic, inline prin <img>; dimensiunea calib pe randul de meta, aliniata la text */
@@ -413,7 +420,7 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
    interfață (etichete, meta, butoane). */
 .article .body {
   font-family: var(--font-display); font-size: var(--fs-md); color: var(--ink);
-  margin: var(--sp-20) 0; line-height: 1.62; letter-spacing: 0;
+  margin: var(--sp-20) 0; line-height: var(--lh-body); letter-spacing: 0;
 }
 /* anunt oficial fara corp: nota tine locul corpului, dar citeste ca metadata, nu ca text de
    articol — altfel arata ca un rezumat, exact ce nu publicam pentru itemele astea */
@@ -452,6 +459,18 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   border-left: 2px solid var(--brass);
   font-style: italic;
 }
+.subiect-greu { font-weight: 600; }
+.subiect-greu-nota a { text-decoration: underline; text-underline-offset: 2px; }
+.subiect-greu-nota {
+  font-family: var(--font-text);
+  font-size: var(--fs-eyebrow);
+  color: var(--ink-2);
+  margin: var(--sp-12) 0;
+}
+.ajutor-lista { font-family: var(--font-text); font-size: var(--fs-eyebrow); color: var(--ink-2); margin: var(--sp-12) 0; }
+.ajutor-lista ul { margin: var(--sp-4) 0; padding-left: 1.2em; }
+.ajutor-lista a { text-decoration: underline; text-underline-offset: 2px; }
+.share button { font: inherit; cursor: pointer; background: none; border: 0; padding: 6px 4px; margin: -4px -2px; text-decoration: underline; text-underline-offset: 2px; min-height: 44px; }
 .moderation-note {
   font-family: var(--font-text);
   font-size: var(--fs-eyebrow);
@@ -473,7 +492,7 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   text-transform: uppercase; letter-spacing: .13em; color: var(--ink-3); font-weight: 600;
 }
 .dialectic-list { margin: 0; padding-left: var(--sp-20); }
-.dialectic-list li { font-family: var(--font-display); font-size: var(--fs-md); line-height: 1.62; color: var(--ink); margin: 0 0 var(--sp-12); }
+.dialectic-list li { font-family: var(--font-display); font-size: var(--fs-md); line-height: var(--lh-body); color: var(--ink); margin: 0 0 var(--sp-12); }
 .dialectic-single li { font-size: var(--fs-base); color: var(--ink-2); }
 .dialectic .body { font-family: var(--font-display); }
 .dialectic-src {
@@ -812,7 +831,7 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   }
 }
 
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .card-media:not(:has(img[src], .art))::before, .card-media:has(img:not([src]), img[src=""])::before { animation: none !important; } }
 
 .topics a, .share a, .follow a, .page-intro a, .summary a { text-decoration: underline; }
 
@@ -1337,6 +1356,12 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   border-radius: var(--radius); background: var(--paper-2);
 }
 .search-page input[type="search"]:focus { outline: 2px solid var(--navy); outline-offset: 2px; }
+.search-submit {
+  min-height: 44px; margin-top: var(--sp-8); padding: 0 var(--sp-20); border: 0; border-radius: var(--radius);
+  background: var(--navy); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer;
+}
+.search-submit:hover { background: var(--ink); }
+.search-submit:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .search-filter-label { display: inline-block; margin: var(--sp-12) var(--sp-8) 0 0; color: var(--ink-2); font-family: var(--font-text); font-size: var(--fs-eyebrow); font-weight: 700; }
 .search-filter { margin-top: var(--sp-12); min-height: 38px; max-width: 100%; padding: var(--sp-4) var(--sp-12); color: var(--ink); background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
 .search-filter:focus { outline: 2px solid var(--navy); outline-offset: 2px; }
@@ -1605,10 +1630,89 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   color: var(--ink-2); font-size: var(--fs-xs); cursor: pointer;
 }
 .izz-citire button[aria-pressed="true"] { border-color: var(--navy); color: var(--navy); }
+.ranit-form { max-width: var(--measure); margin: var(--sp-20) 0; }
+.ranit-form p { margin: 0 0 var(--sp-12); }
+.ranit-form label { display: inline-block; font-weight: 600; color: var(--ink); margin-bottom: var(--sp-4); }
+.ranit-hint { display: block; font-size: var(--fs-xs); color: var(--ink-2); margin-bottom: var(--sp-4); }
+.ranit-form input, .ranit-form textarea {
+  width: 100%; font: inherit; font-size: max(1rem, 1em); color: var(--ink);
+  background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  padding: var(--sp-8) var(--sp-12); min-height: 48px;
+}
+.ranit-form input[aria-invalid="true"], .ranit-form textarea[aria-invalid="true"] { border-color: var(--danger); }
+.ranit-form button[type="submit"] {
+  font: inherit; font-weight: 700; cursor: pointer; min-height: 48px;
+  padding: var(--sp-8) var(--sp-20); border-radius: var(--radius);
+  background: var(--navy); color: var(--paper-2); border: 1px solid var(--navy);
+}
+.ranit-form button[type="submit"]:disabled { opacity: .65; cursor: wait; }
+.ranit-eroare { color: var(--danger); font-weight: 600; }
+.ranit-ok { color: var(--ok); font-weight: 600; }
+
+/* ------------------------------------ Întrebări despre această știre --- */
+/* Bara din articol + rândurile sugerate (templates/_intrebari.html, static/intreaba.js) și
+   pasajele de pe /cauta/ (static/pasaje.js). Hârtie, linie fină, un singur accent: nu e un
+   „asistent", e căutare cu sursa la vedere. Specul: specs/intreaba-stirile.md. */
+.intrebari { margin: var(--sp-56) 0 0; }
+.intrebari + .sources-box { margin-top: var(--sp-32); }
+.intrebari h2, .pasaje h2 {
+  margin: 0 0 var(--sp-12); font-family: var(--font-text); font-size: 0.6875rem;
+  text-transform: uppercase; letter-spacing: .13em; color: var(--ink-3); font-weight: 600;
+}
+/* Linkul din HTML are înălțimea barei care îi ia locul, ca pagina să nu sară. */
+.intrebari-bara, .intrebari-form { min-height: 48px; margin: 0; }
+.intrebari-bara { display: flex; align-items: center; margin-bottom: calc(var(--sp-8) + 2 * 1.55 * var(--fs-xs) + var(--sp-12)); }
+.intrebari-form {
+  display: flex; align-items: stretch; overflow: hidden;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-2);
+}
+.intrebari-form:focus-within { border-color: var(--navy); outline: 2px solid var(--navy); outline-offset: 2px; }
+.intrebari-form input {
+  flex: 1 1 auto; min-width: 0; padding: 0 var(--sp-12); border: 0; outline: 0;
+  background: transparent; color: var(--ink); font: inherit;
+}
+.intrebari-form input::placeholder { color: var(--ink-3); opacity: 1; }
+.intrebari-form button {
+  flex: 0 0 auto; min-width: 72px; padding: 0 var(--sp-20); border: 0; cursor: pointer;
+  background: var(--navy); color: var(--paper); font: inherit; font-size: var(--fs-xs); font-weight: 600;
+}
+.intrebari-form button:hover { background: var(--ink); }
+.intrebari-form button:focus-visible { outline: 2px solid var(--paper); outline-offset: -5px; }
+.intrebari-nota, .pasaje-nota {
+  margin: var(--sp-8) 0 var(--sp-12); font-size: var(--fs-xs); line-height: 1.55; color: var(--ink-3);
+}
+.intrebare {
+  display: flex; align-items: center; gap: var(--sp-12); min-height: 48px; padding: var(--sp-8) 0;
+  border-top: 1px solid var(--line); color: var(--ink); cursor: pointer; list-style: none;
+}
+.intrebare::-webkit-details-marker { display: none; }
+.intrebare > span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.intrebare > small { flex: 0 0 auto; font-size: var(--fs-eyebrow); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.intrebare::after {
+  content: ""; flex: 0 0 auto; width: 7px; height: 7px; margin-right: var(--sp-4);
+  border: solid var(--brass); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+}
+.intrebare:hover { color: var(--navy); }
+.intrebare-d[open] > .intrebare::after { transform: rotate(135deg); }
+.intrebare-d > p { margin: 0 0 var(--sp-12); font-size: var(--fs-base); color: var(--ink-2); }
+
+.pasaje { max-width: var(--measure); margin: var(--sp-32) 0; }
+/* Antetul lipit de sus (118px) nu acoperă locul în care sare pagina. */
+.pasaje, #surse { scroll-margin-top: calc(var(--sp-32) * 4); }
+.pasaje-lista { list-style: none; margin: 0; padding: 0; }
+.pasaj { border-top: 1px solid var(--line); padding: var(--sp-12) 0; }
+.pasaj-statut { margin: 0; font-size: var(--fs-eyebrow); font-weight: 600; color: var(--brass-deep); }
+.pasaj blockquote { margin: var(--sp-4) 0 var(--sp-8); font-family: var(--font-display); font-size: var(--fs-md); color: var(--ink); }
+.pasaj-axa { margin: var(--sp-4) 0; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-2); }
+.pasaj-dupa, .pasaj-meta, .pasaj-potrivire { font-family: var(--font-text); font-size: var(--fs-eyebrow); color: var(--ink-3); }
+.pasaj-meta, .pasaj-potrivire { margin: 0; line-height: 1.55; }
+.pasaje-inapoi { margin: var(--sp-12) 0 0; font-size: var(--fs-xs); color: var(--ink-3); }
+.pasaj-meta a, .pasaje-inapoi a { text-decoration: underline; text-underline-offset: 2px; }
+
 html[data-text="mare"] { font-size: 112.5%; }
 html[data-text="spatiu"] { --lh-body: 1.85; }
 @media print {
-  .site-header-group, .subnav, .izz-install, .site-footer, .izz-citire, .progress, .back-to-top { display: none !important; }
+  .site-header-group, .subnav, .izz-install, .site-footer, .izz-citire, .progress, .back-to-top, .intrebari { display: none !important; }
   body { background: #fff; color: #000; }
   a { text-decoration: underline; }
 }

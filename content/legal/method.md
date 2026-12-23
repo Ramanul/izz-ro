@@ -56,7 +56,7 @@ Pagina [Principii](/principii/) explică de ce există IZZ.ro. Aceasta arată **
 
 **Regulă adoptată:** tot ce e generat automat se marchează; nimic generat nu se prezintă ca „verificat de om" dacă nu este.
 
-**Ce face site-ul:** articolele poartă marcaj explicit de generare automată în pagină și în metadate. Înainte de publicare, un filtru automat blochează textele în care modelul introduce citate sau cifre absente din sursă, iar un set de verificări automate respinge titlurile corupte sau trunchiate.
+**Ce face site-ul:** articolele poartă marcaj explicit de generare automată în pagină și în metadate. Înainte de publicare, un filtru automat blochează textele în care modelul introduce citate sau cifre absente din sursă, iar un set de verificări automate respinge titlurile corupte sau trunchiate. Bugetul implicit de apeluri AI este de 40 pe rulare pentru fiecare furnizor AI configurat, stabilit în configurația de publicare.
 
 **Unde verifici:** marcajul de sub orice sinteză, apoi istoricul intervențiilor pe [/legal/corrections/](/legal/corrections/).
 
@@ -85,6 +85,14 @@ Pagina [Principii](/principii/) explică de ce există IZZ.ro. Aceasta arată **
 **Unde verifici:** prima pagină, rândul de sub dată (pe ecran lat); capătul listei de pe [/azi/](/azi/); registrul [Ce nu ajunge pe site](/sub-prag/), cu câte relatări a oprit fiecare filtru la ultima publicare.
 
 **Limită:** cifra articolelor numără doar sursele din fluxurile urmărite și doar relatările unite într-o sinteză; duplicatele eliminate înainte de publicare nu sunt încă numărate public.
+
+## Ce este izz.ro
+
+izz.ro este un program. Adună titluri din publicații, le grupează pe același eveniment și scrie rezumate automat, cu modele de limbaj. Nu simte nimic din ce scrie: nu îi pasă de o veste bună sau de una grea, nu înțelege durerea unei familii și nu poate ști ce ai nevoie să citești azi.
+
+Are limite pe care le spunem direct: poate greși un nume, o cifră sau un context; vede doar sursele pe care le urmărește; nu are aprobare umană înainte de publicare. De aceea fiecare rezumat trimite la sursele lui, iar greșelile găsite se corectează la vedere.
+
+Când un titlu vorbește despre moarte sau violență asupra oamenilor, programul îl scrie sobru, cu faptul literal, fără cuvinte menite să șocheze. Regula le cere modelelor să evite violența folosită ca imagine („a spulberat", „devastator"); titlurile care trec totuși de ea le numărăm cu o unealtă de verificare, rulată la cerere, nu la fiecare publicare.
 
 ## Transparență scurtă: drepturi și conținut
 

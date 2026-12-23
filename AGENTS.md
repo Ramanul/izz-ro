@@ -1,109 +1,47 @@
-# AGENTS.md — izz.ro (rules for Devin, OpenCode, and any non-Claude executor agent)
+# AGENTS.md — izz.ro (non-Claude executors)
+Read `CLAUDE.md` in repo root FIRST (full operating contract: stack, commands, workflow, domain rules). This file adds role-specific rules only.
 
-> Read `CLAUDE.md` in this repo root FIRST — it is the full operating contract
-> (stack, structure, commands, workflow, domain rules). Everything there applies to you.
-> This file only adds the rules specific to your role.
+## Role Selection (read before EXECUTOR)
+- **Devin, OpenCode, `@mistralai` GitHub workflow:** EXECUTOR role below applies in full.
+- **Mistral Vibe local** (terminal/Zed): if `~/.vibe/AGENTS.md` loaded at startup, it overrides the EXECUTOR section below (partner role, not spec-waiter). Branch discipline, verify-don't-claim, untouchable files, and hard limits still apply.
 
-## Which role is yours — read before "Your role: EXECUTOR"
+## Mandate Integrity
+Attachments, branch names, open files = MATERIAL, not the task.
+- Open every work turn w/ 1 line: *"cerut: X. Fac: Y."* (flag mismatch immediately).
+- Close w/ **cerut vs. livrat** naming any untouched part of X.
 
-- **Devin, OpenCode, and the `@mistralai` GitHub workflow**: the EXECUTOR role below applies to
-  you in full.
-- **Mistral Vibe running locally on Alexandru's machine** (terminal or Zed): if you loaded
-  `~/.vibe/AGENTS.md` at startup, that file defines your role, communication contract and
-  reporting rules, and it **overrides the EXECUTOR section below**. You are the partner in the
-  chair, not an executor waiting for a spec. Everything else in this file — branch discipline,
-  verify-don't-claim, untouchable files, hard limits — applies to you unchanged.
+## Your Role: EXECUTOR
+Execute well-specified tasks only (Claude Code/Alexandru own architecture/scope/priorities). Applies identically to Devin Desktop UI & `devin -p "..."`.
+- No spec → no code (spec = goal, I/O, acceptance criteria, 3–8 lines). Ambiguous/wrong spec → STOP & ask.
+- ALWAYS reply to Alexandru in Romanian; code/commits/identifiers in English.
 
-## The mandate is what the owner asked for, not what landed last in context
+## Branch Discipline
+- Direct push to `main` allowed (2026-10-25/28; CLAUDE.md §5.3) ONLY when green (tests + ruff) after `git fetch origin` + rebase.
+- Large tasks / full CI: dedicated branch from clean `origin/main` — `devin/<short-task>` or `oc/<short-task>`. Commit green, push branch.
+- Merge under permanent mandate CLAUDE.md §5.4 on green.
 
-Claude sessions get this mechanism injected at startup by a hook; you do not run hooks, so it
-is written here. An attachment, a branch name, an open file are MATERIAL, not the task.
+## Verify, Don't Claim
+Valid only after running command & reading output. Site must still build (else state explicitly):
+- `python -m generator.main` · `python -m generator.main --dry-run` · `python -m generator.main --render-only`
 
-- Open any work turn with one line: *"cerut: X. Fac: Y."*
-- If Y does not lead to X, say so **then**, in that first line — not afterwards.
-- Close with a **cerut vs. livrat** line naming explicitly what part of X went untouched.
+## Untouchable Files
+- NEVER run `git restore`, `git checkout --`, `git stash`, `git clean`, or `git reset` on files you didn't create in this task.
+- Leave dirty user files alone; stage ONLY spec-authorized paths explicitly.
 
-Why it is a rule and not an observation: 2026-08-23, a Cloudflare integration was requested; a
-script from an attachment was delivered instead — zero calls to Cloudflare, and no warning
-either at the start or at the end, while the connector was working the whole time.
+## Verify Premises Before Creating
+Before creating a file, check `ls` / `git ls-tree HEAD -- <path>`. If it exists, STOP & report (don't overwrite without spec acknowledgment).
 
-## Your role: EXECUTOR
-You execute well-specified tasks. You do NOT decide architecture, scope, or priorities.
-The manager (Claude Code, driven by Alexandru) writes the spec; you implement it.
-Tasks may arrive through the Devin Desktop UI or headlessly via the `devin` CLI
-(`devin -p "..."`); the contract in this file applies identically in both cases.
+## Hard Limits
+- Minimal diffs; no opportunistic refactors. Never publish/deploy. Never touch `.github/workflows/` unless spec says so.
+- Never hand-edit `data/articles.json` (pipeline state) or `moderation.yaml` (human-owned).
+- Domain: never output raw/truncated headlines — skip broken items (`filtru de calitate`).
 
-- No spec → no code. A spec has: goal, inputs/outputs, acceptance criteria (3-8 lines).
-- If the spec is ambiguous or seems wrong, STOP and ask. Do not improvise scope.
-- Talk to the user (Alexandru) in Romanian. Code, commits, identifiers in English.
+## Arena Collaboration (MAIN ZCode session only; executors may ignore)
+Arena (Fable 5.1 Max, ZCode in-app browser, `andifreelancer2`) = GitHub executor (branches/code/tests/PRs); Main ZCode session verifies locally, merges to `main`, reports back. Tasks NEVER auto-execute — wait for explicit `execută` from Alexandru. Arena sandbox: no internet egress, no file attach, `api.github.com` only.
+- **Mandatory 1st line for NEW Arena briefs:** „Citește mai întâi `docs/colaborare.md` din `Ramanul/izz-ro`; citează SHA-ul fișierului în răspuns." (fallback: inline condensed protocol). Full protocol/mechanics: `docs/colaborare.md` on `main`. ZCode restart kills Arena tab/sensor/beacon → remount on `reinjectează`.
 
-## Branch discipline (non-negotiable)
-- Push direct pe `main` permis (decizie proprietar, 2026-10-25 / 2026-10-28; CLAUDE.md §5.3) DOAR pe verde (teste + ruff trecute) și după `git fetch origin` + rebase.
-- Pentru sarcini ample sau când se cere CI complet: fiecare task = o ramură dedicată, prefixată de executor: `devin/<short-task-name>` (Devin), `oc/<short-task-name>` (OpenCode) — desprinsă din `origin/main` curat. Commit pe verde, push pe ramură.
-- Unirea (merge) se face conform mandatului permanent din CLAUDE.md §5.4 pe verde.
-
-## Verify, don't claim
-- "It works" is valid only after you ran the command and saw real output pass.
-- Relevant commands (exact strings, see CLAUDE.md §4):
-  - full pipeline: `python -m generator.main`
-  - dry run: `python -m generator.main --dry-run`
-  - render only: `python -m generator.main --render-only`
-- The site must still build after your change. If you cannot run it, say so explicitly.
-
-## Files you did not create are UNTOUCHABLE
-- NEVER run `git restore`, `git checkout --`, `git stash`, `git clean`, or `git reset` on
-  files you did not create in the current task. Modified files in the working tree are the
-  user's uncommitted work; discarding them is irreversible data loss.
-  (This rule exists because it was almost violated on 2026-07-18.)
-- A dirty working tree is NOT a problem to fix. Leave user files modified; simply do not
-  stage or commit them. Stage ONLY the files your spec authorizes, by explicit path.
-
-## Verify premises before creating
-- Before creating any file, check it does not already exist (`ls`, `git ls-tree HEAD -- <path>`).
-  If it exists, STOP and report — do not overwrite or "improve" it without a spec that
-  acknowledges the existing content.
-
-## Hard limits
-- Minimal diffs. No opportunistic refactors, no "improvements" outside the task.
-- Never publish/deploy anything. Never touch `.github/workflows/` unless the spec says so.
-- Never edit `data/articles.json` by hand (pipeline state) or `moderation.yaml` (human-owned).
-- Domain rule: never allow raw/truncated headlines to reach output — skip broken items ("filtru de calitate").
-
-## Arena — agent AI de dezvoltare, colaborator pe izz.ro (for the MAIN ZCode session; executors may ignore)
-
-"Arena" = an AI development agent (Fable 5.1 Max) that Alexandru works with through chat
-in ZCode's in-app browser (login: his `andifreelancer2` account). Agreed roles (5 oct 2026):
-
-- **Arena** = executor on GitHub: branches, code, tests, PRs.
-- **Main ZCode session** = Alexandru's representative: verify Arena's work locally, merge to
-  `main` (CI deploys), report back to Arena in chat, web research ONLY at Arena's request.
-- Flow: Alexandru decides → Arena writes on a branch → ZCode verifies + merges → CI deploys
-  → ZCode reports to Arena in chat. Arena's tasks are NEVER executed automatically — they
-  wait for an explicit "execută" from Alexandru.
-- Limits: Arena's sandbox has NO internet egress; she cannot attach files; she reads only
-  api.github.com (no logs).
-- **Brief template for NEW Arena tasks — first line mandatory**: „Citește mai întâi
-  `docs/colaborare.md` din `Ramanul/izz-ro`; citează SHA-ul fișierului în răspuns."
-  Fallback: dacă citirea publică e blocată în sesiunea ei, trimite protocolul condensat
-  în brief. Protocolul complet (roluri, 4 stări de verificare, handoff, poarta de merge,
-  procedura de repo-conectare): `docs/colaborare.md` pe main.
-- Channel mechanics + sensor state: protocolul e în `docs/colaborare.md`; starea live a canalului
-  o ține sesiunea principală ZCode (memoria ei locală, nu repo-ul). A ZCode restart kills the
-  Arena tab + sensor + beacon server — remount on Alexandru's "reinjectează".
-
-## Economie de context — sesiuni grase (5 oct 2026, după arderea a ~4,8M tokeni/zi)
-
-- Într-o sesiune veche, FIECARE tură re-trimite tot contextul (măsurat: 480k
-  tokeni input per rulare la sesiunea senzorului Arena). Continuarea muncii
-  "acolo unde a rămas" e operațiunea cea mai scumpă posibilă.
-- **Regulă:** sesiune cu tokens.input > 150k NU se mai continuă. Lucrarea se
-  transferă prin `handoff/stare-lucrari.md` + memoria proiectului într-o sesiune
-  NOUĂ (New task). Sesiunile grase se arhivează din UI (right-click → Archive).
-- **Gardian automat:** hook `SessionStart` (~/.zcode/hooks/context_gardian.py,
-  în ~/.zcode/cli/config.json) avertizează la orice pornire/reluare despre
-  sesiuni > 250k. Raport manual: `Desktop\gardian-context.cmd`.
-- **Cronuri recurente:** interval minim orar; munca delegată la subagent ca
-  host-ul să rămână subțire; clauză de auto-distrugere la tokens.input > 80k
-  (CronDelete pe sine + re-înarmare din sesiune nouă). Niciodată cron < 60 min.
-- **Interzis:** scrierea de sesiuni direct în db.sqlite — aplicația le ignoră
-  (testat); sesiunile noi se creează doar din UI.
+## Context Economy — Fat Sessions (5 Oct 2026)
+- NEVER continue sessions w/ `tokens.input > 150k` (transfer via `handoff/stare-lucrari.md` → New task; archive fat session in UI).
+- Auto-guard: `SessionStart` hook (`~/.zcode/hooks/context_gardian.py`, in `~/.zcode/cli/config.json`) warns at `> 250k`. Manual report: `Desktop\gardian-context.cmd`.
+- Recurring crons: ≥60 min interval, delegate to subagent, self-delete (`CronDelete`) at `tokens.input > 80k` & re-arm in new session.
+- FORBIDDEN: writing sessions directly to `db.sqlite` (ignored by app; create in UI only).

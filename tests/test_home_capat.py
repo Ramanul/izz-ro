@@ -77,4 +77,4 @@ def test_antetul_si_lista_zilei_folosesc_de():
     azi = render._env().get_template("azi.html").render(**render._base_ctx(
         "/azi/", nav_section="stiri", zi_human="12 noiembrie",
         items=[{**_articol(i), "n_surse": 1} for i in range(21)]))
-    assert "toate cele 21 de subiecte" in azi
+    assert "toate cele 21 de știri" in azi

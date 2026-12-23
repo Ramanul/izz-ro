@@ -32,7 +32,7 @@
     // Workerul, deci /sw.js are nevoie de el oricum. Restul traficului ramane pe calea
     // rapida a activelor: un Worker chemat pentru fiecare imagine ar arde plafonul zilnic
     // de 100.000 de invocari (plan Free) pentru nimic.
-    "run_worker_first": ["/push/*", "/sw.js"]
+    "run_worker_first": ["/push/*", "/sw.js", "/ranit/*"]
   },
   // ── ALERTE (Web Push, VAPID) ──────────────────────────────────────────────────────
   // Legatura KV e ACTIVA: namespace-ul `PUSH_SUBS` exista deja (creat de proprietar, pe
@@ -45,7 +45,11 @@
   // VAPID_SUBJECT sunt deja setate pe worker. Ramane de setat doar PUSH_ADMIN_TOKEN
   // (cheia de trimitere) — vezi infra/PUSH-SETUP.md §1.
   "kv_namespaces": [
-    { "binding": "PUSH_SUBS", "id": "4cc469142f264228942aeac7d4406aba" }
+    { "binding": "PUSH_SUBS", "id": "4cc469142f264228942aeac7d4406aba" },
+    // „M-a ranit" (Felia 2, PR 3), creat 2026-12-06 pe planul Free. Cota de scrieri (1.000/zi)
+    // e comuna cu PUSH_SUBS: vezi bugetul din infra/ranit.js. Secretul TURNSTILE_SECRET e deja
+    // setat pe worker; cheia publica a widgetului sta in content/legal/ranit.md.
+    { "binding": "HARM_REPORTS", "id": "377a8bc29f554a19a34e5bac6ee463d4" }
   ],
   // ──────────────────────────────────────────────────────────────────────────────────
   // Preview per ramura (echivalentul <branch>.izz-ro.pages.dev de la Pages).
