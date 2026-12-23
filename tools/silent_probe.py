@@ -45,7 +45,7 @@ sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.dirname(_
 import feedparser  # noqa: E402
 
 from generator import config  # noqa: E402
-from generator.fetch import USER_AGENT, TIMEOUT  # noqa: E402
+from generator.fetch import CHALLENGE_MARKS, TIMEOUT, USER_AGENT  # noqa: E402
 
 # Esantion din cele 73 confirmate vii de acasa si tacute pe runner (run 30742957035,
 # masurat 2026-08-02). Amestecat deliberat: presa nationala, presa locala si primarii,
@@ -63,7 +63,7 @@ MAX_READ = 2_000_000   # plafon de citire; un corp mai mare decat atat e el insu
 # Semnatura interstitialului anti-bot masurat 2026-08-02 pe 72 din 74 de surse tacute de pe
 # runner (65 de pe openresty/1.31.1.1). Vine cu HTTP 200 si un corp HTTP valid, deci nici
 # statusul nici parserul nu-l semnaleaza; singurul lucru care il distinge e continutul.
-CHALLENGE_MARK = b"One moment, please"
+# Lista e cea din `generator/fetch.py`, ca sonda si productia sa recunoasca aceleasi pagini.
 # Pagina isi cere singura reincarcarea dupa 5000 ms. Asteptam putin peste, o singura data.
 RETRY_AFTER_S = float(os.environ.get("IZZ_PROBE_RETRY_S", "6"))
 RETRY_ON_CHALLENGE = os.environ.get("IZZ_PROBE_RETRY", "") == "1"
@@ -121,7 +121,7 @@ def _decode_body(raw: bytes, cenc: str) -> tuple[bytes | None, str | None]:
 
 def _is_challenge(body: bytes) -> bool:
     """True daca raspunsul e interstitialul anti-bot, nu continut."""
-    return CHALLENGE_MARK in body[:4000]
+    return any(mark in body[:4000] for mark in CHALLENGE_MARKS)
 
 
 def probe(key: str, url: str, _retried: bool = False) -> None:

@@ -273,7 +273,12 @@ CACHE_MAX_AGE_H = 3
 # `dead` etichetat "feed gol", ceea ce ar duce pe cineva sa scoata din config surse bune.
 # NU se rezolva prin reincercare: masurat pe 40 de surse, 40/40 au primit acelasi
 # interstitial si dupa o pauza de 6 s (pagina isi cere singura reload la 5 s).
-CHALLENGE_MARK = b"One moment, please"
+#
+# `lsrecaptcha-form` e pagina „Bot Verification" a serverelor LiteSpeed, masurata 2026-12-23 la
+# contributors.ro de pe runner (silent-probe 51386134873): 200, text/html, 2819 octeti. Fiindca
+# n-o recunosteam, raportul a zis „feed gol" la fiecare rulare din 20 decembrie, desi publicatia
+# scrie zilnic. O etichetam, nu o ocolim: e refuzul gazdei fata de un robot.
+CHALLENGE_MARKS = (b"One moment, please", b"lsrecaptcha-form")
 
 # Ritmul cu care lovim un singur furnizor de gazduire. Masurat 2026-08-02, matura de 189 de
 # surse de pe un runner GitHub: 66 din cele 68 servite de `openresty` au primit challenge,
@@ -294,7 +299,7 @@ def _is_challenge(body: bytes | str) -> bool:
     head = body[:4000]
     if isinstance(head, str):
         head = head.encode("utf-8", errors="replace")
-    return CHALLENGE_MARK in head
+    return any(mark in head for mark in CHALLENGE_MARKS)
 
 
 def _cache_load() -> dict:

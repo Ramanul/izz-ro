@@ -245,3 +245,22 @@ def test_primaria_in_carantina_ramane_la_uzura_locala(monkeypatch):
 
 def test_publicatiile_din_carantina_cunoscuta_exista_in_catalog():
     assert set(feed_check.CARANTINA_CUNOSCUTA) <= set(config.SOURCES)
+
+
+def test_publicatia_care_ne_refuza_e_numita_fara_sa_inroseasca(monkeypatch):
+    surse = {
+        "ziar": {"name": "Ziar", "url": "https://example.invalid/z", "category": "politic"},
+        "pl_x": {"name": "Primaria X", "url": "https://example.invalid/p", "category": "local"},
+        "viu": {"name": "Viu", "url": "https://example.invalid/v", "category": "politic"},
+    }
+    refuz = "challenge anti-bot servit cu 200 (sursa NU e moarta)"
+    code, out = _run(monkeypatch, surse, {
+        "ziar": ([], f"ziar: {refuz}"),
+        "pl_x": ([], f"pl_x: {refuz}"),
+        "viu": ([{"title": "t", "published": "2026-12-23"}], None),
+    })
+    assert code == 0
+    avertisment = [r for r in out.splitlines() if "refuza serverul de aici" in r]
+    assert len(avertisment) == 1
+    assert avertisment[0].startswith("::warning") and "1 surse" in avertisment[0]
+    assert "ziar" in avertisment[0] and "pl_x" not in avertisment[0]

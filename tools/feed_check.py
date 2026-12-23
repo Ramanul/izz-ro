@@ -130,6 +130,7 @@ def main() -> int:
     only = set(sys.argv[1:])
     bad: list[tuple[str, str]] = []
     carantina: list[str] = []
+    refuzate: list[str] = []
     limited = n_locale = 0
     randuri_sumar: list[str] = []
     print(f"=== feed check ({len(config.SOURCES)} surse configurate) ===")
@@ -180,6 +181,8 @@ def main() -> int:
                      f"respins, NEVERIFICABIL de aici (reverifica de pe alt IP inainte "
                      f"sa scoti sursa)")
             limited += 1
+            if not key.startswith("pl_"):
+                refuzate.append(key)
         else:
             linie = f"  DEAD {key:12s} [{src['category']}] {src['url']} -> {detail}"
             bad.append((key, detail))
@@ -205,6 +208,12 @@ def main() -> int:
     if carantina:
         print(f"::warning title=feed check:: {len(carantina)} publicatii cunoscute in carantina, "
               f"nimic luat din ele acum: {', '.join(carantina)}")
+    # Nu e esec al nostru, dar nici de trecut sub tacere: productia citeste din acelasi loc, deci
+    # din sursele astea nu intra articole noi cat timp ne refuza.
+    if refuzate:
+        print(f"::warning title=feed check:: {len(refuzate)} surse refuza serverul de aici, "
+              f"fara articole noi din ele: {', '.join(refuzate[:30])}"
+              + ("..." if len(refuzate) > 30 else ""))
     if grave:
         print(f"::error title=feed check:: {len(grave)} surse moarte sau goale: "
               + ", ".join(grave[:30]) + ("..." if len(grave) > 30 else ""))

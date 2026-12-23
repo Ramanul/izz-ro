@@ -120,6 +120,19 @@ def test_is_challenge_detects_the_measured_interstitial():
     assert fetch._is_challenge(body.decode("utf-8"))   # _fetch_html_list decodeaza corpul
 
 
+def test_pagina_de_verificare_litespeed_nu_e_feed_gol(monkeypatch):
+    """contributors.ro, 2026-12-20..23: 200 cu „Bot Verification", raportat gresit „feed gol"."""
+    pagina = (b'<!DOCTYPE html> <html> <head> <title>Bot Verification</title> <script> '
+              b"function onSubmit() { document.getElementById('lsrecaptcha-form').submit(); }"
+              b'</script></head><body></body></html>')
+    assert fetch._is_challenge(pagina)
+    monkeypatch.setattr(fetch, "_deschide", lambda req, timeout=None: _FakeResponse(pagina))
+    items, err = fetch._fetch_one("x", {"url": "https://ex.ro/feed/", "name": "X",
+                                        "category": "politic"})
+    assert items == []
+    assert "challenge anti-bot" in err and "feed gol" not in err
+
+
 def test_is_challenge_does_not_fire_on_a_real_feed():
     assert not fetch._is_challenge(b'<?xml version="1.0"?><rss version="2.0"><channel>')
 

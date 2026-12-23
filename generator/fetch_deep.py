@@ -711,7 +711,7 @@ def validate_extracted_body(body: str, rss_title: str) -> tuple[bool, str | None
 
     Trei verificări (Argon): lungimea minimă, semnăturile de paraziți în capul
     textului, suprapunerea lexicală cu titlul RSS. Peste ele, interstitialul
-    openresty „One moment, please" — măsurat pe 66 de surse RO (fetch.CHALLENGE_MARK).
+    openresty „One moment, please" — măsurat pe 66 de surse RO (fetch.CHALLENGE_MARKS).
     """
     if not body or len(body) < MIN_FULL_TEXT_CHARS:
         return False, f"SHORT_BODY ({len(body) if body else 0} chars)"
