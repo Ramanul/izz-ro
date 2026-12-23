@@ -807,3 +807,5 @@ IZZ-0827	2026-12-01	ai,cf	diag(ai,cf): log Gemini failure codes, 4x4 key probe, 
 IZZ-0828	2026-12-01	gemini	perf(gemini): set thinkingLevel=low on Gemini 4/3.8/3.6 and guard empty 200	propus	Ramanul	#615		
 IZZ-0829	2026-12-03	ci	ci: bump anthropics/claude-code-action from 1.0.266 to 1.0.290	propus	app/dependabot	#616		
 IZZ-0830	2026-12-05	frana	feat(frana): takedowns also remove the page from the archive mirror	implementat	Ramanul	#617 496e3f60		
+IZZ-0831	2026-12-23	produs	Intrebari despre o stire: pasaje publicate, fara AI generativ	implementat	proprietar	specs/intreaba-stirile.md	bara ceruta de proprietar; extractiv, tacere in loc de aproximare	
+IZZ-0832	2026-12-23	cautare	Workerul Pagefind primeste CSP cu wasm-unsafe-eval	implementat	executor	6ce107ee7	cautarea live nu intorcea niciun rezultat: workerul isi ia CSP-ul din propriul raspuns	

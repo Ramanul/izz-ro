@@ -13,7 +13,7 @@
 > Where the rest lives: `specs/regim-reguli.md` — unified audit closure ·
 > `specs/registru.tsv` — decisions · `CLAUDE.md` — canonical contract.
 
-**Updated:** 2026-12-05 (Frâna, Felia 2: retragerea ține și pe oglindă).
+**Updated:** 2026-12-23 (căutarea live reparată; `specs/intreaba-stirile.md`).
 
 ## Open
 - **Multi-Worker Free [IZZ-0454], feliile 2–4 COMPLETE (#568 merged – #579 merged, ultimul `714abdbdd`):** 21 cioburi live, max/ciob 1.527 (7,6% din 20k), TTL 90 zile. Invocări `izz-ro` măsurate (nu 907→1): 1.086–3.620/zi, sub 4% din 100.000; 504-urile din 8–9 nov = Early Hints (spec §23), oprit 12 nov, verificare 13 nov. >95% din `/sw.js`, `/offline/` și 404-urile `site.css`/`faza2.css` vin din China (4 din RO), probabil automat [INTERPRETARE]; fără PR în `sw.js`. Note: `handoff/to-claude/2026-11-08-multi-worker-felia2.md`.

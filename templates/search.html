@@ -10,7 +10,7 @@
          data-pagefind="{{ base }}/_pagefind/"
          data-index="{{ base }}/search-index.json">
   <h1>Caută în știri și dosare</h1>
-  <p class="search-hint">Caută în titlurile și rezumatele celor {{ search_count }} știri păstrate în ultimele {{ search_days }} zile. Sunt incluse și dosarele documentare. Diacriticele nu contează: „inundatii” găsește „inundații”.</p>
+  <p class="search-hint">Caută în titlurile și rezumatele celor {{ search_count }} știri păstrate în ultimele {{ search_days }} zile. Sunt incluse și dosarele documentare. Diacriticele nu contează: „inundatii” găsește „inundații”. Poți scrie și o întrebare întreagă, de exemplu „Când începe extracția de gaze din Neptun Deep?”.</p>
   {# submit-ul e anulat in search.js (CSP fara 'unsafe-inline' pe scripturi) #}
   <form id="search-form" role="search">
     <label class="visually-hidden" for="q">Termen de căutare</label>
@@ -30,6 +30,7 @@
       </span>
     </div>
   </form>
+  <section id="pasaje" class="pasaje" aria-live="polite" hidden></section>
   <nav class="search-quick-filters" aria-label="Filtre rapide pentru anunțuri oficiale">
     <span class="search-quick-label">Acces rapid:</span>
     <button type="button" class="search-quick-filter" data-quick-filter="" aria-pressed="true">Toate</button>
@@ -45,5 +46,6 @@
   <p id="search-status" role="status" aria-live="polite" data-result-limit="50"></p>
   <ul id="search-results" class="search-results"></ul>
 </article>
+<script defer src="{{ base }}/static/pasaje.js?v={{ asset_ver['pasaje.js'] }}"></script>
 <script defer src="{{ base }}/static/search.js?v={{ asset_ver['search.js'] }}"></script>
 {% endblock %}

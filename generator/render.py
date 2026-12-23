@@ -21,7 +21,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from slugify import slugify
 
 from . import (ajutor, anonimizare, config, covers, dossiers, editorial, fetch_deep, geo, guard,
-               htmlart, memorie, pagefind_index, publication, source_publishers, ton)
+               htmlart, intrebari, memorie, pagefind_index, publication, source_publishers, ton)
 from .select import (_dedup, _dedup_sources, _diversify, _entity_index,
                      _pick_hero, _quality_gate, anunt_oficial_fara_corp, filtru_cautare_rapida,
                      publicitar_la_sursa, titlu_afisare, editorial_selection_comparison)
@@ -263,7 +263,8 @@ def _asset_ver() -> dict:
         _ASSET_VER = {name: _content_ver(os.path.join(STATIC_DIR, name))
                       for name in ("styles.css", "judet.js", "search.js", "theme.js", "fonts.css",
                                    "calc-salariu.js", "site.webmanifest", "pwa.js", "push.js",
-                                   "editorial-updates.js", "ranit.js", "copiaza-adresa.js")}
+                                   "editorial-updates.js", "ranit.js", "copiaza-adresa.js",
+                                   "intreaba.js", "pasaje.js")}
     return _ASSET_VER
 
 
@@ -1820,6 +1821,8 @@ def build(articles: list, mod: dict | None = None) -> None:
                        f"/{cat}/{a['slug']}/", a=a, active_cat=cat, topics=topics,
                        people=people, arhiva=arhiva, related=related, og_image=og_image,
                        grupuri_comune=grupuri_comune,
+                       intrebari=intrebari.randuri(a, ents, len(by_date), greu_a),
+                       zile_arhiva=config.ARTICLE_TTL_DAYS,
                        jsonld_nodes=[jsonld, breadcrumb_jsonld],
                        jsonld_page={"name": a.get("title", "")})))
 

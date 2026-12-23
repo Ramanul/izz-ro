@@ -247,7 +247,8 @@
     </ol>
   </section>
   {% endif %}
-  <div class="sources-box">
+  {% if intrebari %}{% include '_intrebari.html' %}{% endif %}
+  <div class="sources-box" id="surse">
     <h2>{{ 'Sursă' if srcs | length == 1 else 'Surse' }}</h2>
     <ul>
       {#- Formula de atribuire (contract §7): `noopener noreferrer`, fără `nofollow`. -#}
@@ -292,11 +293,12 @@
     <ul>
       {% for r in related %}
       <li><a href="{{ base }}/{{ r.category }}/{{ r.slug }}/">{{ r.title }}</a>
-        <span class="related-meta">{{ r.category }} · {{ r.published_human }}</span></li>
+        <span class="related-meta">{{ r.category | cat_label }} · {{ r.published_human }}</span></li>
       {% endfor %}
     </ul>
   </nav>
   {% endif %}
 </article>
+{% if intrebari and intrebari.bara %}<script defer src="{{ base }}/static/intreaba.js?v={{ asset_ver['intreaba.js'] }}"></script>{% endif %}
 {% endblock %}
 
