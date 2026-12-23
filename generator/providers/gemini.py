@@ -36,10 +36,9 @@ def _models() -> list[str]:
 
 MODELS = _models()
 MODEL = MODELS[0]
-# Plafonul de output. Trebuie sa creasca CU config.BATCH_SIZE: un lot model-B de 10 articole
-# produce ~2000 de tokeni de JSON, iar un array trunchiat e pierdut TACUT de _parse_json_array
-# (regex-ul nu gaseste `]` de inchidere -> []). 8192 lasa spatiu pentru loturi si model C.
-MAX_OUTPUT_TOKENS = int(os.getenv("GEMINI_MAX_OUTPUT_TOKENS") or "8192")
+# Plafonul de output (include si tokenii de rationament la modelele thinking).
+# 16384 previne trunchierile MAX_TOKENS pe loturi si model C.
+MAX_OUTPUT_TOKENS = int(os.getenv("GEMINI_MAX_OUTPUT_TOKENS") or "16384")
 # finishReason al fiecărui răspuns 200, pe rulare (main.py îl pune în jurnalul de triaj).
 MOTIVE_OPRIRE: dict = {}
 # Baza URL a API-ului. Poti ruta prin Cloudflare AI Gateway (cache, retry,
@@ -52,7 +51,12 @@ BASE_URL = (os.getenv("GEMINI_BASE_URL") or "https://generativelanguage.googleap
 ENDPOINT = BASE_URL + "/v1beta/models/{model}:generateContent"
 THROTTLE = float(os.getenv("GEMINI_THROTTLE", "4.0"))   # pauza intre apeluri: ~15 req/min, sub plafonul RPM free-tier (2s tripa 429 la mijloc de rulare)
 RETRIES_PER_KEY = 2
-REQUEST_TIMEOUT = float(os.getenv("GEMINI_TIMEOUT") or "90")
+REQUEST_TIMEOUT = float(os.getenv("GEMINI_TIMEOUT") or "45")
+_THINKING_LEVELS = frozenset({"low", "medium", "high", "xhigh"})
+_THINKING_OFF = frozenset({"off", "none", "default", "disabled"})
+_THINKING_PREFIXES = ("gemini-4-", "gemini-3.8-", "gemini-3.6-")
+_THINKING_EXCLUDED = ("lite", "tts", "image", "live", "audio", "embedding")
+_XHIGH_MODELS = ("gemini-4-hydrogen", "gemini-4-neon")
 # Circuit-breaker pe rulare: fara el, fiecare apel reporneste de la primul model din
 # GEMINI_MODELS, deci un model fara cota (429 pe toate cheile) sau inexistent (404)
 # costa pana la chei x RETRIES_PER_KEY cereri + backoff la FIECARE lot, nu o data.
@@ -79,6 +83,48 @@ def _failure_label(exc) -> str:
 
 def _format_codes(counts: dict) -> str:
     return ",".join(f"{c}={counts[c]}" for c in _COD_ORDINE if counts.get(c))
+
+
+def _supports_thinking_level(model: str) -> bool:
+    m = (model or "").strip().lower().removeprefix("models/")
+    return m.startswith(_THINKING_PREFIXES) and not any(
+        tag in m for tag in _THINKING_EXCLUDED
+    )
+
+
+def _thinking_level(model: str) -> str | None:
+    if not _supports_thinking_level(model):
+        return None
+    lvl = (os.getenv("GEMINI_THINKING_LEVEL") or "low").strip().lower()
+    if lvl in _THINKING_OFF:
+        return None
+    if lvl not in _THINKING_LEVELS:
+        print(f"   Gemini: GEMINI_THINKING_LEVEL={lvl!r} invalid -> thinkingConfig omis")
+        return None
+    m = (model or "").strip().lower().removeprefix("models/")
+    if lvl == "xhigh" and not m.startswith(_XHIGH_MODELS):
+        return "high"
+    return lvl
+
+
+def _extract_text(data: dict) -> str:
+    """Extrage textul non-thought din candidatul 0, tolerant la content/parts lipsa."""
+    candidates = data.get("candidates") or []
+    if not candidates or not isinstance(candidates[0], dict):
+        return ""
+    content = candidates[0].get("content") or {}
+    if not isinstance(content, dict):
+        return ""
+    parts = content.get("parts") or []
+    if not isinstance(parts, list):
+        return ""
+    return "".join(
+        p["text"]
+        for p in parts
+        if isinstance(p, dict)
+        and p.get("thought") is not True
+        and isinstance(p.get("text"), str)
+    ).strip()
 
 
 def _keys() -> list:
@@ -147,18 +193,22 @@ class GeminiProvider(Provider):
     def available(self) -> bool:
         return bool(self._keys)
 
-    def _payload(self, system: str, user: str) -> bytes:
+    def _payload(self, system: str, user: str, model: str = "") -> bytes:
+        # Payload-ul e construit per model: thinkingBudget ramane interzis pe 3.x/4 (da 400),
+        # iar thinkingConfig.thinkingLevel se ataseaza doar modelelor 4 / 3.8 / 3.6 non-lite
+        # ca sa evite latentul implicit high/medium. flash-lite si modelele vechi il omit.
+        gen_config: dict = {
+            "temperature": 0.2,
+            "maxOutputTokens": MAX_OUTPUT_TOKENS,
+            "responseMimeType": "application/json",
+        }
+        level = _thinking_level(model)
+        if level is not None:
+            gen_config["thinkingConfig"] = {"thinkingLevel": level}
         return json.dumps({
             "system_instruction": {"parts": [{"text": system}]},
             "contents": [{"parts": [{"text": user}]}],
-            # FARA thinkingConfig: gen. Gemini 3.x a inlocuit thinkingBudget si
-            # raspunde 400 INVALID_ARGUMENT la el (alias -latest repointat pe
-            # 3.5 Flash-Lite pe 2026-07-21 -> site inghetat 3 zile). Modelul nou
-            # are "minimal thinking" implicit — echivalentul lui budget 0.
-            "generationConfig": {
-                "temperature": 0.2, "maxOutputTokens": MAX_OUTPUT_TOKENS,
-                "responseMimeType": "application/json",
-            },
+            "generationConfig": gen_config,
         }).encode("utf-8")
 
     def _complete(self, system: str, user: str) -> str:
@@ -176,12 +226,13 @@ class GeminiProvider(Provider):
             raise RuntimeError("GEMINI_API_KEY lipsește.")
         if THROTTLE:
             time.sleep(THROTTLE)
-        body = self._payload(system, user)
         last_exc = None
         # Încearcă modelele pe rând; fiecare cerere se încheie înaintea următoarei.
         for model in self._active_models():
+            body = self._payload(system, user, model)
             model_rejected = False
             rejected_code = None
+            empty_response = False
             counts: dict[str, int] = {}
             for _ in range(len(self._keys)):
                 key = self._keys[self._idx]
@@ -195,14 +246,23 @@ class GeminiProvider(Provider):
                         with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
                             data = json.load(resp)
                         # De ce s-a oprit modelul, numărat pe rulare: MAX_TOKENS taie coada unui
-                        # lot, iar SAFETY/RECITATION pot întoarce 200 fără text.
-                        motiv = ((data.get("candidates") or [{}])[0].get("finishReason")
-                                 or "NECUNOSCUT")
+                        # lot, iar SAFETY/RECITATION pot întoarce 200 fără text util.
+                        candidates = data.get("candidates") or []
+                        motiv = (
+                            candidates[0].get("finishReason")
+                            if candidates and isinstance(candidates[0], dict)
+                            else None
+                        ) or "NECUNOSCUT"
                         MOTIVE_OPRIRE[motiv] = MOTIVE_OPRIRE.get(motiv, 0) + 1
+                        text = _extract_text(data)
+                        if not text:
+                            last_exc = RuntimeError(f"Gemini 200 fara text (finishReason={motiv})")
+                            empty_response = True
+                            break
                         self._strikes_400.pop(model, None)
                         self._strikes_exhausted.pop(model, None)
                         self._codes_exhausted.pop(model, None)
-                        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                        return text
                     except urllib.error.HTTPError as exc:
                         try:
                             detail = exc.read(600).decode("utf-8", "replace").strip()
@@ -229,7 +289,8 @@ class GeminiProvider(Provider):
                 if key_label and not model_rejected:
                     counts[key_label] = counts.get(key_label, 0) + 1
                 self._idx = (self._idx + 1) % len(self._keys)
-                if model_rejected:
+                if model_rejected or empty_response:
                     break
-            self._record_failure(model, rejected_code, counts)
+            if not empty_response:
+                self._record_failure(model, rejected_code, counts)
         raise last_exc
