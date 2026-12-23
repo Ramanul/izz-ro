@@ -16,7 +16,8 @@
 **Updated:** 2026-12-23 (verificări repornite, oglindă ușoară, căutare pe felii).
 
 ## Open
-- **PR-uri deschise:** #635 (retenție, neactivat: cere aprobarea explicită a proprietarului) · #615 · #596 · #584 · #555.
+- **PR deschis:** #635 (retenție, neactivat: cere aprobarea explicită a proprietarului).
+- **Paznic de cost R2 [IZZ-0459] — inert:** pornește doar cu `R2_PAZNIC_BUCKET` și două secrete ale proprietarului; R2 nu e activat.
 - **Multi-Worker Free [IZZ-0454], feliile 2–4 COMPLETE (#568 merged – #579 merged, ultimul `714abdbdd`):** 21 cioburi live, max/ciob 1.527 (7,6% din 20k), TTL 90 zile. Invocări `izz-ro` măsurate: 1.086–3.620/zi, sub 4% din 100.000. Note: `handoff/to-claude/2026-11-08-multi-worker-felia2.md`.
 - **Frâna, Felia 2 (lista 30.10):** `takedowns` scoate pagina și de pe oglindă (pasul `retrase` din jobul `mirror`; istoricul git public o păstrează). Rămân: criteriul scris + reparația, apoi „M-a rănit” (KV + Turnstile, acordul proprietarului).
 - **Fallback 404→oglindă LIVE (#566 merged, 8 nov):** ratarea invocă Workerul; expirate 200 din oglindă.
