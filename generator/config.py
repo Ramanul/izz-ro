@@ -202,8 +202,8 @@ SOURCES = {
             "antena3":    {"name": "Antena 3 CNN",     "url": "https://www.antena3.ro/rss",             "category": "general"},
             "adevarul":   {"name": "Adevărul",         "url": "https://adevarul.ro/rss",                "category": "general"},
             "observator": {"name": "Observator",       "url": "https://observatornews.ro/rss",          "category": "general"},
-            "stiripesurse": {"name": "Știri pe surse", "url": "https://www.stiripesurse.ro/rss",        "category": "general"},
-            "evz":        {"name": "Evenimentul Zilei", "url": "https://evz.ro/feed",                   "category": "politic"},
+            "stiripesurse": {"name": "Știri pe surse", "url": "https://www.stiripesurse.ro/feed",       "category": "general"},
+            "evz":        {"name": "Evenimentul Zilei", "url": "https://evz.ro/sitemap-news.xml",       "category": "politic", "type": "sitemap_news"},
     # ----------------------------------------------------------------------------
     # VERDICTUL `feedcheck` run 32455583095 (2026-08-21, runner GitHub, IP cu internet):
     # 15 din 21 VII. Taiate, cu motivul masurat — NU re-adauga fara sa gasesti alta cale:

@@ -167,3 +167,49 @@ def test_esecul_este_adnotat_cu_numele_surselor(monkeypatch, capsys):
     assert code == 1
     assert "::error title=feed check::" in out
     assert "moarta" in out.split("::error title=feed check::")[1]
+
+
+def _locale(n, moarte):
+    chei = [f"pl_test_{i}" for i in range(n)]
+    viu = ([{"published": "2026-12-23T00:00:00+00:00"}], None)
+    return ({k: _SOURCES["alive"] for k in chei},
+            {k: ([], None) if i < moarte else viu for i, k in enumerate(chei)})
+
+
+def test_uzura_surselor_locale_e_semnalata_fara_sa_inroseasca(monkeypatch):
+    sources, results = _locale(20, moarte=3)
+    code, out = _run(monkeypatch, sources, results)
+    assert code == 0
+    assert "::warning title=feed check:: 3 din 20 surse locale" in out
+    assert out.count("  GOL  ") == 3, "fiecare sursa moarta ramane listata"
+
+
+def test_o_publicatie_moarta_inroseste_si_cu_locale_moarte(monkeypatch):
+    """Exact ce a ramas nevazut: stiripesurse si evz moarte printre 80 de primarii."""
+    sources, results = _locale(20, moarte=3)
+    sources["dead"] = _SOURCES["dead"]
+    results["dead"] = ([], "dead: HTTP Error 404: Not Found")
+    code, out = _run(monkeypatch, sources, results)
+    assert code == 1
+    eroare = out.split("::error title=feed check::")[1].splitlines()[0]
+    assert "1 surse" in eroare and "dead" in eroare and "pl_test" not in eroare
+
+
+def test_caderea_in_masa_a_surselor_locale_inroseste(monkeypatch):
+    sources, results = _locale(20, moarte=6)
+    code, out = _run(monkeypatch, sources, results)
+    assert code == 1
+    assert "6 surse moarte" in out
+
+
+def test_sursa_moarta_cunoscuta_nu_inroseste_iar_revenirea_se_spune(monkeypatch):
+    monkeypatch.setattr(feed_check, "MOARTE_CUNOSCUTE", {"dead": "motiv masurat"})
+    sources = {"dead": _SOURCES["dead"]}
+    code, out = _run(monkeypatch, sources, {"dead": ([], "dead: HTTP Error 400: Bad Request")})
+    assert code == 0 and "DEAD dead" in out
+    code, out = _run(monkeypatch, sources, {"dead": ([{"published": "2026-12-23T00:00:00+00:00"}], None)})
+    assert code == 0 and "dead a revenit" in out
+
+
+def test_sursele_moarte_cunoscute_exista_in_catalog():
+    assert set(feed_check.MOARTE_CUNOSCUTE) <= set(config.SOURCES)

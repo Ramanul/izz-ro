@@ -63,6 +63,31 @@ _BLOCKED_RE = re.compile(r"HTTP Error 403:")
 _CHALLENGE_RE = re.compile(r"challenge anti-bot servit cu 200")
 
 
+# Cate surse locale (`pl_`, siteuri de primarii) pot fi moarte fara sa inroseasca rularea. Din
+# cele ~600, 82 sunt moarte in mod obisnuit: feeduri goale, certificate expirate (masurat
+# 2026-10-30 din CI si 2026-12-23 de acasa, 73 comune). Cat timp orice sursa moarta insemna
+# rosu, rularea a fost rosie zilnic, luni la rand, deci nimeni n-a mai aflat ca murisera
+# stiripesurse si evz. Peste prag e altceva decat uzura: o platforma comuna cazuta sau
+# fetcher-ul stricat. Toate raman listate in sumar, sub prag sau nu.
+LOCALE_MOARTE_MAX = 0.25
+
+# Publicatii pe care le stim moarte si n-au alta cale de citire. Raman in `config.SOURCES`,
+# fiindca articolele lor din fereastra de 90 de zile isi iau judetul de acolo. Cand una revine,
+# rularea o spune, ca sa fie scoasa de aici.
+MOARTE_CUNOSCUTE = {
+    "bihon": "2026-12-23: /feed/ da 400, API-ul WordPress n-are ruta de articole, sitemap-ul da 500",
+}
+
+
+def verdict(bad: list[tuple[str, str]], n_locale: int) -> tuple[list[str], list[str]]:
+    """(surse care inrosesc rularea, surse locale doar semnalate)."""
+    locale = [k for k, _ in bad if k.startswith("pl_")]
+    grave = [k for k, _ in bad if not k.startswith("pl_") and k not in MOARTE_CUNOSCUTE]
+    if len(locale) > n_locale * LOCALE_MOARTE_MAX:
+        return grave + locale, []
+    return grave, locale
+
+
 def _clasifica(arts: list, err: str | None) -> tuple[str, str]:
     """(categorie, detaliu) pentru o sursa: ok / limit / blocat / gol / dead.
 
@@ -92,13 +117,14 @@ def _clasifica(arts: list, err: str | None) -> tuple[str, str]:
 def main() -> int:
     only = set(sys.argv[1:])
     bad: list[tuple[str, str]] = []
-    limited = 0
+    limited = n_locale = 0
     randuri_sumar: list[str] = []
     print(f"=== feed check ({len(config.SOURCES)} surse configurate) ===")
     for key, src in config.SOURCES.items():
         if only and src["category"] not in only:
             continue
 
+        n_locale += key.startswith("pl_")
         kind = src.get("type")
         tag = f"{kind}, " if kind else ""
         arts, err = _fetch_one_guarded(key, src)
@@ -117,6 +143,8 @@ def main() -> int:
             else:
                 categorie, detail = categorie2, detail2
 
+        if categorie == "ok" and key in MOARTE_CUNOSCUTE:
+            print(f"::warning title=feed check:: {key} a revenit; scoate-l din MOARTE_CUNOSCUTE")
         if categorie == "ok":
             newest = max((a.get("published", "") for a in arts), default="")[:10]
             linie = (f"  ok   {key:12s} [{src['category']}] {tag}{len(arts)} articole "
@@ -151,13 +179,16 @@ def main() -> int:
     if cale_sumar:
         with open(cale_sumar, "a", encoding="utf-8") as fh:
             fh.write(sumar)
-    if bad:
-        print(f"::error title=feed check:: {len(bad)} surse moarte sau goale: "
-              + ", ".join(k for k, _ in bad[:30])
-              + ("..." if len(bad) > 30 else ""))
-        print(f"\nFAIL: {len(bad)} surse moarte sau fara articole.")
+    grave, tolerate = verdict(bad, n_locale)
+    if tolerate:
+        print(f"::warning title=feed check:: {len(tolerate)} din {n_locale} surse locale sunt "
+              f"moarte sau goale (sub pragul de {LOCALE_MOARTE_MAX:.0%}); lista e in sumar")
+    if grave:
+        print(f"::error title=feed check:: {len(grave)} surse moarte sau goale: "
+              + ", ".join(grave[:30]) + ("..." if len(grave) > 30 else ""))
+        print(f"\nFAIL: {len(grave)} surse moarte sau fara articole.")
         return 1
-    print("\nOK: toate sursele verificabile de aici raspund cu articole.")
+    print("\nOK: toate publicatiile verificabile de aici raspund cu articole.")
     return 0
 
 
