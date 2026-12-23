@@ -525,6 +525,12 @@ OG_COVER_MAX_ARTICLES = int(os.getenv("OG_COVER_MAX_ARTICLES", "1200"))
 # imaginile ajunsesera la 2,88 din cei 3,73 GB publicati, plafonul GitHub Pages fiind 1 GB
 # (masurat 2026-10-31). Primarul le pastreaza: articolul activ se citeste de acolo.
 ARTICLE_IMAGE_FILES = os.getenv("ARTICLE_IMAGE_FILES", "1") != "0"
+# Pagini de articol usoare, DOAR in jobul `mirror` (vezi `pagina_usoara` in templates/base.html).
+# Masurat 2026-12-23: cele 34.882 de articole din fereastra TTL x 19,3 KB, plus 209 MB de alte
+# pagini, umpleau singure plafonul de 950 MB. Fiecare publicare taia ~8.000 de pagini, le readucea
+# pe cele inca in TTL si pierdea exact arhiva expirata pentru care exista oglinda. Usoara, o
+# pagina are 4,7 KB, iar oglinda intreaga 375 MB.
+ARTICLE_LIGHT_PAGES = os.getenv("ARTICLE_LIGHT_PAGES", "0") == "1"
 # Graful de subiecte: de la cate articole primeste o entitate pagina proprie, si de la cate
 # primeste si feed RSS. Pragul de 2 producea 3.671 de pagini din care 2.145 aveau exact
 # doua-trei articole -- thin content pentru Google si 21% din plafonul gratuit pentru noi.

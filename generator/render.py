@@ -9,6 +9,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from html import escape as html_escape
+from pathlib import Path
 # `saxutils.escape` NU parseaza nimic: primeste un str si intoarce un str cu &<> inlocuite.
 # Regula semgrep marcheaza modulul `xml.sax`, nu apelul, iar `defusedxml` nici macar nu ofera
 # un inlocuitor pentru functia asta. ID-ul e scris COMPLET intentionat: forma scurta
@@ -1284,6 +1285,17 @@ def _copy_static() -> None:
                     ignore=shutil.ignore_patterns("sw.js"))
 
 
+def _write_static_arhiva() -> None:
+    """`arhiva.css` si `arhiva.js`: stilul si tema paginii usoare din oglinda (vezi base.html).
+
+    Pagina aceea nu poate purta `?v=`: ar trebui rescrisa la fiecare schimbare de stil. Are deci
+    fisierele ei, cu viata scurta in cache (`_write_headers`), scrise de ambele randari, fiindca
+    workerul serveste pagina din arhiva de pe izz.ro."""
+    for nume, bucati in (("arhiva.css", ("fonts.css", "styles.css")), ("arhiva.js", ("theme.js",))):
+        text = "\n".join(Path(STATIC_DIR, b).read_text(encoding="utf-8") for b in bucati)
+        _write(os.path.join(OUT_DIR, "static", nume), text)
+
+
 def build(articles: list, mod: dict | None = None) -> None:
     env = _env()
     articles = _dedup(articles)
@@ -1338,6 +1350,7 @@ def build(articles: list, mod: dict | None = None) -> None:
     dossiers.prepare_dossiers(dossier_catalog, articles, annotations)
     editorial_revisions = publication.revisions(corrections)
     env.globals["editorial_version"] = editorial_revisions["version"]
+    env.globals["pagini_usoare"] = config.ARTICLE_LIGHT_PAGES
     tombstones = sum(len(row["public_paths"]) for row in corrections.values())
     if tombstones > config.OUTPUT_NON_ARTICLE_RESERVE:
         raise editorial.EditorialError("withdrawal archive exceeds reserved file budget; retention decision required")
@@ -1364,6 +1377,7 @@ def build(articles: list, mod: dict | None = None) -> None:
         p = os.path.join(OUT_DIR, entry)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     _copy_static()
+    _write_static_arhiva()
     # Registrul portretelor cerute de arta inline se goleste la inceputul randarii, nu la
     # sfarsit: a doua randare din acelasi proces (teste, `--render-only` dupa pipeline)
     # trebuie sa copieze doar ce cere ea.
@@ -2957,6 +2971,8 @@ def _write_headers() -> None:
            # (304) in loc de continut vechi. Restul bundle-ului e nume-amprentat, dar 300 s
            # e suficient si nu risca nimic.
            "/_pagefind/*\n  Cache-Control: public, max-age=300, must-revalidate\n"
+           # Fara versiune in adresa, deci fara `immutable` (vezi `_write_static_arhiva`).
+           "/static/arhiva.*\n  ! Cache-Control\n  Cache-Control: public, max-age=86400\n"
            "/_pagefind/pagefind-entry.json\n  ! Cache-Control\n"
            "  Cache-Control: public, max-age=0, must-revalidate\n"
            "/_pagefind/pagefind.js\n  ! Cache-Control\n"

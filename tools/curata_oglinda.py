@@ -247,11 +247,15 @@ def taie_la_plafon(sursa: str, aplica: bool, marimi: dict[str, int], azi: date,
                 pagini.append((data, cale, marimi.get(cale, len(continut))))
         alese, eliberat = alege_de_taiat(pagini, de_eliberat, azi)
         directoare = [cale.rsplit("/", 1)[0] for cale in alese]
+        limita = (azi - timedelta(days=config.ARTICLE_TTL_DAYS)).isoformat()
+        taiate = set(alese)
+        in_ttl = sum(1 for data, cale, _ in pagini if cale in taiate and data > limita)
         mesaj = f"plafon: {len(alese)} pagini vechi taiate, {eliberat / masurare.MB:.0f} MB eliberati"
         commit = comite(depozit, parinte, directoare, {}, mesaj)
         if aplica:
             impinge(depozit, commit, tinta)
-        return {"pagini": len(alese), "eliberat": eliberat, "commit": commit, "sterse": directoare}
+        return {"pagini": len(alese), "eliberat": eliberat, "commit": commit, "sterse": directoare,
+                "in_ttl": in_ttl}
 
 
 PAGINA_RETRASA = re.compile(rf"/(?:{_CATEGORIE})/(?![0-9]+/)[a-z0-9][a-z0-9-]*/")
@@ -355,6 +359,13 @@ def comanda_plafon(aplica: bool) -> int:
                             f"vechi scoase ({'publicat' if aplica else 'simulare'}).")
     print(f"::warning::plafon: {rezultat['pagini']} pagini vechi taiate, oglinda ramane la "
           f"{ramas / masurare.MB:,.0f} MB")
+    if rezultat["in_ttl"]:
+        # Asa a pierdut oglinda arhiva in decembrie 2026, luni la rand, fara un semn: publicarea
+        # readucea paginile inca in fereastra, iar taierea le scotea din nou, impreuna cu arhiva.
+        print(f"::error::plafon: {rezultat['in_ttl']} din paginile taiate sunt inca in fereastra de "
+              f"{config.ARTICLE_TTL_DAYS} de zile; publicarea urmatoare le readuce. Articolele curente "
+              f"nu mai incap pe oglinda: verifica ARTICLE_LIGHT_PAGES in jobul mirror")
+        return 1
     return 1 if masurare.verdict(ramas) == "rosu" else 0
 
 

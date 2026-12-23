@@ -294,3 +294,25 @@ def test_fara_pagini_nu_cloneaza(tmp_path):
     # Sursa nu exista: o clonare ar pica; lista goala trebuie sa iasa inainte.
     rezultat = curata.retrage((tmp_path / "nu-exista").as_uri(), aplica=True, pagini=set())
     assert rezultat == {"fisiere": 0, "commit": None, "sterse": []}
+
+
+@pytest.mark.parametrize("in_ttl,cod", [(0, 0), (7, 1)])
+def test_taierea_paginilor_inca_active_inroseste_jobul(monkeypatch, capsys, in_ttl, cod):
+    """Luni la rand plafonul a taiat pagini pe care publicarea urmatoare le readucea, tacut."""
+    monkeypatch.setattr(masurare, "arbore", lambda: {"local/a/index.html": 960 * masurare.MB})
+    monkeypatch.setattr(masurare, "cere_api", lambda _c: {"size": 1})
+    monkeypatch.setattr(masurare, "raport", lambda *_a: "")
+    monkeypatch.setattr(masurare, "publica_raport", lambda _t: None)
+    monkeypatch.setattr(curata, "taie_la_plafon", lambda *_a: {
+        "pagini": 9, "eliberat": 110 * masurare.MB, "commit": "x", "sterse": [], "in_ttl": in_ttl})
+    assert curata.comanda_plafon(True) == cod
+    assert ("::error::plafon: 7 din paginile taiate" in capsys.readouterr().out) is bool(in_ttl)
+
+
+def test_taierea_numara_paginile_din_fereastra(oglinda, monkeypatch):
+    monkeypatch.setattr(curata, "MAX_FRACTIE", 1.0)
+    marimi = {"local/a-1/index.html": 130 * masurare.MB, "portraits/x.webp": 820 * masurare.MB}
+    uri = oglinda.as_uri()
+    for ttl, asteptat in ((1, 0), (3650, 1)):
+        monkeypatch.setattr(curata.config, "ARTICLE_TTL_DAYS", ttl)
+        assert curata.taie_la_plafon(uri, False, marimi, AZI.replace(month=12))["in_ttl"] == asteptat

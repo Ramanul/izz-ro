@@ -412,6 +412,10 @@ jobs:
           # 1 GB (masurat 2026-10-31). Articolul activ se citeste de pe primar, care le
           # pastreaza; pe oglinda pagina trece la text, deci expira fara imagine rupta.
           ARTICLE_IMAGE_FILES: "0"
+          # Pagina de articol fara meniu, JSON-LD, scripturi si data zilei: ~1/3 din volum, si
+          # aceiasi octeti la fiecare publicare. Fara asta, articolele din fereastra TTL umplu
+          # singure plafonul de 1 GB si arhiva expirata se taie (masurat 2026-12-23).
+          ARTICLE_LIGHT_PAGES: "1"
         run: python -m generator.main --render-only
       - name: Publica pe mirror (host independent)
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4
