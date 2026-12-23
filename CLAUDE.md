@@ -56,7 +56,7 @@ CI runs tests & lint; test count is reference only.
 10. **Trei stări distincte — nu le confunda, folosește cuvintele exacte:** reparat în cod / verificat local / confirmat pe live.
 11. **Când nu poți testa ceva, spune explicit** which role was unverified & why.
 12. **Un task, o sesiune.**
-13. **Nu trage niciodată un payload mare în context.** Large = **peste 8 KB într-un singur apel**. Over threshold: filter/`head`/write-to-file. No session/PR/trigger/registry dumps at startup unless explicitly asked.
+13. **Nu trage niciodată un payload mare în context.** Large = **peste 8 KB într-un singur apel**. Over threshold: filter/`head`/write-to-file. No session/PR/trigger/registry dumps at startup unless explicitly asked. CI runs, PRs, issues: `gh … --json <fields>`, not MCP list tools (no field selection) [IZZ-0461].
 14. **Model pe măsura muncii.** Use required capacity, no more.
 15. **Sub-agenții costă ~5.6× per linie livrată** — frozen historical metric, not current promise.
 16. **Agenții împart working tree-ul.** Use worktree isolation for parallel work.
