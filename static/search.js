@@ -268,7 +268,8 @@
 
   /* ---- rezultate -------------------------------------------------------------- */
   // `hits` = intrarile de afisat acum; `maiMulte`, cand exista, le cere pe urmatoarele.
-  function deseneaza(hits, total, termeni, cat, maiMulte) {
+  // `lipsa` = cate dintre ele n-au putut fi descarcate.
+  function deseneaza(hits, total, termeni, cat, maiMulte, lipsa) {
     out.textContent = "";
     ["search-more", "search-renunta"].forEach(function (id) {
       var vechi = document.getElementById(id);
@@ -289,7 +290,8 @@
     }
     if (vizibile.length < total) {
       status.textContent = (maiMulte ? "Primele " : "") + vizibile.length + " din " + total + " rezultate" +
-        sufix + (maiMulte ? "." : ". Celelalte nu au putut fi încărcate.") + mod;
+        sufix + "." + (!maiMulte ? " Celelalte nu au putut fi încărcate."
+          : lipsa ? (lipsa === 1 ? " Încă unul nu a putut fi încărcat acum." : " Alte " + lipsa + " nu au putut fi încărcate acum.") : "") + mod;
     } else if (termeni.length) {
       status.textContent = total + (total === 1 ? " rezultat" : " rezultate") +
         " pentru „" + q.value.trim() + "”" + sufix + "." + mod;
@@ -317,9 +319,9 @@
       btn.textContent = "Încă " + Math.min(resultLimit, total - vizibile.length);
       btn.addEventListener("click", function () {
         btn.disabled = true;     // al doilea click cat timp vin titlurile ar cere acelasi lucru
-        maiMulte().then(function () {
+        maiMulte().then(function (desenat) {
           var nou = document.getElementById("search-more");
-          if (nou) nou.focus();
+          if (desenat && nou) nou.focus();
         }, function () {
           btn.disabled = false;
           status.textContent = "Restul rezultatelor nu a putut fi încărcat. Mai încearcă o dată.";
@@ -341,7 +343,7 @@
       arataPasaje(scris, gasite.hits);
       (function arata(limita) {
         deseneaza(gasite.hits.slice(0, limita), gasite.total, termeni, cat, gasite.total > limita
-          ? function () { arata(limita + resultLimit); return Promise.resolve(); } : null);
+          ? function () { arata(limita + resultLimit); return Promise.resolve(true); } : null);
       })(resultLimit);
     }, function () {
       if (idCerere === cerere) faraDate();
@@ -441,7 +443,7 @@
       cautare.then(function (rez) {
         function arata(limita, tot) {
           return intrariPentru(rez.results.slice(0, limita), tot).then(function (hits) {
-            if (idCerere !== cerere) return;
+            if (idCerere !== cerere) return false;    // o cautare noua a luat locul: nu-i muta focusul
             // Indexul si mapa s-au despartit (build partial, cache vechi): am gasit pagini, dar
             // nu le putem numi. Nu afisam „Primele 0 din N" — cadem pe titluri si spunem.
             if (rez.results.length && !hits.length) throw new Error("mapa nu cunoaste rezultatele");
@@ -450,7 +452,8 @@
             deseneaza(hits, rez.results.length, termeni, cat, rez.results.length > limita ? function () {
               // Esecul unei cereri vechi nu mai e al nimanui: lista de pe ecran e a celei noi.
               return arata(limita + resultLimit, true).catch(function (e) { if (idCerere === cerere) throw e; });
-            } : null);
+            } : null, Math.min(limita, rez.results.length) - hits.length);
+            return true;
           });
         }
         return idCerere === cerere ? arata(resultLimit, false) : null;
