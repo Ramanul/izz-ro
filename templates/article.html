@@ -248,7 +248,8 @@
   </section>
   {% endif %}
   {% if intrebari %}{% include '_intrebari.html' %}{% endif %}
-  <div class="sources-box" id="surse">
+  <span id="surse"></span>
+  <div class="sources-box">
     <h2>{{ 'Sursă' if srcs | length == 1 else 'Surse' }}</h2>
     <ul>
       {#- Formula de atribuire (contract §7): `noopener noreferrer`, fără `nofollow`. -#}

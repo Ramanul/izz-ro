@@ -29,9 +29,9 @@
   var GOALE = new Set(("a ai al ale alt alta altii am ar as asa asta aceasta acest acesta aceste acestei " +
     "acestui acea acel acela acolo aici are au avea aveau avem avut azi acum ieri astazi atunci " +
     "ca cat cata cate cati cand care caruia carei ce cei cel cele celor cine cu cui cum cumva da daca " +
-    "dar de deja deci despre din dintre doar dupa e ei el ele era erau este eu exista face fac facut " +
+    "dar de deja deci despre din dintr dintre doar dupa e ei el ele era erau este eu exista face fac facut " +
     "fara fel fi fie fiecare fiind foarte fost i iar ii il in inca insa intr intre isi la le li lor lui " +
-    "ma mai mea mei meu mi mult multe multi ne nici niste noi nostru noastra o oare ori orice pe pentru " +
+    "ma mai mea mei meu mi mult multe multi ne nici niste noi nostru noastra o oare ori orice pe pentru printr " +
     "ba ie ni nu vi peste pot poate prin s sa sai sale sau se si spre spune spus sunt suntem sub ta tale te ti toata " +
     "toate tot toti tu un una unde unei unele unii unor unu unui va vom vor voi vrea zice zis " +
     "intampla intamplat legatura stie stiu stire stiri stirea stirile informatii detalii").split(" "));
@@ -42,15 +42,23 @@
   // cuvintele scurte lega și „Gaza" de „gaze", „taxe" de „taxi", „Roma" de „romi".
   var NEREGULATE = new Map([["legi", "lege"], ["taxe", "taxa"], ["scol", "scoal"], ["copi", "copil"], ["ani", "an"]]);
 
+  function faraSemne(s) {
+    return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
   function pliaza(s) {
-    return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return faraSemne(s).toLowerCase();
   }
 
   // „2.000" și „2 000" sunt același număr; „2,5" și „2.5" la fel; „F-16", „A1", „5G" rămân întregi.
-  function bucati(s) {
-    var b = pliaza(s).replace(/(^|[^\d.,])(\d{1,3}(?:[.\u00a0 ]\d{3})+)(?!\d)/g, function (tot, inainte, numar) {
+  function lipesteMiile(s) {
+    return String(s).replace(/(^|[^\d.,])(\d{1,3}(?:[.\u00a0 ]\d{3})+)(?!\d)/g, function (tot, inainte, numar) {
       return inainte + numar.replace(/\D/g, "");
-    }).match(/[a-z]{1,2}-?\d+|\d+(?:[.,]\d+)?(?:[a-z](?![a-z]))?|[a-z]+/g) || [];
+    });
+  }
+
+  function bucati(s) {
+    var b = lipesteMiile(pliaza(s)).match(/[a-z]{1,2}-?\d+|\d+(?:[.,]\d+)?(?:[a-z](?![a-z]))?|[a-z]+/g) || [];
     return b.map(function (w) { return w.replace("-", "").replace(".", ","); });
   }
 
@@ -87,10 +95,14 @@
 
   /** Cuvintele fără de care întrebarea e alta: numerele, siglele, numele proprii. */
   function obligatorii(intrebare) {
-    var t = String(intrebare).normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[A-Za-z0-9.,-]+/g) || [];
+    var t = lipesteMiile(faraSemne(intrebare)).match(/[A-Za-z0-9.,-]+/g) || [];
+    // Scrisă toată cu majuscule, întrebarea nu mai spune care sunt numele proprii.
+    var strigata = t.length > 1 && String(intrebare) === String(intrebare).toUpperCase();
     var rez = [];
     t.forEach(function (w, i) {
-      if (/\d/.test(w) || /^[A-Z]{2,}/.test(w) || (i > 0 && /^[A-Z]/.test(w))) rez.push.apply(rez, bucati(w));
+      // Primul cuvânt are oricum majusculă: e nume propriu numai dacă urmează alta („Universitatea Cluj").
+      var nume = !strigata && (/^[A-Z]{2,}/.test(w) || (/^[A-Z]/.test(w) && (i > 0 || /^[A-Z]/.test(t[1] || ""))));
+      if (nume || /\d/.test(w)) rez.push.apply(rez, bucati(w));
     });
     return cuvinte(intrebare).filter(function (w) { return rez.indexOf(w) !== -1; });
   }
@@ -133,8 +145,11 @@
   }
 
   function gasite(cautate, text) {
-    var b = bucati(text);
-    return cautate.filter(function (c) { return b.some(function (w) { return potrivesc(c, w); }); });
+    var b = bucati(text), brut = faraSemne(text);
+    return cautate.filter(function (c) {
+      // „AI" a trecut de lista de cuvinte goale ca siglă, deci tot ca siglă trebuie găsit: „ce ai la școală" nu e despre AI.
+      if (GOALE.has(c)) return new RegExp("(^|[^A-Za-z])" + c.toUpperCase() + "(?![A-Za-z])").test(brut);
+      return b.some(function (w) { return potrivesc(c, w); }); });
   }
 
   /** Alege pasajul unei știri sau null.
@@ -155,7 +170,8 @@
       var aici = gasite(cautate, p.text), toate = cuTitlul(aici);
       var trece = ingaduitor
         ? aici.length > 0 && toate.length >= Math.ceil(cautate.length * 2 / 3) &&
-          tari.every(function (c) { return toate.indexOf(c) !== -1; })
+          tari.every(function (c) { return toate.indexOf(c) !== -1; }) &&
+          legate.every(function (l) { return !l[3] || apropiate(l, stire.titlu) || apropiate(l, p.text); })
         : aici.length >= Math.ceil(cautate.length / 2) &&
           p.text.split(/[.!?;]\s+/).some(function (enunt) {
             return cuTitlul(gasite(cautate, enunt)).length === cautate.length;

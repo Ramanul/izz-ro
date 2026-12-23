@@ -156,3 +156,15 @@ test("un nume propriu din două cuvinte își păstrează ordinea", () => {
   assert.equal(P.alege("Ce rezultat are Universitatea Cluj?", s, false), null);
   assert.ok(P.alege("Ce rezultat are Universitatea Craiova?", s, false));
 });
+
+test("sigla AI nu se potrivește cu verbul „ai”", () => {
+  assert.equal(P.alege("Ce face AI la școală?", stire("Ce ai la școală", "Ce ai de făcut la școală dacă lipsești."), true), null);
+  assert.ok(P.alege("Ce face AI la școală?", stire("AI la școală", "Elevii folosesc AI la școală."), false));
+});
+
+test("„2 000 de euro” rămâne obligatoriu, iar numele de la începutul întrebării la fel", () => {
+  const s = stire("Primăria dă 5.000 de euro elevilor", "Primăria dă 5.000 de euro elevilor olimpici.");
+  assert.equal(P.alege("Cine dă 2 000 de euro elevilor olimpici?", s, true), null);
+  assert.deepEqual(P.obligatorii("Universitatea Cluj rezultate"), ["universitatea", "cluj"]);
+  assert.deepEqual(P.obligatorii("CE REZULTAT ARE 2027"), ["2027"]);
+});
