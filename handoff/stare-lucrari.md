@@ -9,6 +9,21 @@
 > fără secrete și fără transcripturi; re-înarmarea unei automatizări cere
 > revizuirea textului de către cine o pornește.
 
+## 0z. 20 decembrie — Felia (a), tranșa 2: trepte de retenție, manifest 90 zile, orphan-push (pe ramură, NEactivat)
+
+Commit `d83c0d9b2` pe `feat/felia-a-anonimizare` (peste tranșa 1, `fe2de7719`). Ce s-a livrat:
+`anonimizare.classify_gravity` peste `SEMNALE_MAJORE` (fără semnale text noi, monoton: „minor" +
+„reținut" rămâne `grav`), `tools/manifest_retentie.py` (id intern stabil din `url|published|title`,
+slug opac HMAC la build, prag 90 zile UTC din `publicat_la`, idempotent prin `tier_aplicat_la`,
+`gone.json` doar pentru treapta `mediu`) și modul `orphan` din `tools/curata_oglinda.py` (commit
+fără părinte prin `mktree --missing`, pack thin, `--force-with-lease`, guard pe ramura oglinzii,
+simulare implicită). Randarea rămâne exact tranșa 1 — niciun slug nu se generează la randare.
+Verificat local: 79 teste trec (`test_anonimizare`, `test_manifest_retentie`,
+`test_oglinda_curatare`), ruff curat, proba pe `data/articles.json` dă 36.855 decizii
+(grav 1.592 / mediu 20.972 / public 14.291). **NEactivat:** orphan-push și 410 nu sunt cablate în
+CI; activarea cere confirmarea juristului (decizia Fable: politica tier-urilor (v) + purge GitHub
+Support). Manifestul complet e artefact de build (~9,8 MB cu `doar_actionabile`), nu se comite.
+
 ## 0a. 7 noiembrie — rebrandingul «Hârtie curată» e PE MAIN (#542 merged, live)
 
 Fazele 0–7 din `analiza/rebranding/PROPUNERE.md` au aterizat pe `main` ca **#542** (merge

@@ -16,6 +16,11 @@ Principii (revizia juristului, seq 7466):
   anonimizate (acoperirea = acoperirea extractorului); aceeași cheie
   (nume, județ) contopește omonimi din același județ — direcția de eroare e
   spre privat, acceptată. Slug-ul e anonimizat din tranșa 1 (revizia seq 7560).
+
+Tranșa 2 nu schimbă randarea: adaugă doar `classify_gravity` (treapta de retenție,
+peste SEMNALE_MAJORE, fără semnale noi). Pragul de 90 de zile, slug-ul opac generat
+la build și manifestul stau în `tools/manifest_retentie.py`; nimic din ele nu rulează
+la randare, ca URL-urile să rămână stabile între builduri.
 """
 from __future__ import annotations
 
@@ -107,6 +112,57 @@ SEMNALE_MAJORE = (
     "minor", "elev", "copil", "agresiune sexuala", "abuz sexual",
     "violenta domestica", "violenta in familie",
 )
+
+# Treptele de retenție (Felia (a), tranșa 2; decizia Fable din consultul Arena 4/4,
+# consens conf 0.84). Numele sunt coduri interne, nu text pentru cititor.
+#
+#   grav    semnal major (SEMNALE_MAJORE): la pragul de 90 de zile pagina iese de pe
+#           oglindă printr-un commit fără părinte (orphan-push, doar pe oglindă)
+#   mediu   context penal fără semnal major: la prag, URL-ul vechi răspunde 410, iar
+#           pagina trăiește mai departe sub un slug opac generat la build
+#   public  fără semnal major și fără context penal: rămâne public, cu numele cărții
+#           acolo unde articolul vorbește despre ele (varianta A)
+GRAVITATE_GRAV = "grav"
+GRAVITATE_MEDIU = "mediu"
+GRAVITATE_PUBLIC = "public"
+GRAVITATI = (GRAVITATE_GRAV, GRAVITATE_MEDIU, GRAVITATE_PUBLIC)
+
+
+def classify_gravity(a: dict) -> str:
+    """Treapta de retenție a unui articol, după conținutul lui (tranșa 2).
+
+    Monotonă și fail-safe: un semnal major dă „grav" și nu poate fi ridicat de niciun
+    alt context — nici de rol public, nici de context penal. Exact inversul ar fi o
+    scăpare: „minor" + „reținut" trebuie să rămână „grav", nu să devină „mediu".
+
+    Nu adaugă semnale text noi față de tranșa 1 (decizia Fable: „SEMNALE_MAJORE
+    neschimbat; fără semnale text noi în T2"). Folosește doar SEMNALE_MAJORE și
+    SEMNALE_PENALE, deja existente.
+
+    Nu decide singură soarta persoanelor: clasificarea public/privat rămâne în
+    `_este_publica`. Aici e doar treapta de retenție a paginii.
+    """
+    text = _text_node(a)
+    if _contine_stem(text, SEMNALE_MAJORE):
+        return GRAVITATE_GRAV
+    if _contine_stem(text, SEMNALE_PENALE):
+        return GRAVITATE_MEDIU
+    return GRAVITATE_PUBLIC
+
+
+def motive_gravitate(a: dict) -> list[str]:
+    """Codurile interne de motiv pentru manifest (UTC, persistate), nu text public.
+
+    Decizia Fable: „persistă timestampul UTC al deciziei și codurile interne de motiv".
+    Un cod e un fapt verificabil (ce semnal a declanșat treapta), nu o explicație.
+    """
+    text = _text_node(a)
+    coduri = [f"SEMNAL_MAJOR:{s}" for s in SEMNALE_MAJORE if s in text]
+    if not coduri:
+        coduri = [f"CONTEXT_PENAL:{s}" for s in SEMNALE_PENALE if s in text]
+    if not coduri:
+        coduri = ["FARA_SEMNAL"]
+    return coduri
 
 
 def _este_publica(cheie: tuple[str, str], idx: dict, a: dict) -> bool:

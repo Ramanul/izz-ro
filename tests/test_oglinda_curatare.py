@@ -294,3 +294,41 @@ def test_fara_pagini_nu_cloneaza(tmp_path):
     # Sursa nu exista: o clonare ar pica; lista goala trebuie sa iasa inainte.
     rezultat = curata.retrage((tmp_path / "nu-exista").as_uri(), aplica=True, pagini=set())
     assert rezultat == {"fisiere": 0, "commit": None, "sterse": []}
+
+
+# --- Tranșa 2: orphan-push (commit fără părinte, force-with-lease, doar oglinda) ---
+
+def test_orphanul_rupe_istoricul_si_scoate_pagina(oglinda):
+    inainte = _git(oglinda, "rev-parse", masurare.RAMURA)
+    uri = oglinda.as_uri()
+    rezultat = curata.orphan(uri, aplica=True, pagini={"/local/a-1/"}, tinta=uri)
+    assert rezultat["orphan"] is True and rezultat["sterse"] == ["local/a-1"]
+    assert _git(oglinda, "rev-parse", masurare.RAMURA) != inainte
+    # Commit fără părinte: un singur commit în istoricul ramurii (ancestry rupt).
+    assert _git(oglinda, "rev-list", "--count", masurare.RAMURA) == "1"
+    ramase = _git(oglinda, "ls-tree", "-r", "--name-only", masurare.RAMURA).splitlines()
+    assert not [c for c in ramase if c.startswith("local/a-1/")]
+    assert "local/b-2/index.html" in ramase
+
+
+def test_orphanul_simulat_nu_publica(oglinda):
+    inainte = _git(oglinda, "rev-parse", masurare.RAMURA)
+    uri = oglinda.as_uri()
+    rezultat = curata.orphan(uri, aplica=False, pagini={"/local/a-1/"}, tinta=uri)
+    assert rezultat["fisiere"] == 4 and rezultat["commit"]
+    assert _git(oglinda, "rev-parse", masurare.RAMURA) == inainte
+
+
+def test_orphanul_refuza_alta_ramura():
+    with pytest.raises(curata.Refuz, match="ramura oglinzii"):
+        curata.orphan("file:///nu-exista", aplica=False, pagini={"/local/a-1/"}, ramura="main")
+
+
+def test_orphanul_fara_pagini_nu_cloneaza(tmp_path):
+    rezultat = curata.orphan((tmp_path / "nu-exista").as_uri(), aplica=False, pagini=set())
+    assert rezultat == {"fisiere": 0, "commit": None, "sterse": [], "orphan": True}
+
+
+def test_orphanul_refuza_o_cale_care_nu_e_articol():
+    with pytest.raises(curata.Refuz):
+        curata.orphan("file:///nu-exista", aplica=False, pagini={"/local/"})
