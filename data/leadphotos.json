@@ -75487,12 +75487,6 @@
   "name": "Ungheni",
   "kind": "locality"
  },
- "d750fce683512e87": {
-  "miss": true,
-  "v": 3,
-  "motiv_loc": "loc_neeligibil",
-  "motiv_ent": "ent_fara_p18"
- },
  "e1eaa178a2a06a34": {
   "miss": true,
   "v": 3,
@@ -75654,5 +75648,133 @@
   "name": "Horodnic de Jos",
   "kind": "locality",
   "qid": "Q12724854"
+ },
+ "55861d4407004f9d": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "291c93123bfef5ba": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "1110ef41e24e72d6": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f2786cfc7bd589d8": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "da076d6e0fa5d0e6": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f536639231f6787e": {
+  "cover": "leads/yerry-mina.c.jpg",
+  "art": "leads/yerry-mina.jpg",
+  "webp": "leads/yerry-mina.webp",
+  "artist": "Fotografía oficial de la Presidencia de Colombia",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Yerry_Mina,_Colombia_NT_presidential_send-off,_Jun_2026.jpg",
+  "name": "Yerry Mina",
+  "kind": "entity"
+ },
+ "17376dc7791254b5": {
+  "cover": "leads/constantin-brancusi.c.jpg",
+  "art": "leads/constantin-brancusi.jpg",
+  "webp": "leads/constantin-brancusi.webp",
+  "artist": "Edward Steichen",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Edward_Steichen_-_Brancusi.jpg",
+  "name": "Constantin Brâncuși",
+  "kind": "entity"
+ },
+ "86c0a7438cb6c07c": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "7d195a2e6b6174be": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "bd2fc4b42035225e": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_licenta_sau_format"
+ },
+ "5df4efc4865e5dc9": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "7fed37cb2e8c954b": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "0661156ff7af809a": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "3eeb2b40125ea3e4": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "5adf194be90f40e2": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "82061f2f421718e0": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "16994d23ae27a5c1": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "d0b294f27d875e73": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "d2280b18c13ff103": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "dd27ba0ccd154ec8": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
  }
 }
