@@ -467,7 +467,8 @@ def _parse_sitemap_news(raw: bytes, key: str, source: dict) -> tuple[list, str |
             _SARITE["agentie de presa (exclusa deliberat)"] += 1
             continue
         motiv = (guard.verdict(title) or guard.url_ostil(resolved_loc)
-                 or guard.anomalie(title, source.get("lang", "ro")))
+                 or guard.anomalie(title, source.get("lang", "ro"))
+                 or guard.text_strain(key, title))
         if motiv:
             respinse += 1
             print(f"   !! garda ingestie (sitemap): sar [{key}] {title[:60]!r} — {motiv}")
@@ -738,7 +739,8 @@ def _fetch_wp_json(key: str, source: dict) -> tuple[list, str | None]:
             continue
         excerpt = clean_html((entry.get("excerpt") or {}).get("rendered", "") if isinstance(entry.get("excerpt"), dict) else "")
         motiv = (guard.verdict(title) or guard.url_ostil(link)
-                 or guard.anomalie(title, source.get("lang", "ro")))
+                 or guard.anomalie(title, source.get("lang", "ro"))
+                 or guard.text_strain(key, title, excerpt))
         if motiv:
             respinse += 1
             print(f"   !! garda ingestie (wp-json): sar [{key}] {title[:60]!r} — {motiv}")
@@ -825,7 +827,8 @@ def _items_from_html(raw: str, key: str, source: dict) -> tuple[list, str | None
             _SARITE["agentie de presa (exclusa deliberat)"] += 1
             continue
         motiv = (guard.verdict(title) or guard.url_ostil(link)
-                 or guard.anomalie(title, source.get("lang", "ro")))
+                 or guard.anomalie(title, source.get("lang", "ro"))
+                 or guard.text_strain(key, title))
         if motiv:
             respinse += 1
             print(f"   !! garda ingestie (lista HTML): sar [{key}] {title[:60]!r} — {motiv}")
@@ -961,7 +964,8 @@ def _fetch_one(key: str, source: dict, cache: dict | None = None) -> tuple[list,
         # Garda de continut ostil: o sursa poate fi compromisa fara sa stim (vezi guard.py).
         # Se respinge itemul, nu se incearca reparatia — §7 „SARE itemul".
         motiv = (guard.verdict(title, body) or guard.url_ostil(link)
-                 or guard.anomalie(title, source.get("lang", "ro")))
+                 or guard.anomalie(title, source.get("lang", "ro"))
+                 or guard.text_strain(key, title, body))
         if motiv:
             respinse += 1
             print(f"   !! garda ingestie: sar [{key}] {title[:60]!r} — {motiv}")

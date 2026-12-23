@@ -63,6 +63,16 @@ _BLOCKED_RE = re.compile(r"HTTP Error 403:")
 _CHALLENGE_RE = re.compile(r"challenge anti-bot servit cu 200")
 
 
+# Sursa vie, din care garda a respins cel putin doua iteme: `fetch` nu ia nimic din ea la rularea
+# asta. Ramane rosu, fiindca poate fi un site spart sau o sursa configurata gresit (szekelyhon era
+# declarata in romana si isi pierdea tot feedul, gasit pe 2026-12-23 exact din rosul acesta).
+# Exceptie fac publicatiile verificate de om, unde garda isi face treaba si nu e nimic de reparat.
+_CARANTINA_RE = re.compile(r"SURSA IN CARANTINA")
+CARANTINA_CUNOSCUTA = {
+    "unica": "2026-12-23: publica articole platite despre pariuri si cazino, garda le opreste",
+}
+
+
 # Cate surse locale (`pl_`, siteuri de primarii) pot fi moarte fara sa inroseasca rularea. Din
 # cele ~600, 82 sunt moarte in mod obisnuit: feeduri goale, certificate expirate (masurat
 # 2026-10-30 din CI si 2026-12-23 de acasa, 73 comune). Cat timp orice sursa moarta insemna
@@ -89,7 +99,7 @@ def verdict(bad: list[tuple[str, str]], n_locale: int) -> tuple[list[str], list[
 
 
 def _clasifica(arts: list, err: str | None) -> tuple[str, str]:
-    """(categorie, detaliu) pentru o sursa: ok / limit / blocat / gol / dead.
+    """(categorie, detaliu) pentru o sursa: ok / carantina / limit / blocat / gol / dead.
 
     „blocat" nu e „mort": 403, 429/503 si challenge-ul anti-bot servit cu 200 sunt toate
     raspunsuri ale gazdei pe care le primim DOAR din datacenter — din alta retea sursa poate fi
@@ -97,6 +107,8 @@ def _clasifica(arts: list, err: str | None) -> tuple[str, str]:
     """
     if err:
         detail = err[len(err.split(":")[0]) + 2:] if ": " in err else err
+        if _CARANTINA_RE.search(detail):
+            return "carantina", detail
         if _RATE_LIMIT_RE.search(detail):
             return "limit", detail
         # 403 si challenge-ul servit cu 200 sunt aceeasi poveste (gazda respinge IP-ul de
@@ -117,6 +129,7 @@ def _clasifica(arts: list, err: str | None) -> tuple[str, str]:
 def main() -> int:
     only = set(sys.argv[1:])
     bad: list[tuple[str, str]] = []
+    carantina: list[str] = []
     limited = n_locale = 0
     randuri_sumar: list[str] = []
     print(f"=== feed check ({len(config.SOURCES)} surse configurate) ===")
@@ -138,7 +151,7 @@ def main() -> int:
             time.sleep(RETRY_PAUZA_S)
             arts2, err2 = _fetch_one_guarded(key, src)
             categorie2, detail2 = _clasifica(arts2, err2)
-            if categorie2 == "ok" or categorie2 in ("limit", "blocat"):
+            if categorie2 in ("ok", "carantina", "limit", "blocat"):
                 categorie, detail, arts = categorie2, detail2, arts2
             else:
                 categorie, detail = categorie2, detail2
@@ -152,6 +165,12 @@ def main() -> int:
         elif categorie == "gol":
             linie = f"  GOL  {key:12s} [{src['category']}] {tag}{detail}"
             bad.append((key, "gol"))
+        elif categorie == "carantina":
+            linie = f"  CARANTINA {key} [{src['category']}] {detail}"
+            if key in CARANTINA_CUNOSCUTA:
+                carantina.append(key)
+            else:
+                bad.append((key, detail))
         elif categorie == "limit":
             linie = (f"  LIMIT {key:12s} [{src['category']}] {detail} — rate-limit pe IP, "
                      f"NEVERIFICABIL de aici (nu inseamna sursa moarta)")
@@ -183,6 +202,9 @@ def main() -> int:
     if tolerate:
         print(f"::warning title=feed check:: {len(tolerate)} din {n_locale} surse locale sunt "
               f"moarte sau goale (sub pragul de {LOCALE_MOARTE_MAX:.0%}); lista e in sumar")
+    if carantina:
+        print(f"::warning title=feed check:: {len(carantina)} publicatii cunoscute in carantina, "
+              f"nimic luat din ele acum: {', '.join(carantina)}")
     if grave:
         print(f"::error title=feed check:: {len(grave)} surse moarte sau goale: "
               + ", ".join(grave[:30]) + ("..." if len(grave) > 30 else ""))

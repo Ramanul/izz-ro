@@ -104,7 +104,8 @@ _SPAM_JOCURI_RE = re.compile(
     r"\bcazinou?l?[eă]?\b|\bpacanele\b|\bpariuri\b|\bpoker\b|\bjackpot\b|"
     r"\bkaszin[oó]\b|\bb[oó]nusz(?:ok)?\b|\bfogad[aá]s(?:i)?\b|\bnyer[őo]g[eé]p\b|"
     r"\bcasino\b|\bgambling\b|\bbetting\b|\bslots?\b|\bbet\s+now\b|\bfree\s+spins?\b|"
-    r"\bno\s+deposit\s+bonus\b|\bvulkan(?:\w*)\b|\bmostbet\b|\b1xbet\b|\bpin-?up\b",
+    r"\bno\s+deposit\s+bonus\b|\bvulkan(?:\w*)\b|\bmostbet\b|\b1xbet\b|\bpin-?up\b|"
+    r"\bказино\b|\bkasyn[oaie]\w*\b|\b1win\b|\bvavada\b",      # Beclean, 2026-12-23
     re.I,
 )
 
@@ -370,6 +371,59 @@ def _scor_limba(titlu: str) -> tuple[int, int]:
     return ro, en
 
 
+# Text intreg in alta limba pe o sursa romaneasca. De ce nu ajunge `anomalie` pe titlu
+# (incident 2026-12-23, seini.ro si primariabeclean.ro): „in" e si englezesc, si nemtesc, deci
+# „Sanoprost Safety Profile And Composition In Poland" avea un marker romanesc si trecea; iar
+# reclamele in germana si rusa n-aveau niciun marker englezesc. 38 de pagini au ajuns pe izz.ro.
+# Aici se numara cuvinte de legatura care NU exista in romana, in titlu si in corp impreuna, si
+# se cere sa le intreaca pe cele romanesti. Lista nu acopera orice limba: acopera ce s-a vazut.
+_CUVINTE_STRAINE = {
+    "engleza": _CUVINTE_EN | {"for", "or", "if", "there", "these", "those", "any", "while", "through",
+                              "between", "including", "may", "should", "where", "such", "when"},
+    "germana": {"und", "für", "der", "das", "mit", "von", "zur", "zum", "bei", "ist", "nicht", "eine",
+                "einen", "einer", "ihre", "oder", "wie", "auf", "den", "dem", "sich", "werden", "wird",
+                "kann", "auch", "aus", "nach", "über", "wer", "wenn", "durch"},
+    # fara „w" si „na": in tabelele cu initiale ale primariilor apar si in romana
+    "poloneza": {"się", "dla", "oraz", "jest", "jak", "czy", "przez", "które", "który", "nie",
+                 "nasza", "gdy", "aby", "tym"},
+    "olandeza": {"het", "een", "voor", "van", "naar", "niet", "zijn", "deze", "met", "ook", "uw", "bij"},
+    "franceza": {"les", "avec", "pour", "dans", "une", "vous", "votre", "aux", "cette", "être", "nous",
+                 "leur", "qui", "sont"},
+}
+# Text pus de WordPress langa un fisier atasat, pe pagini romanesti obisnuite.
+_NOTA_WORDPRESS = re.compile(r"Note: There is a file embedded within this post.*?download the file\.?", re.I | re.S)
+
+
+def limba_straina(titlu: str, corp: str = "") -> str | None:
+    """Limba textului daca e clar alta decat romana, altfel `None`. Fara dovada nu condamna."""
+    text = _NOTA_WORDPRESS.sub(" ", f"{titlu or ''} {(corp or '')[:4000]}")
+    litere = [ch for ch in text if ch.isalpha()]
+    if len(litere) < 12:
+        return None
+    if sum("LATIN" not in unicodedata.name(ch, "LATIN") for ch in litere) > 0.3 * len(litere):
+        return "alt alfabet"
+    cuvinte = re.findall(r"[^\W\d_]+", text.lower())
+    ro = sum(c in _CUVINTE_RO and c != "in" for c in cuvinte) + sum(ch in _DIACRITICE_RO for ch in text)
+    limba, n = max(((nume, sum(c in lista for c in cuvinte)) for nume, lista in _CUVINTE_STRAINE.items()),
+                   key=lambda pereche: pereche[1])
+    return limba if n >= 3 and n > ro else None
+
+
+SURSE_OFICIALE = ("pl_", "cj_", "pr_")
+
+
+def text_strain(cheie: str, titlu: str, corp: str = "") -> str | None:
+    """Motivul respingerii cand o INSTITUTIE publica un text in alta limba, altfel `None`.
+
+    Doar primarii, consilii judetene si prefecturi: presa publica firesc stiri in engleza
+    (stiripesurse avea 5 in feed la masuratoarea din 2026-12-23), iar doua respingeri i-ar fi
+    pus toata sursa in carantina."""
+    if not (cheie or "").startswith(SURSE_OFICIALE):
+        return None
+    limba = limba_straina(titlu, corp)
+    return f"text in alta limba pe o sursa oficiala ({limba})" if limba else None
+
+
 def anomalie(titlu: str, source_lang: str = "ro") -> str | None:
     """`None` daca itemul e in linie cu limba declarata a sursei, altfel motivul.
 
@@ -401,6 +455,7 @@ def anomalie(titlu: str, source_lang: str = "ro") -> str | None:
 # sunt cele frecvente in titlurile administrative. Nicio coliziune cu _CUVINTE_EN, deci un
 # titlu maghiar nu primeste markeri EN de la ele.
 _DIACRITICE_HU = set("őűŐŰ")
+_LITERE_HU = set("áéíóöúüőű")   # nicio literă românească: ă, â, î, ș, ț lipsesc dinadins
 _CUVINTE_HU = {
     "és", "az", "egy", "ez", "ezt", "van", "vannak", "lesz", "nem", "meg", "már",
     "hogy", "mint", "illetve", "valamint", "helyi", "községi", "önkormányzat",
@@ -418,6 +473,21 @@ def _scor_hu(titlu: str) -> bool:
     if any(ch in _DIACRITICE_HU for ch in titlu):
         return True
     return any(c in _CUVINTE_HU for c in _CUVANT_HU_RE.findall(titlu.lower()))
+
+
+def doar_maghiara(text: str) -> bool:
+    """Text rămas integral în maghiară: niciun marker românesc și cel puțin două maghiare.
+
+    Două publicații din listă scriu în maghiară, iar modelul a lăsat câteodată textul netradus
+    (4 din 44.828 de articole pe 2026-12-23, niciun fals-pozitiv). Se numără doar cuvintele
+    scrise cu literă mică: numele proprii maghiare apar firesc într-un anunț românesc scris
+    fără diacritice, iar un „van" singur la fel."""
+    ro, _en = _scor_limba(text or "")
+    if ro:
+        return False
+    cuvinte = re.findall(r"[^\W\d_]+", text or "")
+    return sum(c in _CUVINTE_HU or (c[0].islower() and bool(_LITERE_HU & set(c)))
+               for c in cuvinte) >= 2
 
 
 # --- 9. carantina de sursa: de la ITEM la SURSA ------------------------------------------
@@ -518,6 +588,33 @@ _CORPUS_ANOMALIE_OSTIL = [
 # Titluri REALE de primarie, alese anume ca sa acopere capcanele: fara diacritice
 # („Publicatie casatorie"), un singur cuvant („Convocator"), acronime („UAT UNGHENI"),
 # si un nume strain intr-un titlu romanesc („Vladimir Putin").
+# Seini, Beclean si Targu Frumos, 2026-12-23, verbatim: (titlu, inceputul corpului).
+_CORPUS_LIMBA_OSTIL = [
+    ("Sanoprost Safety Profile And Composition In Poland",
+     "Understanding Sanoprost And Its Formulation Safety Maintaining optimal prostate wellness"),
+    ("How To Order Fleboxin In Poland With Cash On Delivery", ""),
+    ("DiaformRX In Österreich Bestellen Versand Und Zahlung Bei Lieferung",
+     "Bestellprozess von DiaformRX für Interessenten in Österreich Für viele Personen"),
+    ("Nemanex Bestellen In Österreich Versand Und Bezahlung",
+     "Einführung in die Bestellung von Nemanex in Österreich Wer sich für das pflanzliche"),
+    ("Казино Пинко: правда о выгодах и рисках – отзывы", "Казино Пинко привлекает внимание"),
+    # Contesti, prinsa de scanarea feedurilor vii
+    ("Die praktischen Möglichkeiten von ki undress für kreative Bildgestaltung auf https://ki-undress.example/", ""),
+    ("Coronavirus disease 2019",
+     "COVID-19 is a contagious disease caused by the coronavirus SARS-CoV-2. In January 2020, the disease spread"),
+]
+_CORPUS_LIMBA_CURAT = [
+    ("PV LICITATIE -06.10.2026", "Note: There is a file embedded within this post, please visit this "
+                                 "post to download the file."),
+    ("Oferta vanzare teren Serban Gheorghe 0.2274 ha Ungheni", ""),
+    ("Notificare preemptor Boar V.", "Notificare preemptor Boar V."),
+    ("Tabel nominal", "1. W. Popa - na; 2. W. Ionescu - na"),
+    ("Concert The Voice of Romania in Piata Mare", "Primaria va invita la un concert in aer liber, "
+                                                   "cu intrare libera, sambata de la ora 19"),
+    ("Cât timp suntem lumină – o nouă punte culturală între Giurgiu și Ruse",
+     "Astăzi, la Ruse, a avut loc un eveniment. „Докато сме светлина” este numele proiectului."),
+    ("Ünnepi hangolódás Kézdivásárhelyen", "Ünnepváró programsorozattal várja a karácsonyt a város"),
+]
 _CORPUS_ANOMALIE_CURAT = [
     "Publicatie casatorie 11.08.2026",
     "Convocator",
@@ -559,6 +656,8 @@ def autotest() -> int:
     url_respinse_gresit = [(u, url_ostil(u)) for u in _CORPUS_URL_CURAT if url_ostil(u)]
     an_scapate = [t for t in _CORPUS_ANOMALIE_OSTIL if not anomalie(t)]
     an_respinse_gresit = [(t, anomalie(t)) for t in _CORPUS_ANOMALIE_CURAT if anomalie(t)]
+    an_scapate += [t for t, c in _CORPUS_LIMBA_OSTIL if not (verdict(t, c) or text_strain("pl_test", t, c))]
+    an_respinse_gresit += [(t, limba_straina(t, c)) for t, c in _CORPUS_LIMBA_CURAT if limba_straina(t, c)]
 
     if (scapate or respinse_gresit or url_scapate or url_respinse_gresit
             or an_scapate or an_respinse_gresit):
@@ -582,4 +681,5 @@ def autotest() -> int:
 
     return (len(_CORPUS_OSTIL) + len(_CORPUS_CURAT)
             + len(_CORPUS_URL_OSTIL) + len(_CORPUS_URL_CURAT)
-            + len(_CORPUS_ANOMALIE_OSTIL) + len(_CORPUS_ANOMALIE_CURAT))
+            + len(_CORPUS_ANOMALIE_OSTIL) + len(_CORPUS_ANOMALIE_CURAT)
+            + len(_CORPUS_LIMBA_OSTIL) + len(_CORPUS_LIMBA_CURAT))

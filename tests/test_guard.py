@@ -29,7 +29,8 @@ def test_autotest_trece_si_numara():
     n = guard.autotest()
     assert n == (len(guard._CORPUS_OSTIL) + len(guard._CORPUS_CURAT)
                  + len(guard._CORPUS_URL_OSTIL) + len(guard._CORPUS_URL_CURAT)
-                 + len(guard._CORPUS_ANOMALIE_OSTIL) + len(guard._CORPUS_ANOMALIE_CURAT))
+                 + len(guard._CORPUS_ANOMALIE_OSTIL) + len(guard._CORPUS_ANOMALIE_CURAT)
+                 + len(guard._CORPUS_LIMBA_OSTIL) + len(guard._CORPUS_LIMBA_CURAT))
     assert n >= 10
 
 

@@ -213,3 +213,35 @@ def test_sursa_moarta_cunoscuta_nu_inroseste_iar_revenirea_se_spune(monkeypatch)
 
 def test_sursele_moarte_cunoscute_exista_in_catalog():
     assert set(feed_check.MOARTE_CUNOSCUTE) <= set(config.SOURCES)
+
+
+def _carantina(key):
+    return ([], f"{key}: SURSA IN CARANTINA — garda a respins 2 din 8 iteme in aceeasi rulare; "
+                "restul de 6 nu se ingereaza")
+
+
+def test_carantina_unei_publicatii_cunoscute_se_semnaleaza_fara_sa_inroseasca(monkeypatch):
+    """unica.ro, 2026-12-23: doua articole platite despre pariuri, garda le-a oprit."""
+    monkeypatch.setattr(feed_check, "CARANTINA_CUNOSCUTA", {"alive": "motiv verificat"})
+    code, out = _run(monkeypatch, {"alive": _SOURCES["alive"]}, {"alive": _carantina("alive")})
+    assert code == 0
+    assert "CARANTINA alive" in out and "respins 2 din 8" in out
+    assert "::warning title=feed check:: 1 publicatii cunoscute in carantina" in out
+
+
+def test_carantina_noua_inroseste(monkeypatch):
+    """Asa s-a gasit szekelyhon: declarata in romana, scria in maghiara."""
+    code, out = _run(monkeypatch, {"alive": _SOURCES["alive"]}, {"alive": _carantina("alive")})
+    assert code == 1 and "alive" in out.split("::error title=feed check::")[1]
+
+
+def test_primaria_in_carantina_ramane_la_uzura_locala(monkeypatch):
+    sources, results = _locale(20, moarte=0)
+    cheie = next(iter(sources))
+    results[cheie] = _carantina(cheie)
+    code, out = _run(monkeypatch, sources, results)
+    assert code == 0 and "1 din 20 surse locale" in out
+
+
+def test_publicatiile_din_carantina_cunoscuta_exista_in_catalog():
+    assert set(feed_check.CARANTINA_CUNOSCUTA) <= set(config.SOURCES)

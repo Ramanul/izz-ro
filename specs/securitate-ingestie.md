@@ -41,6 +41,31 @@ Jinja2 au `autoescape` pornit, deci codul a fost afișat ca text. Asta a fost si
 a ținut din construcție, și e motivul pentru care incidentul a costat reputație, nu vizitatori
 infectați. **Nu-l slăbi:** `| safe` pe orice conținut derivat dintr-un feed e interzis.
 
+## 2a. Incidentul din 2026-12-23 — reclame în alte limbi, prinse din întâmplare
+
+Seini (`seini.ro`) și Beclean (`primariabeclean.ro`) au publicat reclame la „suplimente" în engleză
+și germană, respectiv la cazinouri în rusă și poloneză; Târgu Frumos, patru pagini de probă. **44 de
+pagini** au ajuns pe izz.ro, cele mai vechi pe 30 octombrie. Găsite căutând altceva: articole AI
+rămase în maghiară.
+
+| # | Ce a cedat | Reparat |
+|---|-----------|---------|
+| 1 | `anomalie` judeca doar titlul și cerea zero cuvinte românești, iar „in" din „… In Poland" număra ca românesc | `guard.limba_straina`: titlu și corp împreună, cuvinte de legătură care nu există în română, mai multe decât cele românești |
+| 2 | Reclamele în germană și rusă n-aveau niciun cuvânt englezesc, singura limbă căutată | liste pentru germană, poloneză, franceză; orice text cu peste 30% litere nelatine |
+| 3 | Ascunderea singură nu ajunge: oglinda păstra paginile și le servea la adresa veche | cele 44 de adrese în `takedowns` |
+
+Măsurat pe **44.828** de articole: 38 de respingeri noi, 37 injectate și un anunț în engleză al unui
+proiect european (Sâncraiu). Pe feedul viu, în aceeași zi: Seini și Chitila (cazinouri în engleză,
+oprite deja de carantină) sunt compromise și acum, deci blocate după R6, la fel și Conțești
+(Dâmbovița), de la care nu se publicase nimic; Beclean și Târgu Frumos sunt
+curate, deci rămân în listă și li s-au retras doar paginile injectate.
+
+Stratul nou judecă doar instituțiile (`pl_`, `cj_`, `pr_`): scanarea celor 657 de feeduri a arătat
+că presa publică firesc știri în engleză (`stiripesurse`, 5 din feed), iar două respingeri ar fi
+pus-o întreagă în carantină.
+
+**Limită declarată:** o reclamă scrisă într-o română curată trece în continuare (§5, punctul 4).
+
 ## 2b. Auditul din 2026-08-11 — ce s-a mai găsit, fără incident
 
 Căutare deliberată de suprafețe pe care conținut din feed ajunge în contexte pe care escaparea

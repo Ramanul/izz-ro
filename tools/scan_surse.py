@@ -104,7 +104,8 @@ def _scaneaza(key: str, sursa: dict) -> dict:
         corp = fetch._entry_body(entry)
         motiv = (guard.verdict(titlu, corp)
                  or guard.url_ostil(entry.get("link", "") or "")
-                 or guard.anomalie(titlu, lang))
+                 or guard.anomalie(titlu, lang)
+                 or guard.text_strain(key, titlu, corp))
         if motiv:
             rez["respinse"].append({"titlu": titlu[:120], "motiv": motiv})
     return rez

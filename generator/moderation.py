@@ -448,13 +448,14 @@ def apply(articles: list, mod: dict) -> list:
             continue
         if norm_url in block_urls or a.get("source") in suppress:
             continue
-        motiv = (guard.verdict(a.get("title") or "",
-                               a.get("teaser") or a.get("synthesis") or a.get("description") or "")
+        corp = a.get("teaser") or a.get("synthesis") or a.get("description") or ""
+        motiv = (guard.verdict(a.get("title") or "", corp)
                  or guard.url_ostil(a.get("original_link") or "")
                  or next((m for s in (a.get("sources") or [])
                           if (m := guard.url_ostil(s.get("url") or ""))), None)
                  or guard.anomalie(a.get("original_title") or a.get("title") or "",
-                                   a.get("source_lang") or "ro"))
+                                   a.get("source_lang") or "ro")
+                 or guard.text_strain(a.get("source") or "", a.get("title") or "", corp))
         if motiv:
             print(f"   !! garda moderare: ascund {(a.get('title') or '')[:60]!r} — {motiv}")
             garda_ascunse += 1

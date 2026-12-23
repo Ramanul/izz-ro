@@ -33,6 +33,11 @@ suppress_sources:
   # titlul n-are niciun marker ostil — doar e in engleza pe o sursa 100% romaneasca. Vezi
   # `guard.anomalie` si comentariul din `local_sources._DEAD_SLUGS`.
   - pl_suceava_oras_cajvana
+  # 2026-12-23: seini.ro publica zilnic reclame la „suplimente" in engleza si germana (35 din 65 de
+  # articole preluate), iar primariachitila.ro ghiduri de cazino in engleza. Amandoua verificate pe
+  # feedul viu in aceeasi zi. Se ridica DOAR dupa curatarea site-ului si reverificarea feedului.
+  - pl_maramures_oras_seini
+  - pl_ilfov_oras_chitila
 # RETRAGERE (frâna) — articolul dispare de pe site ȘI de pe oglinda-arhivă.
 # Cheia: linkul sursei (orice sursă a unei sinteze retrage toată sinteza) SAU adresa paginii
 # de pe izz.ro (https://izz.ro/<rubrică>/<slug>/), utilă când articolul a ieșit deja din
@@ -46,7 +51,54 @@ suppress_sources:
 # O adresă izz.ro greșită (alt format decât /<rubrică>/<slug>/) oprește build-ul.
 #   takedowns:
 #     "https://sursa.ro/articol": "date personale ale unei victime"
-takedowns: {}
+takedowns:
+  # 2026-12-23: reclame la medicamente si cazinouri puse de atacatori pe site-urile a trei primarii si
+  # preluate de noi pana cand garda a invatat sa judece limba textului intreg (guard.limba_straina).
+  # Stau aici, nu doar ascunse: altfel oglinda le pastreaza si le serveste la adresa veche.
+  "https://izz.ro/local/arthrovia-safety-precautions-and-guidelines-slovakia/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/artizynt-gel-osterreich-sicher-bestellen-und-bezahlen/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/artizynt-gel-sicherheit-und-gegenanzeigen-osterreich/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/balancio-deutschland-sicherheit-und-nebenwirkungen/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/balancio-sicherheit-deutschland-vertraglichkeit-und-nebenwirkungen/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/cardiotens-plus-inhaltsstoffe-und-aktive-bestandteile/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/diaformrx-bestellen-und-bezahlen-osterreich/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/diaformrx-osterreich-bestellen-versand-und-zahlung-bei-lieferung/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/dietter-osterreich-bestellen-lieferung-und-nachnahme/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/flexihotin-forte-safety-profile-and-gentle-the-czech-republic/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/hairstim-safety-guidelines-and-usage-precautions-poland/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/hairstim-safety-profile-and-precautions-poland/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/hello-world/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/hello-world-2/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/hello-world-3/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/hello-world-4/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/hello-world-5/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/hello-world-6/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/how-to-order-fleboxin-poland-with-cash-on-delivery/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/idealfit-bestellung-und-lieferung-osterreich/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/is-prostaone-food-supplement-slovakia-regulatory-status/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/nemanex-bestellen-osterreich-versand-und-bezahlung/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/nemanex-inhaltsstoffe-und-pflanzliche-extrakte-deutschland/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/nemanex-safety-and-precautions-poland/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/optiheart-safety-precautions-and-contraindications-slovakia/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/optiheart-safety-profile-and-natural-composition-slovakia/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/optipills-bestellung-deutschland-versand-und-bezahlung/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/optipills-sicherheit-und-gegenanzeigen-osterreich/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/ordering-colladiox-pro-poland-delivery-and-cash-on-delivery/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/retoxin-safety-and-guidelines-poland/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/sanoprost-safety-profile-and-composition-poland/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/sanoprost-safety-profile-and-gentle-poland/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/sanoprost-safety-profile-and-natural-guidelines/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/uroprime-deutschland-harnkomfort-und-anwendung/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/uroprime-safety-slovakia-precautions-and-side-effects/": "reclama injectata pe seini.ro, site compromis"
+  "https://izz.ro/local/delimsia-opytom-1win-kazino-napisanie-otzyvov/": "reclama injectata pe primariabeclean.ro, site compromis"
+  "https://izz.ro/local/kak-pinko-kazino-otzyvy-pomogaiut-izbezhat-problem/": "reclama injectata pe primariabeclean.ro, site compromis"
+  "https://izz.ro/local/kak-rabotaiut-bonusnye-raundy-v-pinko-kazino-detalnyi-obzor/": "reclama injectata pe primariabeclean.ro, site compromis"
+  "https://izz.ro/local/kazino-pinko-pravda-vygodakh-i-riskakh-otzyvy/": "reclama injectata pe primariabeclean.ro, site compromis"
+  "https://izz.ro/local/vavada-recenzja-kasyna-online-i-oferty-gier/": "reclama injectata pe primariabeclean.ro, site compromis"
+  "https://izz.ro/local/content-review-831-448265-38c0db12b764/": "reclama injectata pe primariatgfrumos.ro, site compromis"
+  "https://izz.ro/local/coronavirus-disease-2019/": "reclama injectata pe primariatgfrumos.ro, site compromis"
+  "https://izz.ro/local/coronavirus-disease-2019-2/": "reclama injectata pe primariatgfrumos.ro, site compromis"
+  "https://izz.ro/local/digital-marketing-trends-that-still-matter-2026/": "reclama injectata pe primariatgfrumos.ro, site compromis"
 corrections:                # corectezi un titlu/teaser greșit de AI, pe un URL anume
   # "https://sursa.ro/articol": { title: "Titlu corect", teaser: "Rezumat corect." }
 featured: []                # URL-uri pe care le forțezi în hero (sus de tot)

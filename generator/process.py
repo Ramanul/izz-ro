@@ -721,6 +721,9 @@ def process_batch(items: list, provider) -> list:
             # token hibrid latin–Han (ex. „roman鲜"): model degradat, nu text publicabil (#499)
             _numara_b("hibrid")
             continue
+        if guard.doar_maghiara(f"{title} {teaser}"):
+            _numara_b("netradus")
+            continue
         if title and teaser:
             candidate = f"{title} {teaser}"
             peers = source_texts[:i] + source_texts[i + 1:]
@@ -807,8 +810,8 @@ def process_single(item: dict, provider) -> dict | None:
     if not title or not teaser:
         return None                            # gol -> amânat, nu placeholder publicat
     teaser = truncate_words(teaser, config.TEASER_MAX_WORDS)
-    if has_mixed_latin_han(f"{title} {teaser}"):
-        return None                            # token hibrid latin–Han -> amanat (#499)
+    if has_mixed_latin_han(f"{title} {teaser}") or guard.doar_maghiara(f"{title} {teaser}"):
+        return None                            # token hibrid latin–Han (#499) sau netradus -> amanat
     item["model"] = "B"
     item["title"] = title
     item["teaser"] = teaser
@@ -1009,7 +1012,7 @@ def _prep_cluster_rep(group: list) -> tuple:
 # Motivele de amânare la care o a doua încercare, în aceeași rulare, are sens: țin de
 # RĂSPUNSUL modelului (obiect lipsă din lot, titlu transcris sau deformat), nu de verificarea
 # afirmațiilor contra surselor — acolo o reîncercare ar cere doar să treacă de gardă.
-MOTIVE_REINCERCABILE = frozenset({"nemapat", "hibrid", "titlu_copiat", "titlu_deformat", "titlu_cifra",
+MOTIVE_REINCERCABILE = frozenset({"nemapat", "hibrid", "netradus", "titlu_copiat", "titlu_deformat", "titlu_cifra",
                                   "titlu_nume_trunchiat", "tacere_miez_comun"})
 
 # Nota de la reîncercare spune motivul EXACT al căderii (Argon R8): un mesaj generic („copia
@@ -1024,6 +1027,7 @@ _MESAJ_MOTIV = {
                    "foloseste doar numere prezente literal in surse",
     "titlu_nume_trunchiat": "numea o persoana doar prin prenume, desi sursele scriu numele complet; "
                             "scrie numele asa cum apare in surse (complet sau doar numele de familie)",
+    "netradus": "a ramas in limba sursei; scrie titlul si tot textul in limba romana",
     "tacere_miez_comun": "afirma un fapt pe care il relateaza cel putin doua publicatii, dar nu ai "
                          "listat niciun fapt comun; daca sursele chiar il confirma, trece faptul "
                          "central in common_facts cu citarile din fiecare publicatie",
@@ -1226,6 +1230,10 @@ def _aplica_dialectic(rep: dict, obj, block, provider) -> dict | None:
         # token hibrid latin–Han oriunde în textul publicat: răspuns degradat, nu verificare picată
         dialectic.numara("amanate_hibrid")
         rep["_motiv_amanare"] = "hibrid"
+        return None
+    if guard.doar_maghiara(f"{candidat} {dialectic.all_text_of(d)}"):
+        dialectic.numara("amanate_netradus")
+        rep["_motiv_amanare"] = "netradus"
         return None
     if not _titlu_sustinut_de_context(candidat, context):
         dialectic.numara("amanate_titlu_deformat")

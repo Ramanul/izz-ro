@@ -107,6 +107,15 @@ _DEAD_SLUGS = frozenset({
     # respinse in aceeasi rulare). Suprimarea opreste re-ingestia; se scoate doar dupa ce
     # primaria curata site-ul si feed-ul e reverificat manual prin garda.
     "dolj_plenita",
+    # COMPROMISE (2026-12-23), verificate pe feedul viu in aceeasi zi. seini.ro: reclame zilnice la
+    # „suplimente" („Sanoprost Safety Profile … In Poland", „DiaformRX In Österreich Bestellen"), 35 de
+    # pagini ajunse pe izz.ro. primariachitila.ro: ghiduri de cazino, oprite de garda. Se scot de aici
+    # doar dupa ce primaria curata site-ul si feedul e reverificat manual prin garda.
+    "maramures_oras_seini",
+    "ilfov_oras_chitila",
+    # Tot atunci: primariacontesti.ro publica reclame la cazinouri in olandeza si engleza si la un
+    # site de imagini „undress" in germana. Nimic de la ea n-a ajuns pe izz.ro.
+    "dambovita_contesti",
 })
 
 

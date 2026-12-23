@@ -17,7 +17,7 @@ from collections import Counter
 
 from slugify import slugify
 
-from . import config
+from . import config, guard
 from .util import title_tokens, domain_of
 
 
@@ -467,6 +467,9 @@ def _quality_gate(a: dict) -> bool:
     else:
         body = (a.get("teaser") or "").strip()
     if has_mixed_latin_han(f"{title} {body}"):
+        return False
+    # Anuntul oficial al unei primarii bilingve ramane in limba lui; netradus e doar textul AI.
+    if a.get("processed_by") != "official" and guard.doar_maghiara(f"{title} {body}"):
         return False
 
     # Anuntul oficial fara corp e SINGURA forma publicabila fara body: titlu original + link.
