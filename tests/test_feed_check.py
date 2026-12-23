@@ -157,6 +157,59 @@ def test_a_doua_incercare_scapa_de_o_pana_tranzitorie(monkeypatch):
     assert "ok   puls" in buf.getvalue()
 
 
+def _run_pe_incercari(monkeypatch, sources, raspunsuri):
+    """`raspunsuri`: {key: [raspunsul 1, 2, ...]}; ultimul se repeta."""
+    ramase = {k: list(v) for k, v in raspunsuri.items()}
+    apeluri = []
+
+    def fake_guarded(key, source, cache=None):
+        apeluri.append(key)
+        return ramase[key].pop(0) if len(ramase[key]) > 1 else ramase[key][0]
+
+    monkeypatch.setattr(config, "SOURCES", sources)
+    monkeypatch.setattr(sys, "argv", ["feed_check.py"])
+    monkeypatch.setattr(feed_check, "_fetch_one_guarded", fake_guarded)
+    monkeypatch.setattr(feed_check, "RETRY_PAUZA_S", 0.0)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = feed_check.main()
+    return code, buf.getvalue(), apeluri
+
+
+def test_gazda_lenta_cateva_minute_e_reluata_la_capatul_rularii(monkeypatch):
+    """newsbv, 2026-12-23: doua timeout-uri la rand, desi productia citea sursa in aceeasi zi."""
+    pana = ([], "lenta: <urlopen error timed out>")
+    viu = ([{"published": "2026-12-23T00:00:00+00:00"}], None)
+    code, out, apeluri = _run_pe_incercari(
+        monkeypatch, {"lenta": _SOURCES["alive"], "vie": _SOURCES["alive"]},
+        {"lenta": [pana, pana, viu], "vie": [viu]})
+
+    assert code == 0
+    assert apeluri == ["lenta", "lenta", "vie", "lenta"], "reluarea vine dupa celelalte surse"
+    assert "REVENIT lenta" in out
+    assert "::error" not in out
+
+
+def test_sursa_moarta_de_trei_ori_ramane_rosie(monkeypatch):
+    mort = ([], "moarta: HTTP Error 404: Not Found")
+    code, out, apeluri = _run_pe_incercari(monkeypatch, {"moarta": _SOURCES["dead"]},
+                                           {"moarta": [mort]})
+
+    assert code == 1
+    assert len(apeluri) == 3
+    assert "moarta" in out.split("::error title=feed check::")[1]
+
+
+def test_carantina_nu_e_reluata_la_capat(monkeypatch):
+    """Garda a respins continutul, nu reteaua: o noua cerere n-ar schimba decat zgomotul."""
+    oprit = ([], "spart: SURSA IN CARANTINA: 3 iteme respinse")
+    code, _, apeluri = _run_pe_incercari(monkeypatch, {"spart": _SOURCES["alive"]},
+                                         {"spart": [oprit]})
+
+    assert code == 1
+    assert apeluri == ["spart"]
+
+
 def test_esecul_este_adnotat_cu_numele_surselor(monkeypatch, capsys):
     """Jurnalele binare nu sunt accesibile din sandbox; adnotarea da verdictul in UI/API."""
     sources = {"moarta": _SOURCES["dead"], "goala": _SOURCES["empty"]}

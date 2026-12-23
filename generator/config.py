@@ -59,7 +59,7 @@ SOURCES = {
             "pressalert":   {"name": "PressAlert Timișoara","url": "https://www.pressalert.ro/feed/",         "category": "judetean", "judet": "TIMIS"},
             "tion":         {"name": "Timiș Online",        "url": "https://www.tion.ro/feed/",              "category": "judetean", "judet": "TIMIS"},
             "bizbrasov":    {"name": "BizBrașov",           "url": "https://www.bizbrasov.ro/feed",          "category": "judetean", "judet": "BRASOV"},
-            "newsbv":       {"name": "News Brașov",         "url": "https://www.newsbv.ro/feed/",            "category": "judetean", "judet": "BRASOV"},
+            "newsbv":       {"name": "News Brașov",         "url": "https://newsbv.ro/feed/",                "category": "judetean", "judet": "BRASOV"},
     # judetean — Maramures (nivel judet; regiunea istorica ≈ judetul, deci ziarele MM sunt județene)
             "actualmm":     {"name": "actualMM",            "url": "https://actualmm.ro/feed/",              "category": "judetean", "judet": "MARAMURES"},
             "emaramures":   {"name": "eMaramureș",          "url": "https://www.emaramures.ro/feed/",        "category": "judetean", "judet": "MARAMURES"},

@@ -189,6 +189,27 @@ def main() -> int:
         print(linie)
         randuri_sumar.append(linie)
 
+    # Ultima verificare, la capatul rularii, doar pentru publicatiile care ar inrosi-o. Cele doua
+    # incercari de mai sus sunt la 2 secunde una de alta, deci o gazda lenta cateva minute le
+    # pierde pe amandoua: 2026-12-23, newsbv a dat timeout de doua ori aici, desi productia luase
+    # articole din el in aceeasi zi, de pe aceleasi IP-uri. Carantina nu trece cu timpul, deci sta.
+    de_reluat = [(k, d) for k, d in bad if not k.startswith("pl_") and k not in MOARTE_CUNOSCUTE
+                 and not _CARANTINA_RE.search(d)]
+    if de_reluat:
+        time.sleep(RETRY_PAUZA_S * 30)
+        for key, detail in de_reluat:
+            categorie, nou = _clasifica(*_fetch_one_guarded(key, config.SOURCES[key]))
+            if categorie not in ("ok", "limit", "blocat"):
+                continue
+            bad.remove((key, detail))
+            linie = f"  REVENIT {key} la ultima verificare ({categorie}); inainte: {detail}"
+            limited += categorie != "ok"
+            if categorie == "blocat":
+                linie += f"; acum: {nou}"
+                refuzate.append(key)
+            print(linie)
+            randuri_sumar.append(linie)
+
     if limited:
         print(f"\nATENTIE: {limited} surse rate-limitate sau blocate pe IP de aici — de "
               f"reverificat de pe alt IP (local, sau alt moment). Nu sunt considerate esec.")

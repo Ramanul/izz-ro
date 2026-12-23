@@ -47,7 +47,8 @@ jobs:
           esac
           probe_site() {
             set +e
-            python tools/public_probe.py "$1"
+            # Mesajul merge în jurnal, nu în variabilă: apelantul compară doar codul.
+            python tools/public_probe.py "$1" >&2
             result=$?
             set -e
             echo "$result"
@@ -56,8 +57,9 @@ jobs:
           PRI=$(probe_site "$ALT_ORIGIN")
           MIR=$(probe_site https://ramanul.github.io)
           crit=0
-          # 1 = eroare/conținut înghețat; 2 = challenge/rețea, neconcludent.
-          [ "$PUB" = "1" ] && { echo "::error::izz.ro are o eroare reală sau conținut înghețat"; crit=1; }
+          # 1 = eroare/conținut înghețat; 2 = challenge/rețea, neconcludent; orice alt cod = sonda
+          # însăși a murit, deci nu putem spune că site-ul e sănătos.
+          [ "$PUB" != "0" ] && [ "$PUB" != "2" ] && { echo "::error::izz.ro are o eroare reală sau conținut înghețat"; crit=1; }
           [ "$PUB" = "2" ] && echo "::warning::izz.ro neconcludent pentru runner; nu declarăm site-ul sănătos"
           if [ "$PRI" != "0" ] && [ "$MIR" != "0" ]; then
             echo "::error::nicio origine de rezervă nu a livrat conținut proaspăt verificat"
