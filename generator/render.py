@@ -2714,6 +2714,20 @@ def _write_search(env: Environment, articles: list) -> None:
 
 def _write_search_index(articles: list, harta: dict | None = None) -> int:
     """Mapa de rezultate a cautarii: `search-index.json`.
+# Mapa de rezultate, impartita pe felii: la 34.883 de stiri, fisierul unic avea 2,3 MB
+# comprimat si 7,5 MB de citit pe telefon la prima cautare (masurat 2026-12-23), desi se afiseaza
+# 50 de titluri o data. O felie are ~5 KB. Numarul e contract cu `FELII` din static/search.js.
+CAUTARE_FELII = 512
+
+
+def _felie_cautare(id_pagina: str) -> int:
+    """Felia unui id Pagefind; aceeasi socoteala ca `numarFelie` din static/search.js."""
+    h = 0
+    for c in id_pagina:
+        h = (h * 31 + ord(c)) % CAUTARE_FELII
+    return h
+
+
 
     CE E SI DE CE EXISTA. Pagefind gaseste paginile si le ierarhizeaza, dar `search()`
     intoarce doar id-ul intern al paginii (`ro_1a2b3c4`); titlul, categoria si data stau in
@@ -2738,10 +2752,15 @@ def _write_search_index(articles: list, harta: dict | None = None) -> int:
     cu `v`.
     """
     import json as _json
+
+    Fisierul intreg ramane doar pentru cautarea simplificata. Drumul obisnuit citeste
+    `search-map/<felie>.json`: {"ro_1a2b3c4": [u, t, c, d, f], ...}, numai feliile titlurilor
+    care se afiseaza.
     harta = harta or {}
     intrari = []
     indexate = 0
     for a in articles:
+    felii: list[dict] = [{} for _ in range(CAUTARE_FELII)] if harta else []
         cale = f"/{a['category']}/{a['slug']}/"
         id_pagina = harta.get(cale)
         if id_pagina:
@@ -2751,6 +2770,11 @@ def _write_search_index(articles: list, harta: dict | None = None) -> int:
                         a.get("tip_anunt", ""), id_pagina])
     _write(os.path.join(OUT_DIR, "search-index.json"),
            _json.dumps({"v": 2, "a": intrari}, ensure_ascii=False, separators=(",", ":")))
+        if id_pagina:
+            felii[_felie_cautare(id_pagina)][id_pagina] = intrari[-1][:5]
+    for numar, felie in enumerate(felii):
+        _write(os.path.join(OUT_DIR, "search-map", f"{numar}.json"),
+               _json.dumps(felie, ensure_ascii=False, separators=(",", ":")))
     return indexate
 
 
@@ -2986,6 +3010,10 @@ def _write_headers() -> None:
            "  Cache-Control: public, max-age=0, must-revalidate\n"
            "/favicon.svg\n  Cache-Control: public, max-age=2592000\n"
            "/*.jpg\n  Cache-Control: public, max-age=2592000\n"
+           # Id-ul Pagefind e amprenta paginii: o felie de la publicarea dinainte nu cunoaste
+           # paginile noi, deci se revalideaza (304 cand nu s-a schimbat). Literele tastate la
+           # rand n-o mai cer oricum: scriptul o tine in memorie.
+           "/search-map/*\n  Cache-Control: public, max-age=0, must-revalidate\n"
            "/*.png\n  Cache-Control: public, max-age=2592000\n"
            "/*.webp\n  Cache-Control: public, max-age=2592000\n"
            "/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"

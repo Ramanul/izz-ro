@@ -36,7 +36,7 @@ def test_motorul_cazut_se_anunta():
     """`catch`-ul cautarii trece pe modul simplificat, care se anunta singur in pagina."""
     js = (pathlib.Path(__file__).resolve().parents[1] / "static/search.js").read_text(encoding="utf-8")
     prins = js[js.index("}).catch(function () {\n        if (idCerere"):]
-    assert prins.index("pagefind = null") < prins.index("cautaInTitluri(termeni)")
+    assert prins.index("pagefind = null") < prins.index("cuTitluri(")
 
 
 def test_imaginile_versionate_tin_30_de_zile(tmp_path, monkeypatch):
