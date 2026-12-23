@@ -20,14 +20,40 @@ class Provider:
     def complete(self, system: str, user: str) -> str:
         """Wrapper instrumentat: numara apelurile + esecurile totale, apoi deleaga la
         `_complete` al providerului concret. Nu inghite exceptia (o re-arunca, ca
-        process.py sa amane articolul ca inainte) -- doar o CONTABILIZEAZA."""
+        process.py sa amane articolul ca inainte) -- doar o CONTABILIZEAZA.
+        Din Felia 5: fiecare apel lasa si o linie in jurnalul AI
+        (`generator/jurnal_ai.py`), fara sa poata rupe apelul."""
+        import time
+
         self.calls += 1
+        t0 = time.perf_counter()
         try:
-            return self._complete(system, user)
+            rezultat = self._complete(system, user)
         except Exception as exc:
             self.failures += 1
             self.last_error = f"{type(exc).__name__}: {exc}"
+            self._jurnal(False, self.last_error, t0)
             raise
+        self._jurnal(True, None, t0)
+        return rezultat
+
+    def _jurnal(self, ok: bool, error, t0) -> None:
+        try:
+            import time
+
+            from generator.jurnal_ai import jurnalizeaza
+
+            jurnalizeaza(
+                provider=getattr(self, "name", "base"),
+                model=getattr(self, "model", None) or getattr(self.__class__, "MODEL", None),
+                ok=ok,
+                error=error,
+                duration_ms=int((time.perf_counter() - t0) * 1000),
+                calls=self.calls,
+                failures=self.failures,
+            )
+        except Exception:
+            pass
 
     def numar_provideri(self) -> int:
         """Cate COTE distincte stau in spatele acestui obiect. Unu, pentru un provider singur.

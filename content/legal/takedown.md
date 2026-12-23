@@ -11,4 +11,4 @@ Scrie-ne la **contact@izz.ro**, cu subiectul **„Drepturi de autor"**, și incl
 4. O declarație că ești titularul drepturilor sau reprezentantul autorizat.
 
 ## Angajamentul nostru
-Tratăm solicitările cu bună-credință și eliminăm conținutul reclamat în **maximum 24 de ore** de la primirea unei sesizări întemeiate. Dacă o sursă ne cere să nu o mai includem, îi respectăm cererea.
+Tratăm solicitările cu bună-credință. Când o sesizare este întemeiată, conținutul se retrage la următoarea reconstruire a site-ului (de regulă 25–39 de minute de la decizie — vezi [Corecții](/legal/corrections/)). Examinarea sesizărilor nu are un termen garantat de răspuns; dacă o solicitare este respinsă, spunem motivul. Dacă o sursă ne cere să nu o mai includem, îi respectăm cererea.

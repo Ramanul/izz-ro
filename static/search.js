@@ -3,11 +3,12 @@
 
    CUM FUNCȚIONEAZĂ. `generator/pagefind_index.py` rulează Pagefind peste output/ și lasă în
    `/_pagefind/` un index BM25 cu stemmer de română și pliere de diacritice. La prima tastă
-   apăsată încărcăm două lucruri, în paralel: modulul Pagefind și `search-index.json` (mapa
-   de rezultate). Pagefind găsește și ierarhizează paginile, dar `search()` întoarce doar
-   id-ul intern al paginii; titlul, categoria și data vin din mapă, fiindcă fragmentele din
-   care le-am fi cerut sunt șterse la build — unul per pagină ar duce output-ul peste plafonul
-   de 20.000 de fișiere al Workers Free. Vezi specs/cautare-pagefind.md.
+   apăsată încărcăm modulul Pagefind. El găsește și ierarhizează paginile, dar `search()`
+   întoarce doar id-ul intern al paginii; titlul, categoria și data vin din `search-map/`, din
+   care citim numai feliile titlurilor pe care le arătăm. Fragmentele Pagefind sunt șterse la
+   build — unul per pagină ar duce output-ul peste plafonul de 20.000 de fișiere al Workers
+   Free. `search-index.json`, cu toate titlurile, se descarcă doar pentru căutarea simplificată.
+   Vezi specs/cautare-pagefind.md.
 
    filtru de calitate. Afișăm exact ce a potrivit indexul: fără rezultate aproximative, fără
    „poate te interesează”, fără umplutură când căutarea nu dă nimic. Când indexul lipsește
@@ -30,9 +31,10 @@
   if (!app || !q || !out || !status) return;
 
   var resultLimit = Number(status.getAttribute("data-result-limit")) || 50;
-  var limitaAfisata = resultLimit;
   var RADACINA = app.getAttribute("data-pagefind") || "/_pagefind/";
   var MAPA_URL = app.getAttribute("data-index") || "/search-index.json";
+  var FELII_URL = app.getAttribute("data-felii") || "/search-map/";
+  var FELII = 512;         // render.CAUTARE_FELII
   var DEBOUNCE_MS = 200;
 
   var quickLabels = {
@@ -46,7 +48,8 @@
   // cade pe `cautaInTitluri`, nu pe o eroare.
   var pagefind = null;
   var intrari = null;      // [[u, t, c, d, f, id], ...] in ordinea publicarii (cele mai noi primele)
-  var dupaId = null;       // id Pagefind -> intrare
+  var mapa = null;         // promisiunea care umple `intrari`; se cere o singura data
+  var felii = {};          // numarul feliei -> promisiunea {id Pagefind: intrare}
   var etichete = {};       // slug categorie -> eticheta romana (din <select>, ca sa nu le duplicam)
   var incarcat = false;
   var seIncarca = null;
@@ -55,19 +58,76 @@
   var timer = null;
   var cerere = 0;
 
-  if (form) form.addEventListener("submit", function (e) { e.preventDefault(); ruleaza(0); });
+  if (form) form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    cerutPasaje = true;
+    ruleaza(0);
+  });
+
+  /* ---- întrebări (static/pasaje.js) --------------------------------------------- */
+  // Întrebarea vine din pagina unei știri prin fragment (#intreb=…&din=…) sau e scrisă aici.
+  // Pasajele se cer numai la trimitere, nu la fiecare tastă: fiecare cerere citește știri.
+  var P = window.IzzPasaje || null;
+  var locPasaje = document.getElementById("pasaje");
+  var cerutPasaje = false;
+  var dinStirea = "";
+  var dinIntrebare = false;   // întrebare sosită prin fragment, chiar fără „?"
+
+  function eIntrebare(text) {
+    return Boolean(P && locPasaje && text && (dinIntrebare || P.eIntrebare(text)));
+  }
+
+  function arataPasaje(text, hits) {
+    if (!P || !locPasaje) return;
+    if (!cerutPasaje || !eIntrebare(text)) { P.goleste(locPasaje); return; }
+    cerutPasaje = false;
+    P.arata(locPasaje, text, hits.slice(0, 4).map(function (e) { return e[0]; }), dinStirea);
+    // Pe telefon formularul și filtrele umplu ecranul: fără asta, cititorul care tocmai a
+    // întrebat nu vede că a primit ceva. Marginea de sub antetul lipit e în CSS.
+    if (!locPasaje.hidden && locPasaje.getBoundingClientRect().top > window.innerHeight / 2) {
+      locPasaje.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }
+
+  // Indexul cere TOATE cuvintele deodată, deci o întrebare lungă iese des goală. Nu relaxăm
+  // pe ascuns: spunem ce am căutat și lăsăm cititorul să aleagă la ce cuvânt renunță.
+  function oferaRenuntare(lista) {
+    if (lista.length < 2) return;
+    var p = document.createElement("p");
+    p.id = "search-renunta";
+    p.className = "search-quick-filters";
+    p.append("Caută fără: ");
+    lista.forEach(function (w) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "search-quick-filter";
+      b.textContent = w;
+      b.addEventListener("click", function () {
+        q.value = lista.filter(function (x) { return x !== w; }).join(" ");
+        cerutPasaje = true;
+        dinIntrebare = true;
+        scrieInAdresa();
+        ruleaza(0);
+        q.focus();
+      });
+      p.append(b);
+    });
+    status.insertAdjacentElement("afterend", p);
+  }
 
   /* ---- diacritice ------------------------------------------------------------- */
   // Pliere caracter cu caracter, ca indicii din sirul pliat sa ramana valabili si pe sirul
   // original: marcarea taie din titlul NEPLIAT la pozitiile gasite in cel pliat. Un caracter
   // a carui forma mica are alta lungime (rar, dar exista in Unicode) devine un marcaj care nu
   // se potriveste cu nimic, in loc sa decaleze tot sirul.
-  var PLIERE = { "ă": "a", "â": "a", "î": "i", "ș": "s", "ş": "s", "ț": "t", "ţ": "t" };
+  // PliereNow prin descompunere NFD: orice literă cu diacritice (ă, ș, č, é…)
+  // cade la litera de bază, nu doar cele românești hardcodate — „Baric" îl
+  // găsește pe „Barič" și în modul simplificat, nu doar prin Pagefind.
   function pliaza(s) {
     var rez = "";
     for (var i = 0; i < s.length; i++) {
       var mic = s.charAt(i).toLowerCase();
-      rez += (mic.length === 1 ? (PLIERE[mic] || mic) : "\u0000");
+      rez += (mic.length === 1 ? mic.normalize("NFD").charAt(0) : "\u0000");
     }
     return rez;
   }
@@ -91,16 +151,50 @@
   }
 
   /* ---- incarcare -------------------------------------------------------------- */
+  // O singura descarcare, oricate taste vin cat timp e in drum; dupa un esec, urmatoarea
+  // cautare incearca din nou.
   function incarcaMapa() {
-    return fetch(MAPA_URL).then(function (r) {
-      if (!r.ok) throw new Error("mapa de rezultate indisponibila (HTTP " + r.status + ")");
-      return r.json();
-    }).then(function (d) {
-      intrari = (d && d.a) || [];
-      dupaId = {};
-      for (var k = 0; k < intrari.length; k++) {
-        if (intrari[k][5]) dupaId[intrari[k][5]] = intrari[k];
-      }
+    if (!mapa) {
+      mapa = fetch(MAPA_URL).then(function (r) {
+        if (!r.ok) throw new Error("mapa de rezultate indisponibila (HTTP " + r.status + ")");
+        return r.json();
+      }).then(function (d) {
+        intrari = (d && d.a) || [];
+      }).catch(function (e) { mapa = null; throw e; });
+    }
+    return mapa;
+  }
+
+  // Aceeasi socoteala ca render._felie_cautare.
+  function numarFelie(id) {
+    var h = 0;
+    for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % FELII;
+    return h;
+  }
+
+  function felia(id) {
+    var numar = numarFelie(id);
+    if (!felii[numar]) {
+      felii[numar] = fetch(FELII_URL + numar + ".json").then(function (r) {
+        if (!r.ok) throw new Error("felie indisponibila (HTTP " + r.status + ")");
+        return r.json();
+      }).catch(function (e) { delete felii[numar]; throw e; });
+    }
+    return felii[numar];
+  }
+
+  // Un id care lipseste din felia lui nu devine rezultat: mai bine un rezultat mai putin decat
+  // o intrare fara titlu si fara link. La fel cand o felie nu se poate descarca: le aratam pe
+  // celelalte, iar starea spune cate lipsesc. Eroare e cand nu s-a putut descarca niciuna sau,
+  // la „Încă" (`tot`), oricare: lista de pe ecran ramane, iar butonul se poate apasa din nou.
+  function intrariPentru(rezultate, tot) {
+    var esec = null;
+    return Promise.all(rezultate.map(function (r) {
+      return felia(r.id).then(function (f) { return f[r.id]; }, function (e) { esec = e; });
+    })).then(function (lista) {
+      lista = lista.filter(Boolean);
+      if (esec && (tot || !lista.length)) throw esec;
+      return lista;
     });
   }
 
@@ -126,17 +220,18 @@
     if (incarcat) { cb(); return; }
     if (seIncarca) { seIncarca.then(cb); return; }
     status.textContent = "Se încarcă indexul…";
-    seIncarca = Promise.all([incarcaMapa(), incarcaPagefind()]).then(function (rez) {
-      pagefind = rez[1];
+    seIncarca = incarcaPagefind().then(function (modul) {
+      pagefind = modul;
       incarcat = true;
       status.textContent = "";
-    }).catch(function () {
-      // Fara mapa nu putem afisa nici macar titluri: asta e singura eroare fata-in-fata.
-      intrari = null;
-      incarcat = true;
-      status.textContent = "Datele pentru căutare nu au putut fi încărcate. Reîncarcă pagina.";
     });
     seIncarca.then(cb);
+  }
+
+  // Fara mapa nu putem afisa nici macar titluri: asta e singura eroare fata-in-fata.
+  function faraDate() {
+    out.setAttribute("aria-busy", "false");
+    status.textContent = "Datele pentru căutare nu au putut fi încărcate. Reîncarcă pagina.";
   }
 
   /* ---- marcare ---------------------------------------------------------------- */
@@ -172,22 +267,29 @@
   }
 
   /* ---- rezultate -------------------------------------------------------------- */
-  function deseneaza(hits, total, termeni, cat) {
+  // `hits` = intrarile de afisat acum; `maiMulte`, cand exista, le cere pe urmatoarele.
+  function deseneaza(hits, total, termeni, cat, maiMulte) {
     out.textContent = "";
-    var vechi = document.getElementById("search-more");
-    if (vechi) vechi.remove();
-    var vizibile = hits.slice(0, limitaAfisata);
+    ["search-more", "search-renunta"].forEach(function (id) {
+      var vechi = document.getElementById(id);
+      if (vechi) vechi.remove();
+    });
+    var vizibile = hits;
     var sufix = descrieFiltre(cat);
     var mod = pagefind ? "" :
       " Căutare simplificată: indexul complet nu e disponibil, am căutat doar în titluri.";
     if (!total) {
-      status.textContent = "Niciun rezultat" +
-        (termeni.length ? " pentru „" + q.value.trim() + "”" : "") + sufix +
+      var intreaba = eIntrebare(q.value.trim());
+      // Deasupra poate fi un pasaj din știrea de plecare: „Niciun rezultat" l-ar contrazice.
+      status.textContent = intreaba ? "Nicio știre din arhivă nu are toate cuvintele întrebării" + sufix + "." + mod
+        : "Niciun rezultat" + (termeni.length ? " pentru „" + q.value.trim() + "”" : "") + sufix +
         ". Încearcă un termen mai general sau o altă categorie." + mod;
+      if (intreaba) oferaRenuntare(P.cuvinte(q.value));
       return;
     }
-    if (vizibile.length < hits.length || hits.length < total) {
-      status.textContent = "Primele " + vizibile.length + " din " + total + " rezultate" + sufix + "." + mod;
+    if (vizibile.length < total) {
+      status.textContent = (maiMulte ? "Primele " : "") + vizibile.length + " din " + total + " rezultate" +
+        sufix + (maiMulte ? "." : ". Celelalte nu au putut fi încărcate.") + mod;
     } else if (termeni.length) {
       status.textContent = total + (total === 1 ? " rezultat" : " rezultate") +
         " pentru „" + q.value.trim() + "”" + sufix + "." + mod;
@@ -207,18 +309,21 @@
       li.appendChild(meta);
       out.appendChild(li);
     }
-    if (vizibile.length < hits.length) {
+    if (maiMulte) {
       var btn = document.createElement("button");
       btn.id = "search-more";
       btn.type = "button";
       btn.className = "search-more";
-      var ramase = hits.length - vizibile.length;
-      btn.textContent = "Încă " + Math.min(resultLimit, ramase);
+      btn.textContent = "Încă " + Math.min(resultLimit, total - vizibile.length);
       btn.addEventListener("click", function () {
-        limitaAfisata += resultLimit;
-        deseneaza(hits, total, termeni, cat);
-        var nou = document.getElementById("search-more");
-        if (nou) nou.focus();
+        btn.disabled = true;     // al doilea click cat timp vin titlurile ar cere acelasi lucru
+        maiMulte().then(function () {
+          var nou = document.getElementById("search-more");
+          if (nou) nou.focus();
+        }, function () {
+          btn.disabled = false;
+          status.textContent = "Restul rezultatelor nu a putut fi încărcat. Mai încearcă o dată.";
+        });
       });
       out.insertAdjacentElement("afterend", btn);
     }
@@ -227,6 +332,22 @@
   /* ---- modul simplificat (index Pagefind indisponibil) ------------------------- */
   // Mapa e scrisa in ordinea publicarii (cele mai noi primele), deci rezultatul e deja
   // sortat cronologic — singura ordonare onesta fara un index de relevanta.
+  function cuTitluri(idCerere, scris, termeni, cat) {
+    if (!intrari) status.textContent = "Se încarcă titlurile…";
+    return incarcaMapa().then(function () {
+      if (idCerere !== cerere) return;
+      var gasite = cautaInTitluri(termeni);
+      out.setAttribute("aria-busy", "false");
+      arataPasaje(scris, gasite.hits);
+      (function arata(limita) {
+        deseneaza(gasite.hits.slice(0, limita), gasite.total, termeni, cat, gasite.total > limita
+          ? function () { arata(limita + resultLimit); return Promise.resolve(); } : null);
+      })(resultLimit);
+    }, function () {
+      if (idCerere === cerere) faraDate();
+    });
+  }
+
   function cautaInTitluri(termeni) {
     var toate = [];
     for (var i = 0; i < intrari.length; i++) {
@@ -266,9 +387,10 @@
       timer = setTimeout(function () { timer = null; ruleaza(0); }, intarziere);
       return;
     }
-    limitaAfisata = resultLimit;
     pregateste(function () {
-      var termen = q.value.trim();
+      var scris = q.value.trim();
+      // La o întrebare căutăm cuvintele cu înțeles, nu „cine", „când", „este".
+      var termen = eIntrebare(scris) ? P.cuvinte(scris).join(" ") : scris;
       // Cuvintele sub doua litere nu au ce sa potriveasca: indexul e pe cuvinte intregi
       // (cu potrivire pe prefix), nu pe litere izolate.
       var termeni = pliaza(termen).split(/\s+/).filter(function (w) { return w.length > 1; });
@@ -282,6 +404,7 @@
         // aici, raspunsul acela si-ar gasi contorul neschimbat si ar redesena lista pe care
         // tocmai am golit-o — rezultate care reapar dupa ce ai sters textul, adica zgomot.
         cerere++;
+        arataPasaje(scris, []);
         // Si `aria-busy`, din acelasi motiv: raspunsul invalidat de mai sus iese prin
         // `idCerere !== cerere` FARA sa curete atributul (il curata abia dupa garda), deci
         // fara linia asta lista ramane anuntata ca „in lucru" pana la urmatoarea cautare.
@@ -289,17 +412,12 @@
         status.textContent = "";
         return;
       }
-      if (!intrari) {
-        status.textContent = "Datele pentru căutare nu au putut fi încărcate. Reîncarcă pagina.";
-        return;
-      }
+      var idCerere = ++cerere;
       if (!pagefind) {
-        var doarTitluri = cautaInTitluri(termeni);
-        deseneaza(doarTitluri.hits, doarTitluri.total, termeni, cat);
+        cuTitluri(idCerere, scris, termeni, cat);
         return;
       }
 
-      var idCerere = ++cerere;
       status.textContent = "Se caută…";
       out.setAttribute("aria-busy", "true");
       var optiuni = { filters: filtrePagefind(cat) };
@@ -319,29 +437,30 @@
         // de .catch-ul de mai jos; fara try/catch aici pagina ramane blocata pe „Se caută…”.
         cautare = Promise.reject(e);
       }
+      // Cat timp raspunsul vine, o tasta noua il face vechi: `cerere` se verifica dupa fiecare pas.
       cautare.then(function (rez) {
-        if (idCerere !== cerere) return;   // a mai intrat o tasta intre timp: rezultatul e vechi
-        var hits = [];
-        for (var i = 0; i < rez.results.length; i++) {
-          var e = dupaId[rez.results[i].id];
-          // Un id pe care nu-l avem in mapa nu devine rezultat: mai bine un rezultat mai
-          // putin decat o intrare fara titlu si fara link.
-          if (e) hits.push(e);
+        function arata(limita, tot) {
+          return intrariPentru(rez.results.slice(0, limita), tot).then(function (hits) {
+            if (idCerere !== cerere) return;
+            // Indexul si mapa s-au despartit (build partial, cache vechi): am gasit pagini, dar
+            // nu le putem numi. Nu afisam „Primele 0 din N" — cadem pe titluri si spunem.
+            if (rez.results.length && !hits.length) throw new Error("mapa nu cunoaste rezultatele");
+            out.setAttribute("aria-busy", "false");
+            if (limita === resultLimit) arataPasaje(scris, hits);
+            deseneaza(hits, rez.results.length, termeni, cat, rez.results.length > limita ? function () {
+              // Esecul unei cereri vechi nu mai e al nimanui: lista de pe ecran e a celei noi.
+              return arata(limita + resultLimit, true).catch(function (e) { if (idCerere === cerere) throw e; });
+            } : null);
+          });
         }
-        out.setAttribute("aria-busy", "false");
-        if (rez.results.length && !hits.length) {
-          // Indexul si mapa s-au despartit (build partial, cache vechi): am gasit pagini,
-          // dar nu le putem numi. Nu afisam „Primele 0 din N" — cadem pe titluri si spunem.
-          var rezerva = cautaInTitluri(termeni);
-          deseneaza(rezerva.hits, rezerva.total, termeni, cat);
-          return;
-        }
-        deseneaza(hits, rez.results.length, termeni, cat);
+        return idCerere === cerere ? arata(resultLimit, false) : null;
       }).catch(function () {
-        if (idCerere !== cerere) return;
-        out.setAttribute("aria-busy", "false");
-        var rezultat = cautaInTitluri(termeni);
-        deseneaza(rezultat.hits, rezultat.total, termeni, cat);
+        if (idCerere !== cerere) return null;
+        // Motorul s-a incarcat, dar nu poate cauta (ex. WASM blocat) sau feliile lipsesc. Il
+        // scoatem din uz, ca pagina sa SPUNA ca e in modul simplificat: altfel „Niciun rezultat"
+        // ar fi neadevarat. Lista tuturor titlurilor se descarca abia acum.
+        pagefind = null;
+        return cuTitluri(idCerere, scris, termeni, cat);
       });
     });
   }
@@ -350,7 +469,11 @@
   function scrieInAdresa() {
     if (!window.history || !history.replaceState) return;
     var termen = q.value.trim();
-    history.replaceState(null, "", location.pathname + (termen ? "?q=" + encodeURIComponent(termen) : ""));
+    // O întrebare rămâne în fragment și în adresă: la reîncărcare tot nu ajunge la server.
+    var coada = !termen ? "" : eIntrebare(termen)
+      ? "#intreb=" + encodeURIComponent(termen) + (dinStirea ? "&din=" + encodeURIComponent(dinStirea) : "")
+      : "?q=" + encodeURIComponent(termen);
+    history.replaceState(null, "", location.pathname + coada);
   }
 
   function marcheazaApasat(butoane, atribut, valoare) {
@@ -360,7 +483,12 @@
     }
   }
 
-  q.addEventListener("input", function () { scrieInAdresa(); ruleaza(DEBOUNCE_MS); });
+  q.addEventListener("input", function () {
+    if (!q.value.trim()) { dinIntrebare = false; dinStirea = ""; }
+    cerutPasaje = false;
+    scrieInAdresa();
+    ruleaza(DEBOUNCE_MS);
+  });
   q.addEventListener("search", function () { ruleaza(0); });
   if (category) category.addEventListener("change", function () { ruleaza(0); });
   for (var b = 0; b < quickButtons.length; b++) {
@@ -380,8 +508,20 @@
 
   // ?q= — un rezultat de cautare se poate trimite mai departe ca legatura.
   var dinAdresa = new URLSearchParams(location.search).get("q");
-  if (dinAdresa) {
+  function dinFragment() {
+    var h = new URLSearchParams(location.hash.slice(1));
+    var intrebare = (h.get("intreb") || "").slice(0, 200).trim();
+    if (!intrebare || !P) return false;
+    q.value = intrebare;
+    dinStirea = P.caleCurata(h.get("din"));
+    dinIntrebare = cerutPasaje = true;
+    ruleaza(0);
+    return true;
+  }
+  window.addEventListener("hashchange", dinFragment);
+  if (!dinFragment() && dinAdresa) {
     q.value = dinAdresa;
+    cerutPasaje = true;
     ruleaza(0);
   }
 })();

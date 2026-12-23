@@ -42,6 +42,18 @@ def _set_js(nume: str) -> set[str]:
     return {x for x in re.findall(r'"([^"]+)"', m.group(1))}
 
 
+def test_ttl_arhiva_din_worker_este_cel_din_pipeline():
+    """Bannerul de arhiva (D4) foloseste acelasi prag ca randarea: daca
+    `ARTICLE_TTL_DAYS` se schimba in pipeline si workerul ramane pe valoarea
+    veche, articolele ar fi etichetate arhiva inainte sa iasa din fereastra
+    (sau invers)."""
+    m = re.search(r"const TTL_ARHIVA_ZILE = (\d+);", _sursa())
+    assert m, "nu gasesc `const TTL_ARHIVA_ZILE` in worker — structura s-a schimbat"
+    assert int(m.group(1)) == config.ARTICLE_TTL_DAYS, (
+        "TTL_ARHIVA_ZILE din worker != ARTICLE_TTL_DAYS din pipeline; "
+        "actualizeaza infra/worker-404-mirror.js")
+
+
 def test_categoriile_din_worker_sunt_cele_din_pipeline():
     """Lista de categorii a workerului == `config.CATEGORIES`.
 
@@ -75,8 +87,8 @@ def test_oglinda_primeste_doar_lista_pozitiva():
     sursa = _sursa()
     assert "SECTIUNI_COADA" in sursa and "CATEGORII" in sursa
     assert "e_cale_de_oglinda" in sursa
-    # intoarce 404-ul local cand regula zice nu, si cand oglinda raspunde non-2xx
-    assert sursa.count("return raspuns") >= 3
+    # Network behavior is exercised in the Node suite, not inferred from return counts.
+    assert "local404" in sursa
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node nu e disponibil")

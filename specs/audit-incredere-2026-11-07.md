@@ -1,5 +1,10 @@
 # Audit de încredere și remediere — 7 noiembrie 2026
 
+> **Adus la zi pe 23 decembrie 2026.** A rămas ce lipsea încă de pe `main`: model B incomplet amânat, prospețimea,
+> sonda publică, jurnalul de corecții, contactul și confidențialitatea fără newsletter. Nu s-a preluat garda
+> `rezultat_penalty_inversat`: `main` are deja `contradicție_cheie_penalty`, care doar raportează. Subsolul și contrastul
+> au rămas cele de pe `main`.
+
 ## Spec de lucru
 
 **Cerut:** verificarea pe GitHub a semnalelor unui audit extern despre izz.ro și remedierea problemelor dovedite.

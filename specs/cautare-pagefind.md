@@ -60,7 +60,8 @@ render.build()  →  scrie tot HTML-ul
                      ├─ pagefind --site output --output-path output/_pagefind --force-language ro
                      ├─ harta_url_id(): citește fragmentele și le transformă în {url: id}
                      └─ curata_bundle(): șterge fragment/ și UI-urile nefolosite
-                →  _write_search_index(): search-index.json, intrările poartă id-ul Pagefind
+                →  _write_search_index(): 512 felii `search-map/<n>.json` {id: intrare}, plus
+                   search-index.json pentru modul simplificat (doar titluri)
                 →  _write_build_metadata(): file_count include bundle-ul; build.json poartă
                    starea căutării (ok/pagini/mapate/fisiere/motiv)
 ```
@@ -97,8 +98,9 @@ microsecunde, iar Pagefind sortează lexicografic.
 
 ## 5. Comportamentul căutării
 
-- **Instant**: `input` cu debounce 200 ms; modulul Pagefind și mapa se încarcă în paralel la
-  prima tastă.
+- **Instant**: `input` cu debounce 200 ms; modulul Pagefind se încarcă la prima tastă, iar
+  din mapă se cer doar feliile rezultatelor afișate (`felie = hash(id) mod 512`). Mapa
+  întreagă se descarcă numai dacă Pagefind nu pornește. [IZZ-0835]
 - **Diacritice**: indiferent de cum tastezi. Pagefind pliază termenii; mapa e pliată și ea
   pentru marcare și pentru modul simplificat.
 - **Highlight**: termenii sunt marcați cu `<mark>` în titlu, pe fondul `--gold-wash` al temei
@@ -137,7 +139,7 @@ sub noi.
 | | |
 |---|---|
 | Build | +5 MB la `pip install` (wheel `pagefind-bin`), +10 s la randare, +1,7 MB în `output/` |
-| Runtime | o cerere `/_pagefind/pagefind.js` + una pentru mapa de rezultate + bucata de index care conține termenii (~17 KB) |
+| Runtime | o cerere `/_pagefind/pagefind.js` + feliile mapei pentru rezultatele afișate (~6 KB comprimat fiecare, față de 2,4 MB mapa întreagă) + bucata de index care conține termenii (~17 KB) |
 | Terți | niciunul: indexul e al nostru, servit de pe izz.ro, fără CDN extern, fără chei |
 
 ## 8. Verificări

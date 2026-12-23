@@ -256,3 +256,32 @@ def test_randarea_reala_produce_index_fara_fragmente(output_randat):
     assert len(cu_id) == len(intrari), (
         f"{len(intrari) - len(cu_id)} articole fara id Pagefind")
     assert len({e[5] for e in cu_id}) == len(cu_id), "id-uri duplicate in mapa"
+
+
+# --- mapa pe felii -----------------------------------------------------------------
+def test_mapa_se_scrie_pe_felii_mici_iar_clientul_calculeaza_aceeasi_felie(tmp_path, monkeypatch):
+    """Fisierul unic avea 2,3 MB comprimat la 34.883 de stiri, cerut la prima tasta pe telefon."""
+    monkeypatch.setattr(render, "OUT_DIR", str(tmp_path))
+    articole = [_articol(f"slug-{i}", titlu=f"Titlul {i}") for i in range(40)]
+    harta = {f"/local/slug-{i}/": f"ro_{(i * 7919 + 4096):07x}" for i in range(40)}
+    render._write_search_index(articole, harta)
+    felii = {p.name: json.loads(p.read_text(encoding="utf-8"))
+             for p in (tmp_path / "search-map").iterdir()}
+    assert len(felii) == render.CAUTARE_FELII, "o felie lipsa ar da 404 si ar cobori cautarea in modul simplificat"
+    js = open(os.path.join(ROOT, "static", "search.js"), encoding="utf-8").read()
+    assert f"var FELII = {render.CAUTARE_FELII};" in js
+    assert "h = (h * 31 + id.charCodeAt(i)) % FELII" in js
+    for i in range(40):
+        cale, id_pagina = f"/local/slug-{i}/", harta[f"/local/slug-{i}/"]
+        numar = 0
+        for c in id_pagina:
+            numar = (numar * 31 + ord(c)) % 512
+        assert felii[f"{numar}.json"][id_pagina] == [cale, f"Titlul {i}", "local", "3 octombrie 2026, 14:06", ""]
+    assert sum(len(f) for f in felii.values()) == 40
+
+
+def test_fara_index_nu_se_scriu_felii(tmp_path, monkeypatch):
+    """Pe oglinda (PAGEFIND_ENABLED=0) ar fi 512 fisiere pe care nu le cere nimeni."""
+    monkeypatch.setattr(render, "OUT_DIR", str(tmp_path))
+    render._write_search_index([_articol("un-slug")], {})
+    assert not (tmp_path / "search-map").exists()

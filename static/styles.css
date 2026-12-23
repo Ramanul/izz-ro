@@ -327,10 +327,17 @@ picture { display: contents; }
    e cu o treapta mai tare decat `--ink-3` al meta-ului, ca sa fie „clara si distincta" fara sa
    tipe. Locul pictogramei oficiale UE („Fully AI-Generated") e inaintea textului, daca se adauga
    fisierul in static/ — pictograma e OPTIONALA, dezvaluirea in sine nu. Vezi REGULI-SINTEZA.md §4. */
+.skip-link { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--paper); padding: .7rem 1rem; z-index: 200; border-radius: 0 0 8px 0; }
+.skip-link:focus { left: 0; }
+.articol-sesizari { margin: .4rem 0 0; font-size: .92rem; }
+.articol-sesizari a { display: inline-flex; align-items: center; min-height: 44px; padding: .2rem .35rem; }
+.sources-inline a { display: inline-flex; align-items: center; min-height: 44px; }
+.izz-citire button { min-height: 44px; }
+.distribuie a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .ai-mark { color: var(--ink-2); }
 /* pictograma oficiala UE (Basic icon, static/icons/ai-generated.svg, IZZ-0420): fisier
    unic, inline prin <img>; dimensiunea calib pe randul de meta, aliniata la text */
-.ai-mark img { width: .95em; height: .95em; vertical-align: -.12em; margin-right: .3em; }
+.ai-mark img { width: 1.3em; height: 1.3em; vertical-align: -.12em; margin-right: .3em; }
 
 .card-title { font-family: var(--font-display); font-size: var(--fs-lg); line-height: 1.2; margin: 0; font-weight: 400; letter-spacing: -.1px; }
 .card-title a { color: var(--ink); transition: color .15s ease; }
@@ -413,7 +420,7 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
    interfață (etichete, meta, butoane). */
 .article .body {
   font-family: var(--font-display); font-size: var(--fs-md); color: var(--ink);
-  margin: var(--sp-20) 0; line-height: 1.62; letter-spacing: 0;
+  margin: var(--sp-20) 0; line-height: var(--lh-body); letter-spacing: 0;
 }
 /* anunt oficial fara corp: nota tine locul corpului, dar citeste ca metadata, nu ca text de
    articol — altfel arata ca un rezumat, exact ce nu publicam pentru itemele astea */
@@ -452,6 +459,18 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   border-left: 2px solid var(--brass);
   font-style: italic;
 }
+.subiect-greu { font-weight: 600; }
+.subiect-greu-nota a { text-decoration: underline; text-underline-offset: 2px; }
+.subiect-greu-nota {
+  font-family: var(--font-text);
+  font-size: var(--fs-eyebrow);
+  color: var(--ink-2);
+  margin: var(--sp-12) 0;
+}
+.ajutor-lista { font-family: var(--font-text); font-size: var(--fs-eyebrow); color: var(--ink-2); margin: var(--sp-12) 0; }
+.ajutor-lista ul { margin: var(--sp-4) 0; padding-left: 1.2em; }
+.ajutor-lista a { text-decoration: underline; text-underline-offset: 2px; }
+.share button { font: inherit; cursor: pointer; background: none; border: 0; padding: 6px 4px; margin: -4px -2px; text-decoration: underline; text-underline-offset: 2px; min-height: 44px; }
 .moderation-note {
   font-family: var(--font-text);
   font-size: var(--fs-eyebrow);
@@ -473,7 +492,7 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   text-transform: uppercase; letter-spacing: .13em; color: var(--ink-3); font-weight: 600;
 }
 .dialectic-list { margin: 0; padding-left: var(--sp-20); }
-.dialectic-list li { font-family: var(--font-display); font-size: var(--fs-md); line-height: 1.62; color: var(--ink); margin: 0 0 var(--sp-12); }
+.dialectic-list li { font-family: var(--font-display); font-size: var(--fs-md); line-height: var(--lh-body); color: var(--ink); margin: 0 0 var(--sp-12); }
 .dialectic-single li { font-size: var(--fs-base); color: var(--ink-2); }
 .dialectic .body { font-family: var(--font-display); }
 .dialectic-src {
@@ -499,7 +518,7 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   font-size: 0.6875rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 600;
 }
 .article-accountability p { margin: var(--sp-8) 0; }
-.article-accountability a:not(.article-report-link) { margin-left: var(--sp-12); text-decoration: underline; }
+.article-accountability a { text-decoration: underline; }
 .article-updated { color: var(--ink-2); }
 .btn-source {
   display: inline-block; margin-top: var(--sp-20); padding: var(--sp-12) var(--sp-20);
@@ -543,8 +562,7 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   text-transform: uppercase; letter-spacing: .13em; color: var(--ink-3);
 }
 .foot-note { margin: 0; max-width: 34ch; font-size: 0.78125rem; color: var(--ink-3); line-height: 1.55; }
-/* Linkurile din blocul de text al subsolului se disting și fără culoare (Lighthouse link-in-text-block). */
-.foot-note a { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.foot-note a { text-decoration: underline; text-underline-offset: 2px; }
 .foot-h {
   margin: 0 0 var(--sp-12); font-size: 0.6875rem; font-weight: 600;
   text-transform: uppercase; letter-spacing: .13em; color: var(--ink-3);
@@ -582,7 +600,6 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   .day-numbers { display: none; }   /* mobil: primul ecran ramane al stirilor */
   .reader-briefing { align-items: flex-start; flex-direction: column; }
   .subnav-more-list { right: 0; left: auto; min-width: min(220px, calc(100vw - 2 * var(--sp-20))); }
-  .article-accountability a:not(.article-report-link) { display: inline-block; margin: var(--sp-12) 0 0; }
   /* Antet compact (faza 4, adaptat la header-ul actual din base.html): logo mai mic si
      descriptor ascuns — pe telefon el ocupa un rand intreg doar ca sa repete tagline-ul;
      nav-ul cedeaza si el spatiu prin gap redus. */
@@ -673,36 +690,13 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
 [data-theme="dark"] img, [data-theme="dark"] .art { opacity: .92; }
 
 /* ---- instalarea aplicatiei (PWA) ------------------------------------------------
-   BUTONUL E `position: fixed`, NU IN HEADER. Masurat 2026-08-02, emulare mobil 412 px:
-   varianta din antet era `hidden` in markup si aparea la `beforeinstallprompt`, impingand
-   <main> in jos cu 49 px; Lighthouse atribuia 100% din CLS (0.272) acestui element. Un
-   element scos din flux nu poate muta nimic, deci nu poate produce CLS.
-   Pozitia (jos-stanga, deasupra lui „inapoi sus" de la 21 px + 40 px) evita si suprapunerea
-   cu bara de consimtamant, care e lipita de marginea de jos. */
-.izz-install {
-  position: fixed; bottom: var(--sp-88); left: var(--sp-12); z-index: 41;
-  display: flex; align-items: stretch; gap: 1px;
-  max-width: calc(100vw - 2 * var(--sp-12));
-  border-radius: 3px; box-shadow: 0 2px 8px rgba(21, 23, 28, .12);
-}
-/* Obligatoriu: `display: flex` de mai sus ar bate atributul `hidden`, iar butonul ar sta
-   pe ecran la toata lumea, nu doar la cei carora browserul le poate oferi instalarea. */
+   Buton obisnuit printre uneltele de citire din footer (8.11.2026), nu banda fixa peste
+   text: serviciu la chemare, nu prin impingere. In antet producea CLS 0.272 (masurat
+   2026-08-02); la coada documentului nu muta nimic din ce e deja pictat.
+   Obligatoriu: regula de mai jos tine atributul `hidden`, ca butonul sa apara doar celor
+   carora browserul le poate oferi instalarea. */
+.izz-install { display: contents; }
 .izz-install[hidden] { display: none; }
-.izz-install-btn {
-  font-family: var(--font-text); font-size: var(--fs-eyebrow); font-weight: 700;
-  text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
-  padding: 6px 13px; border-radius: 3px 0 0 3px;
-  /* Fara gradient metalic: in sistemul „hartie curata" accentul tare e navy, iar arama
-     rămâne decor. Gradientul lupta cu hartia si singura lui menire era sa para „pretios". */
-  background: var(--navy); color: var(--paper); border: 1px solid var(--navy);
-}
-.izz-install-btn:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.izz-install-inchide {
-  background: var(--paper-2); color: var(--ink-3); cursor: pointer;
-  border: 1px solid var(--line-strong); border-left: none; border-radius: 0 3px 3px 0;
-  padding: 0 var(--sp-8); font-size: var(--fs-md); line-height: 1;
-}
-.izz-install-inchide:hover { color: var(--ink); background: var(--paper); }
 
 /* ---- alerte de ultima ora (Web Push) --------------------------------------------
    Blocul sta ULTIMUL in footer din acelasi motiv pentru care butonul de instalare e fix:
@@ -837,7 +831,7 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   }
 }
 
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .card-media:not(:has(img[src], .art))::before, .card-media:has(img:not([src]), img[src=""])::before { animation: none !important; } }
 
 .topics a, .share a, .follow a, .page-intro a, .summary a { text-decoration: underline; }
 
@@ -1362,6 +1356,12 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   border-radius: var(--radius); background: var(--paper-2);
 }
 .search-page input[type="search"]:focus { outline: 2px solid var(--navy); outline-offset: 2px; }
+.search-submit {
+  min-height: 44px; margin-top: var(--sp-8); padding: 0 var(--sp-20); border: 0; border-radius: var(--radius);
+  background: var(--navy); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer;
+}
+.search-submit:hover { background: var(--ink); }
+.search-submit:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 .search-filter-label { display: inline-block; margin: var(--sp-12) var(--sp-8) 0 0; color: var(--ink-2); font-family: var(--font-text); font-size: var(--fs-eyebrow); font-weight: 700; }
 .search-filter { margin-top: var(--sp-12); min-height: 38px; max-width: 100%; padding: var(--sp-4) var(--sp-12); color: var(--ink); background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; }
 .search-filter:focus { outline: 2px solid var(--navy); outline-offset: 2px; }
@@ -1610,7 +1610,7 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
 .sub-prag-tabel th { text-align: left; font-weight: 400; color: var(--ink-2); padding: var(--sp-4) var(--sp-8) var(--sp-4) 0; border-bottom: 1px solid var(--line-strong); }
 .sub-prag-tabel td { text-align: right; font-family: var(--font-text); font-weight: 700; padding: var(--sp-4) 0; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
 /* punctul de oprire al listei zilei (E3): lista are un capăt și îl spune, fără îndemn */
-.briefing-azi .azi-end {
+.briefing-azi .azi-end, .home-end {
   margin: var(--sp-20) 0 0; padding-top: var(--sp-12); border-top: 1px solid var(--line-strong);
   color: var(--ink-2); font-size: var(--fs-xs);
 }
@@ -1630,10 +1630,89 @@ a.chip:hover { border-color: var(--ink-3); color: var(--ink); }
   color: var(--ink-2); font-size: var(--fs-xs); cursor: pointer;
 }
 .izz-citire button[aria-pressed="true"] { border-color: var(--navy); color: var(--navy); }
+.ranit-form { max-width: var(--measure); margin: var(--sp-20) 0; }
+.ranit-form p { margin: 0 0 var(--sp-12); }
+.ranit-form label { display: inline-block; font-weight: 600; color: var(--ink); margin-bottom: var(--sp-4); }
+.ranit-hint { display: block; font-size: var(--fs-xs); color: var(--ink-2); margin-bottom: var(--sp-4); }
+.ranit-form input, .ranit-form textarea {
+  width: 100%; font: inherit; font-size: max(1rem, 1em); color: var(--ink);
+  background: var(--paper-2); border: 1px solid var(--line-strong); border-radius: var(--radius);
+  padding: var(--sp-8) var(--sp-12); min-height: 48px;
+}
+.ranit-form input[aria-invalid="true"], .ranit-form textarea[aria-invalid="true"] { border-color: var(--danger); }
+.ranit-form button[type="submit"] {
+  font: inherit; font-weight: 700; cursor: pointer; min-height: 48px;
+  padding: var(--sp-8) var(--sp-20); border-radius: var(--radius);
+  background: var(--navy); color: var(--paper-2); border: 1px solid var(--navy);
+}
+.ranit-form button[type="submit"]:disabled { opacity: .65; cursor: wait; }
+.ranit-eroare { color: var(--danger); font-weight: 600; }
+.ranit-ok { color: var(--ok); font-weight: 600; }
+
+/* ------------------------------------ Întrebări despre această știre --- */
+/* Bara din articol + rândurile sugerate (templates/_intrebari.html, static/intreaba.js) și
+   pasajele de pe /cauta/ (static/pasaje.js). Hârtie, linie fină, un singur accent: nu e un
+   „asistent", e căutare cu sursa la vedere. Specul: specs/intreaba-stirile.md. */
+.intrebari { margin: var(--sp-56) 0 0; }
+.intrebari + .sources-box { margin-top: var(--sp-32); }
+.intrebari h2, .pasaje h2 {
+  margin: 0 0 var(--sp-12); font-family: var(--font-text); font-size: 0.6875rem;
+  text-transform: uppercase; letter-spacing: .13em; color: var(--ink-3); font-weight: 600;
+}
+/* Linkul din HTML are înălțimea barei care îi ia locul, ca pagina să nu sară. */
+.intrebari-bara, .intrebari-form { min-height: 48px; margin: 0; }
+.intrebari-bara { display: flex; align-items: center; margin-bottom: calc(var(--sp-8) + 2 * 1.55 * var(--fs-xs) + var(--sp-12)); }
+.intrebari-form {
+  display: flex; align-items: stretch; overflow: hidden;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper-2);
+}
+.intrebari-form:focus-within { border-color: var(--navy); outline: 2px solid var(--navy); outline-offset: 2px; }
+.intrebari-form input {
+  flex: 1 1 auto; min-width: 0; padding: 0 var(--sp-12); border: 0; outline: 0;
+  background: transparent; color: var(--ink); font: inherit;
+}
+.intrebari-form input::placeholder { color: var(--ink-3); opacity: 1; }
+.intrebari-form button {
+  flex: 0 0 auto; min-width: 72px; padding: 0 var(--sp-20); border: 0; cursor: pointer;
+  background: var(--navy); color: var(--paper); font: inherit; font-size: var(--fs-xs); font-weight: 600;
+}
+.intrebari-form button:hover { background: var(--ink); }
+.intrebari-form button:focus-visible { outline: 2px solid var(--paper); outline-offset: -5px; }
+.intrebari-nota, .pasaje-nota {
+  margin: var(--sp-8) 0 var(--sp-12); font-size: var(--fs-xs); line-height: 1.55; color: var(--ink-3);
+}
+.intrebare {
+  display: flex; align-items: center; gap: var(--sp-12); min-height: 48px; padding: var(--sp-8) 0;
+  border-top: 1px solid var(--line); color: var(--ink); cursor: pointer; list-style: none;
+}
+.intrebare::-webkit-details-marker { display: none; }
+.intrebare > span { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.intrebare > small { flex: 0 0 auto; font-size: var(--fs-eyebrow); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.intrebare::after {
+  content: ""; flex: 0 0 auto; width: 7px; height: 7px; margin-right: var(--sp-4);
+  border: solid var(--brass); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
+}
+.intrebare:hover { color: var(--navy); }
+.intrebare-d[open] > .intrebare::after { transform: rotate(135deg); }
+.intrebare-d > p { margin: 0 0 var(--sp-12); font-size: var(--fs-base); color: var(--ink-2); }
+
+.pasaje { max-width: var(--measure); margin: var(--sp-32) 0; }
+/* Antetul lipit de sus (118px) nu acoperă locul în care sare pagina. */
+.pasaje, #surse { scroll-margin-top: calc(var(--sp-32) * 4); }
+.pasaje-lista { list-style: none; margin: 0; padding: 0; }
+.pasaj { border-top: 1px solid var(--line); padding: var(--sp-12) 0; }
+.pasaj-statut { margin: 0; font-size: var(--fs-eyebrow); font-weight: 600; color: var(--brass-deep); }
+.pasaj blockquote { margin: var(--sp-4) 0 var(--sp-8); font-family: var(--font-display); font-size: var(--fs-md); color: var(--ink); }
+.pasaj-axa { margin: var(--sp-4) 0; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-2); }
+.pasaj-dupa, .pasaj-meta, .pasaj-potrivire { font-family: var(--font-text); font-size: var(--fs-eyebrow); color: var(--ink-3); }
+.pasaj-meta, .pasaj-potrivire { margin: 0; line-height: 1.55; }
+.pasaje-inapoi { margin: var(--sp-12) 0 0; font-size: var(--fs-xs); color: var(--ink-3); }
+.pasaj-meta a, .pasaje-inapoi a { text-decoration: underline; text-underline-offset: 2px; }
+
 html[data-text="mare"] { font-size: 112.5%; }
 html[data-text="spatiu"] { --lh-body: 1.85; }
 @media print {
-  .site-header-group, .subnav, .izz-install, .site-footer, .izz-citire, .progress, .back-to-top { display: none !important; }
+  .site-header-group, .subnav, .izz-install, .site-footer, .izz-citire, .progress, .back-to-top, .intrebari { display: none !important; }
   body { background: #fff; color: #000; }
   a { text-decoration: underline; }
 }

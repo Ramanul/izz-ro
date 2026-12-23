@@ -1,7 +1,8 @@
 """Prospețime pe homepage: secțiunile nu arată știri mai vechi de HOME_MAX_AGE.
 
 Arhiva completă rămâne pe paginile de categorie. Data lipsă, invalidă sau din
-viitor nu dovedește prospețimea: itemul rămâne în arhivă, dar nu pe prima pagină.
+viitor nu dovedește prospețimea: itemul rămâne în arhivă, dar nu pe prima pagină. Până la
+3 ore în viitor e un fus orar scris greșit de sursă, nu o dată de eveniment.
 """
 from __future__ import annotations
 
@@ -39,4 +40,4 @@ def home_fresh(a: dict, *, now: datetime | None = None, max_age: timedelta = HOM
         dt = dt.replace(tzinfo=timezone.utc)
     ref = now or datetime.now(timezone.utc)
     age = ref - dt
-    return timedelta(0) <= age <= max_age
+    return -timedelta(hours=3) <= age <= max_age

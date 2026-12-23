@@ -1,6 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ page_title }} — {{ site.name }}{% endblock %}
 {% block description %}{{ page_title }} — {{ site.name }}, {{ site.tagline }}.{% endblock %}
+{% block head_extra %}{% if is_ranit %}
+  <script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script>
+  <script defer src="{{ base }}/static/ranit.js?v={{ asset_ver['ranit.js'] }}"></script>
+{% endif %}{% endblock %}
 {% block content %}
 <article class="static-page">
   {{ body_html | safe }}

@@ -18,8 +18,7 @@
 excepții care se aplică amândouă direct cazului nostru:
 
 - **Excepția „Essential":** „If the size and spacing of the targets is fundamental to the
-  information being conveyed … **in digital maps, the position of pins is analogous to the
-  position of places shown on the map**." Bulinele noastre codează **volumul** de știri prin rază
+  information being conveyed …" Bulinele noastre codează **volumul** de știri prin rază
   (`radius = 6 + √count × 1.8`, plafonat la 18). A le mări uniform ar șterge exact informația pe
   care o transmit.
 - **Excepția „Equivalent":** „The function can be achieved through a different control on the same

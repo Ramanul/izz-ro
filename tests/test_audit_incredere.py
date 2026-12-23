@@ -10,9 +10,8 @@ import json
 
 import pytest
 
-from generator import editorial, process, publication, raport_copiere, render
+from generator import editorial, process, publication, render
 from generator.home_fresh import home_fresh
-from generator.verifica_sinteza import rezultat_penalty_inversat, verifica
 from tools.public_probe import Observation, classify_response, content_freshness
 
 
@@ -51,46 +50,9 @@ def test_model_b_valid_ramane_functional():
     assert out["teaser"] == "Rezumat factual."
 
 
-@pytest.mark.parametrize("source,output", [
-    ("Mbappe a ratat penalty-ul în meciul Franța Maroc.", "Kylian Mbappe a transformat lovitura."),
-    ("Mbappe a transformat penalty-ul.", "Mbappe a ratat lovitura de la 11 metri."),
-    ("Mbappe nu a ratat penalty-ul.", "Mbappe a ratat penalty-ul."),
-])
-def test_penalty_inversat_explicit(source, output):
-    assert rezultat_penalty_inversat(output, source) is True
-    assert any(p.cod == "rezultat_penalty_inversat" for p in verifica("", output, source))
-
-
-@pytest.mark.parametrize("source,output", [
-    ("Mbappe a ratat penalty-ul în minutul 28 și a transformat penalty-ul în minutul 70.", "Mbappe a transformat penalty-ul în minutul 70."),
-    ("Mbappe a ratat penalty-ul în minutul 28.", "Mbappe a transformat penalty-ul în minutul 70."),
-    ("Mbappe a ratat penalty-ul.", "Portarul a apărat penalty-ul."),
-    ("Mbappe a ratat penalty-ul.", "Mbappe a transformat lovitura liberă."),
-    ("Mbappe a ratat un penalty.", "Mbappe a transformat un alt penalty."),
-    ("Jucătorul a ratat penalty-ul.", "Mbappe a transformat penalty-ul."),
-    ("Mbappe a participat la meci.", "Mbappe a transformat penalty-ul."),
-])
-def test_penalty_ambiguu_sau_diferit_nu_blocat_heuristic(source, output):
-    assert rezultat_penalty_inversat(output, source) is False
-
-
-def test_penalty_inversat_ajunge_in_gate_blocant(tmp_path, monkeypatch):
-    report = tmp_path / "gate.jsonl"
-    monkeypatch.setattr(raport_copiere, "CALE", tmp_path / "observational.jsonl")
-    monkeypatch.setenv("IZZ_RAPORT_COPIERE_GATE", str(report))
-    item = _item()
-    item.update(original_title="Mbappe a ratat penalty-ul",
-                description="Mbappe a ratat penalty-ul în meciul Franța Maroc.")
-    out = process.process_single(item, Provider({"title": "Mbappe și penalty-ul", "teaser": "Mbappe a transformat penalty-ul."}))
-    assert out is not None  # defer-ul decide publicarea, nu process_single
-    row = json.loads(report.read_text(encoding="utf-8").splitlines()[0])
-    assert any(issue["cod"] == "rezultat_penalty_inversat" for issue in row["blocking_issues"])
-    assert raport_copiere.url_uri_blocate(str(report)) == {item["original_link"]}
-
-
 def test_home_fresh_refuza_data_necunoscuta_si_viitoare():
     now = datetime(2026, 11, 7, 12, tzinfo=timezone.utc)
-    assert home_fresh({"published": (now + timedelta(hours=1)).isoformat()}, now=now) is False
+    assert home_fresh({"published": (now + timedelta(hours=20)).isoformat()}, now=now) is False
     assert home_fresh({"published": 123}, now=now) is False
     assert home_fresh({"published": (now - timedelta(hours=71)).isoformat()}, now=now) is True
 
@@ -153,6 +115,14 @@ def test_home_renderarată_stare_explicită_când_conținutul_e_înghețat(tmp_p
     assert 'class="lead-feature"' not in index
     manifest = json.loads((tmp_path / "build.json").read_text(encoding="utf-8"))
     assert manifest["latest_article"] == old["published"]
+
+
+def test_ultimul_articol_sare_peste_datele_din_viitor():
+    """Un anunt datat maine nu inroseste verificarea de dupa publicare."""
+    acum = datetime.now(timezone.utc)
+    viitor, real = ({"published": (acum + timedelta(hours=h)).isoformat()} for h in (20, -1))
+    assert render._ultimul_articol([viitor, {"published": ""}, real]) is real
+    assert render._ultimul_articol([viitor]) is None
 
 
 @pytest.mark.parametrize("status,headers,body,expected", [

@@ -9,6 +9,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from html import escape as html_escape
+from pathlib import Path
 # `saxutils.escape` NU parseaza nimic: primeste un str si intoarce un str cu &<> inlocuite.
 # Regula semgrep marcheaza modulul `xml.sax`, nu apelul, iar `defusedxml` nici macar nu ofera
 # un inlocuitor pentru functia asta. ID-ul e scris COMPLET intentionat: forma scurta
@@ -20,10 +21,10 @@ from xml.sax.saxutils import escape as xml_escape
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from slugify import slugify
 
-from . import (config, covers, dossiers, editorial, fetch_deep, geo, guard,
-               htmlart, memorie, pagefind_index, publication, source_publishers)
+from . import (ajutor, anonimizare, config, covers, dossiers, editorial, fetch_deep, geo, guard,
+               htmlart, intrebari, memorie, pagefind_index, publication, source_publishers, ton)
 from .select import (_dedup, _dedup_sources, _diversify, _entity_index,
-                     _pick_hero, _quality_gate, anunt_oficial_fara_corp, filtru_cautare_rapida,
+                     _pick_hero, _quality_gate, anunt_oficial_fara_corp, dupa_acoperire, filtru_cautare_rapida,
                      publicitar_la_sursa, titlu_afisare, editorial_selection_comparison)
 # Re-export DELIBERAT, nu import mort: `tests/test_render_editorial.py` le cheama ca
 # `render._slug_stems` / `render.sources_coherent` (9 apeluri), iar `tools/qa_check.py:18`
@@ -199,6 +200,10 @@ def _foto_arhiva(a: dict, portraits: dict, ents: dict) -> dict | None:
     fotografiile lead. Aici creditul complet e mereu langa poza, deci ambele sunt permise
     (`content/legal/images.md`). Orice alta licenta -> None.
     """
+    # D5: la subiect greu pagina nu arata fotografia de arhiva (templates/
+    # article.html o suprima) — nici nu o copiem in output (bijectie portrete).
+    if ton.subiect_greu_pagina_articol(a) or a.get("_anonimizat_privat"):
+        return None
     ales = htmlart.subiect_titlu(a, portraits)
     if not ales:
         return None
@@ -259,7 +264,8 @@ def _asset_ver() -> dict:
         _ASSET_VER = {name: _content_ver(os.path.join(STATIC_DIR, name))
                       for name in ("styles.css", "judet.js", "search.js", "theme.js", "fonts.css",
                                    "calc-salariu.js", "site.webmanifest", "pwa.js", "push.js",
-                                   "editorial-updates.js")}
+                                   "editorial-updates.js", "ranit.js", "copiaza-adresa.js",
+                                   "intreaba.js", "pasaje.js")}
     return _ASSET_VER
 
 
@@ -295,8 +301,20 @@ def _env() -> Environment:
         autoescape=select_autoescape(["html", "xml"]),
         trim_blocks=True, lstrip_blocks=True,
     )
+    # „20 de subiecte”, dar „19 subiecte” și „101 subiecte”: de la 20 în sus româna cere „de”, mai puțin
+    # când ultimele două cifre sunt 01–19. Fără filtru, antetul scria „969 subiecte · 169 surse”.
+    env.filters["de_ro"] = _de_ro
     # eticheta afisata a unei categorii (slug URL neschimbat); fallback = capitalizat
     env.filters["cat_label"] = lambda slug: config.CATEGORY_LABELS.get(slug, (slug or "").capitalize())
+    # Semnul „Subiect greu” (Felia 1): calculat la randare din titlu, nestocat, deterministic.
+    env.filters["subiect_greu"] = lambda a: ton.subiect_greu(
+        a.get("display_title") or a.get("title") or "", a.get("category") or "")
+    # D1 (hibrid Fable): pagina întreagă — titlul SAU rezumatul cu lexic strict.
+    # Decide nota, fotografia, distribuirea și ajutorul; insigna de pe card
+    # rămâne pe `subiect_greu` (doar titlu).
+    env.filters["subiect_greu_pagina"] = ton.subiect_greu_pagina_articol
+    # Felia 3: intrările de ajutor (doar `activ` + verificate, vezi generator/ajutor.py).
+    env.filters["ajutor_pentru"] = lambda a: ajutor.intrari_pentru(a)
     # Codul de judet din date e „CONSTANTA”, „TIMIS”; banda de context din articol are nevoie
     # de forma cu diacritice („Constanța”), din aceeasi sursa ca etichetele de pe coperti.
     env.filters["judet_label"] = geo.eticheta_judet
@@ -332,6 +350,85 @@ def _today_ro() -> str:
     return f"{_RO_DAYS[dt.weekday()]}, {dt.day} {_RO_MONTHS[dt.month]} {dt.year}"
 
 
+# Cuvinte de legătură — clase închise (prepoziții, conjuncții, copule, pronume, articole
+# nehotărâte) fără nicio valoare de căutare. Lista e DELIBERAT subțire: substantivele,
+# adjectivele și verbele de conținut nu se ating, iar cuvintele care pot FI conținut sunt
+# exclise explicit — „peste" (pește), „mai" (luna mai), literele care sunt cifre romane
+# („Liga I" / „Liga II" → `i`, `ii`). Diacriticele le ia `slugify` înainte, deci formele
+# de mai jos sunt ASCII.
+# Acoperă exact ce măsura raportul de SEO de pe 7 nov 2026 pe child pages:
+# `/…/…-in-valoare-de-500-de-miliarde-de/`, `/…/…-riscul-de-valuri-de-frig-in/`.
+_SLUG_JOARDE = frozenset({
+    "a", "ai", "am", "ar", "as", "au", "ca", "care", "ce", "cu", "de", "decat",
+    "deasupra", "din", "ea", "ei", "el", "ele", "este", "fara", "fata", "fi", "fost",
+    "impotriva", "in", "inaintea", "langa", "la", "le", "lor", "lui", "o", "pe",
+    "pentru", "prin", "printr", "sa", "se", "si", "sub", "un", "una", "unei",
+    "unor", "unui",
+})
+
+
+def _e_prescurtare(piese: list, i: int) -> bool:
+    """Tokenul de pe poziția `i` face parte dintr-o abreviere: are un vecin de-o singură
+    literă („S.A.\" → `s-a`, „CFR S.A.\" → `cfr-s-a`).
+
+    Fără garda asta, curățarea macină abrevierile: „Aquaserv S.A.\" ajungea `aquaserv-s`,
+    fiindcă `a` e în listă ca articol nehotărât. Măsurat pe starea de pe 7 nov 2026: 21 de
+    titluri cu „S.A.\" / „S.R.L.\", toate comunicate oficiale de utilități și hotărâri. Un
+    vecin de-o singură literă nu apare întâmplător lângă o prepoziție — apare când titlul
+    scrie o inițială, deci e semnătura unei abrevieri, nu un zgomot de sintaxă.
+
+    Cifrele NU sunt vecini eligibili: „nr. 4 din" nu e abreviere, iar coada de ordinal
+    („liga a 3-a") se taie mai departe — invariantul principal e că niciun slug nu se
+    termină într-un cuvânt de legătură, iar o inițială alăturată unei cifre nu o încalcă.
+    """
+    def o_litera(t):
+        return len(t) == 1 and t.isalpha()
+
+    din_stanga = i > 0 and o_litera(piese[i - 1])
+    din_dreapta = i + 1 < len(piese) and o_litera(piese[i + 1])
+    return din_stanga or din_dreapta
+
+
+def _curata_slug(s: str) -> str:
+    """Slug fără cuvinte de legătură. Dacă zgomotul e tot slug-ul, îl lasă intact.
+
+    Un slug de zece token-uri din care patru sunt prepoziții ocupă spațiu în SERP și în
+    bugetul de 80 de caractere fără să susțină nicio căutare, deci curățarea vine ÎNAINTE de
+    trunchiere: ce rămâne din buget se umple cu cuvinte care contează.
+
+    Măsurat pe starea comisă de pe 7 nov 2026, pe aceleași 7.324 de titluri, formula veche
+    vs. cea nouă: medie 67,7 → 62,0 caractere, iar 1.378 din cele 2.486 de titluri care
+    treceau de limita de 80 încap acum fără trunchiere. Coliziuni noi pe categorie: 0 — 103
+    în ambele formule, toate rezolvate deja de sufixul „-2" care exista pentru dedup.
+
+    Efect colateral numit, nu ascuns: un „și" vecin cu o inițială rămâne în slug
+    („Liga I și Liga II" → `liga-i-si-liga-ii`), pentru că garda de abreviere se uită la
+    vecini. A lăsa un cuvânt în plus nu pierde informație; a tăia unul greșit, da.
+    """
+    piese = [t for t in s.split("-") if t]
+    curat = "-".join(t for i, t in enumerate(piese)
+                     if t not in _SLUG_JOARDE or _e_prescurtare(piese, i))
+    return curat or s
+
+
+def _fara_coada_joarda(s: str, minim: int) -> str:
+    """Taie de la coada unui slug token-urile de legătură rămase după o tăietură.
+
+    Se oprește din retragere când restul ar scădea sub `minim`: un slug care se termină
+    într-o prepoziție e mai bun decât un slug de două cuvinte. Se oprește și pe o abreviere
+    (`...-s-a`) — aceeași regulă, aceeași funcție, ca să nu existe două definiri ale
+    „zgomotului de la coadă\" care să divergă.
+    """
+    while True:
+        piese = s.split("-")
+        coada = piese[-1]
+        if coada not in _SLUG_JOARDE or len(s) - len(coada) - 1 < minim:
+            return s
+        if _e_prescurtare(piese, len(piese) - 1):
+            return s
+        s = "-".join(piese[:-1])
+
+
 def _taie_slug(s: str, limita: int = 80, minim: int = 40) -> str:
     """Taie la limita de cuvant, nu la mijloc: `...pentru-masuri-de-econom` citea ca output
     de masina. Masurat pe arhiva de 7001 articole: 1254 (17.9%) erau taiate la mijloc.
@@ -339,12 +436,23 @@ def _taie_slug(s: str, limita: int = 80, minim: int = 40) -> str:
     `minim` e garda pentru cazul patologic — un titlu cu un cuvant foarte lung exact peste
     limita ar fi retezat la nimic daca am da mereu inapoi pana la ultima cratima. Sub prag,
     taietura brutala ramane preferabila unui slug de doua cuvinte.
+
+    A doua garda e pentru coadă: o tăietură lăsată pe o prepoziție (`...-frig-in`,
+    `...-titular-la`) se citea ca o propoziție neterminată — 897 din 7.324 de slug-uri
+    stocate (12,2%) se terminau exact așa pe starea de pe 7 nov 2026, cele mai multe
+    fiind titluri deja trunchiate la sursă. Pe ce produce formula nouă: 0.
     """
     if len(s) <= limita:
-        return s
+        return _fara_coada_joarda(s, minim)
     taiat = s[:limita]
     i = taiat.rfind("-")
-    return taiat[:i] if i >= minim else taiat
+    return _fara_coada_joarda(taiat[:i] if i >= minim else taiat, minim)
+
+
+def _slug_de_baza(titlu: str) -> str:
+    """Titlul → baza slug-ului public: transliterat, fără zgomot, tăiat la cuvânt."""
+    slugat = slugify(titlu or "stire")
+    return _taie_slug(_curata_slug(slugat)) if slugat else "stire"
 
 
 def assign_slugs(articles: list) -> None:
@@ -375,7 +483,7 @@ def assign_slugs(articles: list) -> None:
     for a in articles:
         if a.get("slug"):
             continue
-        base = _taie_slug(slugify(a.get("title") or a.get("original_title") or "stire") or "stire")
+        base = _slug_de_baza(a.get("title") or a.get("original_title") or "stire")
         # Un slug pur numeric ar ocupa /<cat>/2/, adica exact calea unei pagini de paginare —
         # iar articolele se scriu DUPA paginile de listare, deci ar suprascrie-o tacut si
         # linkul „2" din navigatie ar deschide un articol. Azi 0 din 1733 de titluri produc
@@ -430,6 +538,46 @@ def _articole_publicabile(n: int, budget: int | None = None,
     if liber - og >= og:
         return max(0, liber - og)
     return max(0, liber // 2)
+
+
+_DEFAULT_ARTICOLE_PUBLICABILE = _articole_publicabile
+
+
+def _call_articole_publicabile(n: int, budget: int | None = None,
+                               reserve: int | None = None) -> int:
+    kw = {}
+    if budget is not None:
+        kw["budget"] = budget
+    if reserve is not None:
+        kw["reserve"] = reserve
+    return _articole_publicabile(n, **kw)
+
+
+def _taie_pe_cioburi(by_date: list, budget: int | None = None,
+                     reserve: int | None = None) -> list:
+    """Aplica supapa de siguranta pe fiecare Worker/ciob live separat (specs/multi-worker-free-2026-11.md §3/§10).
+
+    Cand niciun ciob nu e live (`config.SHARDS_LIVE` gol) sau cand un test suprascrie direct
+    `_articole_publicabile`, se reduce la `_articole_publicabile(len(by_date))`. Cand cioburile
+    sunt live, fiecare ciob are propriul plafon de 20.000 si buget de 17.000, deci supapa taie
+    doar din ciobul care ar depasi bugetul, de la cel mai vechi articol al acelui ciob.
+    """
+    from . import shard
+    shards = shard.live_plan()
+    if not shards or _articole_publicabile is not _DEFAULT_ARTICOLE_PUBLICABILE:
+        incap = _call_articole_publicabile(len(by_date), budget=budget, reserve=reserve)
+        return by_date[:incap]
+    pe_ciob: dict[str, list] = {}
+    for idx, a in enumerate(by_date):
+        rel = f"{a.get('category', 'general')}/{a.get('slug') or 'stire'}/index.html"
+        c = shard.assign(rel, shards)
+        pe_ciob.setdefault(c, []).append((idx, a))
+    pastrate_idx: set[int] = set()
+    for c, perechi in pe_ciob.items():
+        lim = _call_articole_publicabile(len(perechi), budget=budget, reserve=reserve)
+        for idx, _ in perechi[:lim]:
+            pastrate_idx.add(idx)
+    return [a for idx, a in enumerate(by_date) if idx in pastrate_idx]
 
 
 def _fara_date_viitoare(articles: list) -> list:
@@ -687,11 +835,11 @@ def _render_harta_shell(source: str, canonical_path: str, county_code: str | Non
     title = (f"Știri din {county_label} — Harta știrilor IZZ.ro"
              if county_code else "Harta știrilor — IZZ.ro")
     description = (
-        f"Știri locale și județene localizate în {county_label}, afișate pe harta IZZ.ro. "
-        "Numărul indică evenimentele sau relatările afișate, nu statistica oficială a incidentelor."
+        f"Știri locale și județene localizate în {county_label}, pe harta IZZ.ro. "
+        "Numărul arată evenimentele afișate, nu o statistică oficială a incidentelor."
         if county_code else
-        "Harta interactivă a știrilor localizate din România. Explorează evenimentele și relatările "
-        "pe județe, orașe și comune. Numărul nu este o statistică oficială a incidentelor."
+        "Harta știrilor localizate din România: evenimente și relatările lor pe județe, orașe și "
+        "comune. Numărul nu e o statistică oficială a incidentelor."
     )
     canonical = config.SITE["url"] + canonical_path
     text = source
@@ -994,6 +1142,15 @@ def _source_catalog(by_date: list, deep_meta: dict | None = None,
     return catalog, len(config.SOURCES), len(src_stats)
 
 
+def _de_ro(n) -> str:
+    """Prepoziția dintre număr și substantiv: „de ” sau nimic. Valorile nenumerice nu primesc nimic."""
+    try:
+        n = abs(int(n))
+    except (TypeError, ValueError):
+        return ""
+    return "" if n < 20 or 1 <= n % 100 <= 19 else "de "
+
+
 def _numerele_zilei(articles: list) -> dict | None:
     """„Numerele zilei" pentru masthead, din starea reala a pipeline-ului (nu din afara):
     cate stiri au aparut in ultimele 24h, din cate surse distincte, in cate judete
@@ -1128,6 +1285,17 @@ def _copy_static() -> None:
                     ignore=shutil.ignore_patterns("sw.js"))
 
 
+def _write_static_arhiva() -> None:
+    """`arhiva.css` si `arhiva.js`: stilul si tema paginii usoare din oglinda (vezi base.html).
+
+    Pagina aceea nu poate purta `?v=`: ar trebui rescrisa la fiecare schimbare de stil. Are deci
+    fisierele ei, cu viata scurta in cache (`_write_headers`), scrise de ambele randari, fiindca
+    workerul serveste pagina din arhiva de pe izz.ro."""
+    for nume, bucati in (("arhiva.css", ("fonts.css", "styles.css")), ("arhiva.js", ("theme.js",))):
+        text = "\n".join(Path(STATIC_DIR, b).read_text(encoding="utf-8") for b in bucati)
+        _write(os.path.join(OUT_DIR, "static", nume), text)
+
+
 def build(articles: list, mod: dict | None = None) -> None:
     env = _env()
     articles = _dedup(articles)
@@ -1182,6 +1350,7 @@ def build(articles: list, mod: dict | None = None) -> None:
     dossiers.prepare_dossiers(dossier_catalog, articles, annotations)
     editorial_revisions = publication.revisions(corrections)
     env.globals["editorial_version"] = editorial_revisions["version"]
+    env.globals["pagini_usoare"] = config.ARTICLE_LIGHT_PAGES
     tombstones = sum(len(row["public_paths"]) for row in corrections.values())
     if tombstones > config.OUTPUT_NON_ARTICLE_RESERVE:
         raise editorial.EditorialError("withdrawal archive exceeds reserved file budget; retention decision required")
@@ -1208,6 +1377,7 @@ def build(articles: list, mod: dict | None = None) -> None:
         p = os.path.join(OUT_DIR, entry)
         shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     _copy_static()
+    _write_static_arhiva()
     # Registrul portretelor cerute de arta inline se goleste la inceputul randarii, nu la
     # sfarsit: a doua randare din acelasi proces (teste, `--render-only` dupa pipeline)
     # trebuie sa copieze doar ce cere ea.
@@ -1233,15 +1403,15 @@ def build(articles: list, mod: dict | None = None) -> None:
 
     # Supapa de siguranta a plafonului gazdei. Taie ACUM, inainte de orice scriere, ca
     # paginile de subiect, paginarea, sitemapurile si feedul sa vada exact ce se publica.
-    incap = (_articole_publicabile(len(by_date), reserve=config.OUTPUT_NON_ARTICLE_RESERVE + tombstones)
-             if tombstones else _articole_publicabile(len(by_date)))
-    if incap < len(by_date):
+    pastrate = (_taie_pe_cioburi(by_date, reserve=config.OUTPUT_NON_ARTICLE_RESERVE + tombstones)
+                if tombstones else _taie_pe_cioburi(by_date))
+    if len(pastrate) < len(by_date):
         logging.error("!! ingestul depaseste bugetul de fisiere: public %d din %d articole "
-                      "(buget %d, rezerva %d). Fereastra efectiva scade sub ARTICLE_TTL_DAYS=%d "
+                      "(buget %d per Worker, rezerva %d). Fereastra efectiva scade sub ARTICLE_TTL_DAYS=%d "
                       "-- coboara TTL-ul sau remasoara rezerva cu tools/count_output.py.",
-                      incap, len(by_date), config.OUTPUT_FILE_BUDGET,
+                      len(pastrate), len(by_date), config.OUTPUT_FILE_BUDGET,
                       config.OUTPUT_NON_ARTICLE_RESERVE, config.ARTICLE_TTL_DAYS)
-        by_date = by_date[:incap]
+        by_date = pastrate
 
     _ataseaza_legaturi(by_date)
     editorial_now = datetime.now(timezone.utc)
@@ -1250,6 +1420,12 @@ def build(articles: list, mod: dict | None = None) -> None:
         dossier_catalog, by_date, annotations, editorial_now)
     for a in by_date:
         a["editorial_relations"] = relation_index.get(editorial.annotation_key(a), [])
+    # Felia (a) retentie, trasa 1: anonimizare determinista la randare pentru
+    # persoane private in context penal (decizia juristului seq 7291/7466).
+    # Indexul pe lista completa (nu doar fereastra publicata), ca pragul de
+    # frecventa >=5 articole pe >=90 zile sa fie masurabil.
+    _idx_persoane = anonimizare.index_persoane(articles)
+    by_date = [anonimizare.pregateste_articol(a, _idx_persoane) for a in by_date]
     publication_manifest = publication.manifest(by_date, corrections)
     _write(os.path.join(OUT_DIR, "editorial-publication.json"),
            json.dumps(publication_manifest, ensure_ascii=False, sort_keys=True))
@@ -1341,10 +1517,13 @@ def build(articles: list, mod: dict | None = None) -> None:
         # IZZ-0249: o poza cu credit obligatoriu (CC BY/CC BY-SA) NU poate deveni og:image --
         # acolo nu exista loc pentru legenda ceruta de licenta. Garda e aici, nu doar la
         # apelant, ca sursa unica de adevar sa fie functia care chiar scrie fisierul.
-        ok = (bool(lp) and not lp.get("credit_required")
+        # Subiect greu (Felia 1): coperta publica e intotdeauna tipografica, fara
+        # fotografie reala -- previzualizarea sociala nu arata o victima.
+        greu = ton.subiect_greu_pagina_articol(a)
+        ok = (not greu and bool(lp) and not lp.get("credit_required")
               and _spend(_use_media(os.path.join(MEDIA_DIR, lp["cover"]), cover_dst)))
         if not ok:
-            ok = _spend((not a.get("correction") and _use_media(os.path.join(MEDIA_DIR, f"{aid}.c.jpg"), cover_dst))
+            ok = _spend((not greu and not a.get("correction") and _use_media(os.path.join(MEDIA_DIR, f"{aid}.c.jpg"), cover_dst))
                         or covers.generate(a, cover_dst))
         if ok:
             a["cover_url"] = (f"{config.SITE['url']}/{a['category']}/{a['slug']}/cover.jpg"
@@ -1367,7 +1546,7 @@ def build(articles: list, mod: dict | None = None) -> None:
         aid = htmlart.art_id(a)
         art_dst = os.path.join(cdir, "art.jpg")
         webp_dst = os.path.join(cdir, "art.webp")
-        lp = None if a.get("correction") else leadphotos.get(aid)
+        lp = None if (a.get("correction") or a.get("_anonimizat_privat")) else leadphotos.get(aid)
         if lp and lp.get("credit_required"):
             # CC BY / CC BY-SA: fisier si variabile SEPARATE de art.jpg/art_path, ca poza sa
             # nu poata ajunge pe card, hero sau og:image nici din greseala -- cardurile citesc
@@ -1395,8 +1574,9 @@ def build(articles: list, mod: dict | None = None) -> None:
             if (lp.get("webp")
                     and _spend(_use_media(os.path.join(MEDIA_DIR, lp["webp"]), webp_dst))):
                 a["art_webp"] = f"/{a['category']}/{a['slug']}/art.webp?v={_content_ver(webp_dst)}"
-            if lp.get("kind") == "locality":
-                a["art_credit"] = lp
+            # Creditul se afiseaza mereu cand exista metadate (inclusiv PD/CC0):
+            # pagina de articol il arata oricum; cardul nu ascunde provenienta.
+            a["art_credit"] = lp
         elif config.ARTICLE_IMAGE_FILES and a.get("event_chart") and not a.get("correction"):
             # Imagine DIN DATE (harta epicentrului, graficul meteo): nu e decor derivat din
             # seed, e continut, deci nu se poate desena din `art_style`. Ramane fisier cat
@@ -1473,9 +1653,9 @@ def build(articles: list, mod: dict | None = None) -> None:
            env.get_template("index.html").render(**_base_ctx(
                "/", nav_section="stiri", articles=by_date, hero=hero, by_category=by_category,
                jsonld_nodes=[item_list], newsletter_html=_newsletter_html(), zi=zi,
-               briefing=fresh_articles[:7], editorial_selection=editorial_selection,
-               latest_article=by_date[0].get("published") if by_date else "",
-               latest_article_human=by_date[0].get("published_human", "") if by_date else "",
+               briefing=_briefing_de_azi(by_date)[:7], editorial_selection=editorial_selection,
+               latest_article=(_ultimul_articol(by_date) or {}).get("published", ""),
+               latest_article_human=(_ultimul_articol(by_date) or {}).get("published_human", ""),
                ttl_days=config.ARTICLE_TTL_DAYS,
                judete=[{"code": c, "slug": s, "label": l}
                        for c, s, l in _harta_rute_judetene()])))
@@ -1564,7 +1744,11 @@ def build(articles: list, mod: dict | None = None) -> None:
                        _cat_page_path(cat, page_num),
                        category=cat, articles=page_items, active_cat=cat,
                        pagination=_pagination(cat, page_num, total_pages),
-                       noindex=page_num > 1)))
+                       # Paginile 2+ se indexeaza (index, follow, canonical catre sine): sunt
+                       # hub-urile prin care articolele iesite de pe pagina 1 raman descoperibile.
+                       # Cu `noindex, follow` Google ajunge sa le trateze ca nofollow (decizie
+                       # proprietar 2026-11-12).
+                       noindex=False)))
         if items:
             eticheta = config.CATEGORY_LABELS.get(cat, cat)
             _write(os.path.join(OUT_DIR, cat, "feed.xml"),
@@ -1578,7 +1762,10 @@ def build(articles: list, mod: dict | None = None) -> None:
             arhiva = None if (a.get("photo_path") or a.get("art_path")) \
                 else _foto_arhiva(a, portraits, ents)
             people = []
-            for e in (a.get("entities") or []):
+            # D5: sectiunea „In imagini" e suprimata la subiect greu in sablon;
+            # portretele ei nici nu se copiaza (bijectie portrete vs fisiere).
+            greu_a = ton.subiect_greu_pagina_articol(a)
+            for e in (() if (greu_a or a.get("_anonimizat_privat")) else (a.get("entities") or [])):
                 if arhiva and _norm_name(e) == arhiva["key"]:
                     continue   # e deja fotografia de sus a paginii; o a doua copie e zgomot
                 # „In imagini" arata oamenii din stire, nu omonimii lor: entitatea AI
@@ -1653,6 +1840,8 @@ def build(articles: list, mod: dict | None = None) -> None:
                        f"/{cat}/{a['slug']}/", a=a, active_cat=cat, topics=topics,
                        people=people, arhiva=arhiva, related=related, og_image=og_image,
                        grupuri_comune=grupuri_comune,
+                       intrebari=intrebari.randuri(a, ents, len(by_date), greu_a),
+                       zile_arhiva=config.ARTICLE_TTL_DAYS,
                        jsonld_nodes=[jsonld, breadcrumb_jsonld],
                        jsonld_page={"name": a.get("title", "")})))
 
@@ -1668,7 +1857,7 @@ def build(articles: list, mod: dict | None = None) -> None:
     # Pagina 404 nu e o categorie goala, e capatul unui link mort — si cel mai frecvent motiv
     # NU e o adresa gresita, ci un articol EXPIRAT. `config.ARTICLE_TTL_DAYS` (vezi config), iar
     # `state.expire()` scoate articolul din stare, deci pagina lui nu se mai randeaza:
-    # orice permalink partajat iese din fereastra de ARTICLE_TTL_DAYS (11). Oglinda gh-pages
+    # orice permalink partajat iese din fereastra de ARTICLE_TTL_DAYS (90). Oglinda gh-pages
     # e plasa, nu o a doua arhiva construita aici. (Era o saptamana pana la #197, ridicat
     # la 30 fiindca Google raportase 193 de pagini indexate care dadeau 404, apoi coborat
     # la 12 din cauza plafonului de fisiere.) Masurat pe live 8/8, cu control pozitiv
@@ -1699,6 +1888,7 @@ def build(articles: list, mod: dict | None = None) -> None:
     _render_sub_prag(env)
     _write_sitemap(by_date)
     _write_robots()
+    _write_llms()
     _write_security_txt()
     # dovada de domeniu pentru IndexNow: motorul citeste cheia de la radacina
     _write(os.path.join(OUT_DIR, f"{config.INDEXNOW_KEY}.txt"), config.INDEXNOW_KEY + "\n")
@@ -1725,7 +1915,23 @@ def build(articles: list, mod: dict | None = None) -> None:
     # `harta` e material de lucru (10k perechi url->id), nu diagnostic: nu intra in build.json.
     cautare.pop("harta", None)
     # ULTIMUL: numara ce s-a scris efectiv, deci trebuie sa vina dupa toate scrierile.
-    _write_build_metadata(len(by_date), cautare, latest_article=by_date[0].get("published") if by_date else None)
+    _write_build_metadata(len(by_date), cautare,
+                          latest_article=(_ultimul_articol(by_date) or {}).get("published"))
+
+
+def _ultimul_articol(by_date: list) -> dict | None:
+    """Cel mai nou articol care nu e datat in viitor (`fetch._clamp_future` lasa o marja de 48 h)."""
+    acum = datetime.now(timezone.utc)
+    for a in by_date:
+        try:
+            moment = datetime.fromisoformat((a.get("published") or "").replace("Z", "+00:00"))
+        except (ValueError, TypeError):
+            continue
+        if moment.tzinfo is None:
+            moment = moment.replace(tzinfo=timezone.utc)
+        if moment <= acum:
+            return a
+    return None
 
 
 def _write_build_metadata(article_count: int, cautare: dict | None = None,
@@ -1776,28 +1982,41 @@ def _write_build_metadata(article_count: int, cautare: dict | None = None,
     # Cheile JSON raman stabile pentru ca probele externe sa nu depinda de ordinea dict-ului Python.
     _write(os.path.join(OUT_DIR, "build.json"), json.dumps(payload, ensure_ascii=False, sort_keys=True) + "\n")
 
-    if file_count > config.OUTPUT_FILE_CEILING:
+    from . import shard
+    live_shards = shard.live_plan()
+    if live_shards:
+        pe_ciob: dict[str, int] = {}
+        for root_dir, _, fs in os.walk(OUT_DIR):
+            for fn in fs:
+                rel = os.path.relpath(os.path.join(root_dir, fn), OUT_DIR).replace(os.sep, "/")
+                c = shard.assign(rel, live_shards)
+                pe_ciob[c] = pe_ciob.get(c, 0) + 1
+        checked_count = max(pe_ciob.values()) if pe_ciob else file_count
+    else:
+        checked_count = file_count
+
+    if checked_count > config.OUTPUT_FILE_CEILING:
         # Zgomotos, nu doar logat. Un `logging.error` lasa randarea sa iasa cu cod 0: jobul de
         # continut ramane verde, Cloudflare refuza deploy-ul supradimensionat fara sa raporteze
         # inapoi, si esecul reapare abia in `release-probe`, 25 de minute mai tarziu. Acela e
         # incidentul din 2026-08-21, si un rand de log in plus nu l-ar fi oprit. Exceptia se
         # ridica DUPA scrierea lui build.json, ca diagnosticul sa supravietuiasca esecului.
         raise RuntimeError(
-            f"output/ are {file_count} fisiere, peste plafonul gazdei "
+            f"output/ are {checked_count} fisiere pe un Worker (total {file_count}), peste plafonul gazdei "
             f"({config.OUTPUT_FILE_CEILING}): Cloudflare ar refuza deploy-ul TACUT. "
             f"Remasoara cu tools/count_output.py si corecteaza OUTPUT_NON_ARTICLE_RESERVE, "
             f"sau coboara ARTICLE_TTL_DAYS.")
-    if file_count > config.OUTPUT_FILE_BUDGET:
+    if checked_count > config.OUTPUT_FILE_BUDGET:
         # Intre buget si plafon: inca se deployeaza, dar rezerva a derivat. Avertisment, nu
         # moarte -- o marja stramta nu trebuie sa doboare publicarea cand deploy-ul ar trece.
-        logging.error("!! output-ul are %d fisiere, peste bugetul de %d (plafon %d). Rezerva "
+        logging.error("!! output-ul are %d fisiere pe cel mai mare Worker (total %d), peste bugetul de %d (plafon %d). Rezerva "
                       "pentru fisierele din afara articolelor (%d) e prea mica -- remasoara cu "
                       "tools/count_output.py si corecteaza OUTPUT_NON_ARTICLE_RESERVE.",
-                      file_count, config.OUTPUT_FILE_BUDGET, config.OUTPUT_FILE_CEILING,
+                      checked_count, file_count, config.OUTPUT_FILE_BUDGET, config.OUTPUT_FILE_CEILING,
                       config.OUTPUT_NON_ARTICLE_RESERVE)
     else:
-        print(f">> output: {file_count} fisiere "
-              f"(buget {config.OUTPUT_FILE_BUDGET}, marja {config.OUTPUT_FILE_BUDGET - file_count})")
+        print(f">> output: {file_count} fisiere total, max/Worker {checked_count} "
+              f"(buget {config.OUTPUT_FILE_BUDGET}, marja {config.OUTPUT_FILE_BUDGET - checked_count})")
 
 
 def _fraza_in_text(fraza: str, text: str) -> bool:
@@ -1921,7 +2140,10 @@ def _ataseaza_legaturi(articole: list) -> None:
     for a in articole:
         if not isinstance(a, dict):
             continue
-        a["judet"] = a.get("editorial_county") or geo.judet_sursa(a.get("source")) or ""
+        # Pastila Context arata judetul EVENIMENTULUI, nu al sursei: pentru o
+        # stire internationala reluata de presa locala, judetul sursei (ex. Dolj
+        # pentru o explozie in Serbia) e o eticheta falsa de loc.
+        a["judet"] = a.get("editorial_county") or ""
         a["ghid"] = _ghid_pentru(a, index)
         # Source headlines may repeat the very statement that was corrected.
         a["timeline"] = None if a.get("correction") or a.get("moderation_note") else _timeline(a)
@@ -1938,7 +2160,9 @@ def _nr_surse(articol: dict) -> int:
 
 
 def _briefing_de_azi(articole: list) -> list:
-    """Titlurile zilei, în ora Bucureștiului. Fără text nou: doar ce e deja publicat."""
+    """Titlurile zilei, în ora Bucureștiului, în ordinea acoperirii (`select.dupa_acoperire`).
+
+    Fără text nou: doar ce e deja publicat."""
     try:
         from zoneinfo import ZoneInfo
         tz = ZoneInfo("Europe/Bucharest")
@@ -1957,27 +2181,31 @@ def _briefing_de_azi(articole: list) -> list:
         if moment.astimezone(tz).date().isoformat() != azi:
             continue
         alese.append(a)
-        if len(alese) >= 40:
-            break
-    return alese
+    return dupa_acoperire(alese, arhiva=articole)
+
+
+AZI_MAX = 40
 
 
 def _render_azi(env: Environment, articole: list) -> None:
     """Pagina /azi/: briefingul promis, fără cont Brevo și fără un rezumat inventat."""
     items = []
-    for a in _briefing_de_azi(articole):
-        if not a.get("slug") or not a.get("category"):
-            continue
+    toate = [a for a in _briefing_de_azi(articole) if a.get("slug") and a.get("category")]
+    for a in toate[:AZI_MAX]:
         items.append({
             "title": a.get("display_title") or a.get("title") or "",
             "category": a.get("category"),
             "slug": a.get("slug"),
             "n_surse": _nr_surse(a),
+            "surse": ([s.get("name") for s in (a.get("sources") or [])
+                       if isinstance(s, dict) and s.get("name")][:2]
+                      if a.get("model") == "C" and a.get("sources")
+                      else ([a.get("source_name")] if a.get("source_name") else [])),
             "published": a.get("published") or "",
         })
     _write(os.path.join(OUT_DIR, "azi", "index.html"),
            env.get_template("azi.html").render(**_base_ctx(
-               "/azi/", nav_section="stiri", items=items,
+               "/azi/", nav_section="stiri", items=items, total=len(toate),
                jsonld_page={"name": "Ce s-a întâmplat azi"})))
 
 
@@ -2101,7 +2329,8 @@ def _render_md_dir(env: Environment, src_dir: str, url_prefix: str,
         out = os.path.join(OUT_DIR, *url_prefix.strip("/").split("/"), name, "index.html") \
             if url_prefix.strip("/") else os.path.join(OUT_DIR, name, "index.html")
         _write(out, tpl.render(**_base_ctx(f"{url_prefix}/{name}/".replace("//", "/"),
-                                           page_title=title, body_html=html, page_heading=title)))
+                                           page_title=title, body_html=html, page_heading=title,
+                                           is_ranit=(url_prefix == "/legal" and name == "ranit"))))
 
 
 def _render_sections(env: Environment) -> None:
@@ -2528,6 +2757,20 @@ def _write_search(env: Environment, articles: list) -> None:
                search_days=config.ARTICLE_TTL_DAYS)))
 
 
+# Mapa de rezultate, impartita pe felii: la 34.883 de stiri, fisierul unic avea 2,3 MB
+# comprimat si 7,5 MB de citit pe telefon la prima cautare (masurat 2026-12-23), desi se afiseaza
+# 50 de titluri o data. O felie are ~5 KB. Numarul e contract cu `FELII` din static/search.js.
+CAUTARE_FELII = 512
+
+
+def _felie_cautare(id_pagina: str) -> int:
+    """Felia unui id Pagefind; aceeasi socoteala ca `numarFelie` din static/search.js."""
+    h = 0
+    for c in id_pagina:
+        h = (h * 31 + ord(c)) % CAUTARE_FELII
+    return h
+
+
 def _write_search_index(articles: list, harta: dict | None = None) -> int:
     """Mapa de rezultate a cautarii: `search-index.json`.
 
@@ -2552,10 +2795,15 @@ def _write_search_index(articles: list, harta: dict | None = None) -> int:
     le poate folosi in cautarea simplificata — care e exact drumul de cadere cand lipseste
     `_pagefind/`. Ordinea campurilor e contract cu `static/search.js`; se schimba impreuna
     cu `v`.
+
+    Fisierul intreg ramane doar pentru cautarea simplificata. Drumul obisnuit citeste
+    `search-map/<felie>.json`: {"ro_1a2b3c4": [u, t, c, d, f], ...}, numai feliile titlurilor
+    care se afiseaza.
     """
     import json as _json
     harta = harta or {}
     intrari = []
+    felii: list[dict] = [{} for _ in range(CAUTARE_FELII)] if harta else []
     indexate = 0
     for a in articles:
         cale = f"/{a['category']}/{a['slug']}/"
@@ -2565,6 +2813,11 @@ def _write_search_index(articles: list, harta: dict | None = None) -> int:
         intrari.append([cale, a.get("display_title") or a.get("title", ""),
                         a.get("category", ""), a.get("published_human", ""),
                         a.get("tip_anunt", ""), id_pagina])
+        if id_pagina:
+            felii[_felie_cautare(id_pagina)][id_pagina] = intrari[-1][:5]
+    for numar, felie in enumerate(felii):
+        _write(os.path.join(OUT_DIR, "search-map", f"{numar}.json"),
+               _json.dumps(felie, ensure_ascii=False, separators=(",", ":")))
     _write(os.path.join(OUT_DIR, "search-index.json"),
            _json.dumps({"v": 2, "a": intrari}, ensure_ascii=False, separators=(",", ":")))
     return indexate
@@ -2574,6 +2827,86 @@ def _write_robots() -> None:
     """Anunta DOAR sitemap-urile scrise de rularea curenta (`_SITEMAPS_WRITTEN`)."""
     lines = "".join(f"Sitemap: {config.SITE['url']}/{name}\n" for name in _SITEMAPS_WRITTEN)
     _write(os.path.join(OUT_DIR, "robots.txt"), f"User-agent: *\nAllow: /\n{lines}")
+
+
+def _write_llms() -> None:
+    """/llms.txt — site-ul explicat motoarelor de limbaj, după https://llmstxt.org.
+
+    De ce există. Promisiunea produsului e deja „aceleași date pentru oameni și pentru
+    roboți”: HTML randat pe server, JSON-LD `@graph`, feeduri, sitemap-uri. `llms.txt` e
+    ultimul pas al aceleiași idei — o singură pagină de index, în formatul pe care un agent
+    îl citește fără să ghicească structura. Cerut în auditul de SEO de pe 7 nov 2026 (pct. 7),
+    cu atât mai mult cu cât există o rubrică `/ai/`.
+
+    Ce NU face. Nu promite că vreun crawler anume îl consumă: la preluarea ideii
+    (`specs/recon-github-stiri-2026-08-05.md` §23) rezerva era consemnată pe față —
+    beneficiul e speculativ, costul e mic. Asta e tot ce se poate declara despre el, și
+    singurul motiv pentru care se scrie.
+
+    Forma e fixă: `# titlu`, `> rezumat`, paragraf de detaliu, apoi secțiuni `## nume` cu
+    linii `- [etichetă](url): descriere`. Toate datele vin din `config`, deci în fișier nu
+    intră nimic venit din afară.
+    """
+    u = config.SITE["url"]
+    etichete = {cat: config.CATEGORY_LABELS.get(cat, cat.capitalize())
+                for cat in config.CATEGORIES}
+
+    def sectiune(titlu, linii):
+        return f"## {titlu}\n" + "\n".join(linii)
+
+    categorii = [f"- [{etichete[cat]}]({u}/{cat}/): știri din categoria {etichete[cat]}, "
+                 f"titlu, rezumat și lista publicațiilor care au relatat subiectul."
+                 for cat in config.CATEGORIES]
+    utilitare = [
+        f"- [Ce s-a întâmplat azi]({u}/azi/): listă cronologică pe ziua curentă, doar titluri "
+        f"și numărul de surse.",
+        f"- [Harta știrilor]({u}/harta/): distribuția pe județe a știrilor locale, pe zile.",
+        f"- [Ghiduri]({u}/ghiduri/): pagini evergreen despre drepturi și termene (pensii, "
+        f"alocații, buletin, ANAF).",
+        f"- [Calendar]({u}/calendar/): termene publice care urmează.",
+        f"- [Surse monitorizate]({u}/surse/): catalogul feedurilor din care se citește, cu "
+        f"originea fiecărei știri.",
+        f"- [Ce nu a trecut filtrul]({u}/sub-prag/): itemele respinse de garda de calitate, "
+        f"cu motivul.",
+        f"- [Căutare]({u}/cauta/): indexul intern pe tot corpusul aflat în fereastră.",
+    ]
+    # exact ce a emis rularea asta, nu o listă presupusă — același motiv pentru care
+    # `robots.txt` citește `_SITEMAPS_WRITTEN`.
+    descoperire = [f"- [Flux principal RSS]({u}/feed.xml)",
+                   f"- [Fluxul corecțiilor RSS]({u}/corectii/feed.xml)"]
+    descoperire += [f"- [{nume}]({u}/{nume})" for nume in _SITEMAPS_WRITTEN]
+    descoperire.append(f"- [robots.txt]({u}/robots.txt)")
+    transparenta = [
+        f"- [Principii editoriale]({u}/principii/)",
+        f"- [Cum se face o sinteză]({u}/legal/method/)",
+        f"- [Corecții publice]({u}/legal/corrections/)",
+        f"- [Politica de retragere]({u}/legal/takedown/)",
+        f"- [Contact]({u}/legal/contact/)",
+    ]
+    detaliu = (
+        f"{config.SITE['name']} urmărește {len(config.SOURCES)} de feeduri publice — naționale, "
+        "județene și ale unor instituții locale — și publică pentru fiecare eveniment o singură "
+        "pagină: titlu, rezumat, lista publicațiilor care l-au relatat și link spre textul "
+        "original. Construcția e automată și deterministă: sintezele multi-sursă sunt generate "
+        "cu un model AI, marcate „generat automat” pe pagină, trec printr-o gardă de calitate "
+        "(titluri trunchiate, dubluri, știri fără substanță, spam) și pot fi retrase public, cu "
+        f"motivul consemnat. O știre rămâne în fereastră {config.ARTICLE_TTL_DAYS} zile, apoi "
+        "iese din index; linkurile către sursele originale rămân valabile."
+    )
+    text = (
+        f"# {config.SITE['name']}\n\n"
+        f"> {config.SITE['tagline']}. Agregator românesc de știri: surse publice citite, "
+        "deduplicate și rezumate, cu publicația originală vizibilă la fiecare subiect.\n\n"
+        f"{detaliu}\n\n"
+        "Textele aparțin publicațiilor citate. Citează IZZ.ro ca agregator, nu ca autor "
+        "original, și preia linkul sursei alăturate pentru fiecare faptă.\n\n"
+        + "\n\n".join((sectiune("Secțiuni", categorii),
+                       sectiune("Utilitare", utilitare),
+                       sectiune("Feeds și descoperire", descoperire),
+                       sectiune("Transparență", transparenta)))
+        + "\n"
+    )
+    _write(os.path.join(OUT_DIR, "llms.txt"), text)
 
 
 def _write_security_txt() -> None:
@@ -2650,6 +2983,24 @@ def _write_headers() -> None:
            "worker-src 'self' blob:; "
            "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; "
            "upgrade-insecure-requests")
+    # Pagina „M-a ranit" (/legal/ranit/) e SINGURA care incarca cod de la o gazda externa:
+    # widgetul Cloudflare Turnstile (anti-roboti, nu masurare). Regula `/*` de mai jos se
+    # APLICA SI AICI, iar antetele cu acelasi nume se UNESC (vezi `! Cache-Control` mai jos):
+    # fara `! Content-Security-Policy`, browserul ar aplica ambele politici si ar bloca
+    # Turnstile. Gazda se adauga doar pe aceasta cale, nu in CSP-ul global.
+    gazda_turnstile = "https://challenges.cloudflare.com"
+    csp_ranit = (csp
+                 .replace("script-src 'self'", f"script-src 'self' {gazda_turnstile}", 1)
+                 .replace("connect-src 'self'", f"connect-src 'self' {gazda_turnstile}", 1)
+                 .replace("worker-src", f"frame-src {gazda_turnstile}; worker-src", 1))
+    for _dir in ("script-src", "connect-src", "frame-src"):
+        _val = csp_ranit.split(f"{_dir} ", 1)[1].split(";", 1)[0]
+        assert gazda_turnstile in _val, f"csp_ranit lipseste {gazda_turnstile} in {_dir}"
+    # /cauta/ ruleaza Pagefind: compilarea modulului WASM cere 'wasm-unsafe-eval'
+    # in script-src, altfel cautarea cade tacut pe modul simplificat (doar titluri).
+    # Exceptia sta doar pe calea /cauta/ si pe scriptul workerului Pagefind (mai jos).
+    csp_cauta = csp.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", 1)
+    assert "'wasm-unsafe-eval'" in csp_cauta.split("script-src ", 1)[1].split(";", 1)[0]
     _write(os.path.join(OUT_DIR, "_headers"),
            "/*\n"
            f"  Content-Security-Policy: {csp}\n"
@@ -2658,7 +3009,13 @@ def _write_headers() -> None:
            "  X-Frame-Options: DENY\n"
            "  Referrer-Policy: strict-origin-when-cross-origin\n"
            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()\n"
+           "/legal/ranit/*\n  ! Content-Security-Policy\n"
+           f"  Content-Security-Policy: {csp_ranit}\n"
+           "/cauta/*\n  ! Content-Security-Policy\n"
+           f"  Content-Security-Policy: {csp_cauta}\n"
            "/static/*\n  Cache-Control: public, max-age=2592000, immutable\n"
+           # Fara versiune in adresa, deci fara `immutable` (vezi `_write_static_arhiva`).
+           "/static/arhiva.*\n  ! Cache-Control\n  Cache-Control: public, max-age=86400\n"
            # Service workerul e singurul fisier pe care browserul il reciteste SINGUR, la
            # fiecare navigare, ca sa vada daca s-a schimbat. Servit cu cache lung, un SW
            # reparat nu ar ajunge la nimeni zile intregi; cu `max-age=0` ajunge la prima
@@ -2689,12 +3046,21 @@ def _write_headers() -> None:
            "  Cache-Control: public, max-age=0, must-revalidate\n"
            "/_pagefind/pagefind.js\n  ! Cache-Control\n"
            "  Cache-Control: public, max-age=0, must-revalidate\n"
+           # Pagefind compileaza WASM-ul intr-un Web Worker, iar un worker NU mosteneste CSP-ul
+           # paginii: il ia din antetele propriului script. Cu exceptia doar pe /cauta/*,
+           # fiecare cautare cadea cu CompileError (masurat live 2026-12-23).
+           "/_pagefind/pagefind-worker.js\n  ! Content-Security-Policy\n"
+           f"  Content-Security-Policy: {csp_cauta}\n"
            "/search-index.json\n  ! Cache-Control\n"
            "  Cache-Control: public, max-age=0, must-revalidate\n"
+           # Id-ul Pagefind e amprenta paginii: o felie de la publicarea dinainte nu cunoaste
+           # paginile noi, deci se revalideaza (304 cand nu s-a schimbat). Literele tastate la
+           # rand n-o mai cer oricum: scriptul o tine in memorie.
+           "/search-map/*\n  Cache-Control: public, max-age=0, must-revalidate\n"
            "/favicon.svg\n  Cache-Control: public, max-age=2592000\n"
-           "/*.jpg\n  Cache-Control: public, max-age=86400\n"
-           "/*.png\n  Cache-Control: public, max-age=86400\n"
-           "/*.webp\n  Cache-Control: public, max-age=86400\n"
+           "/*.jpg\n  Cache-Control: public, max-age=2592000\n"
+           "/*.png\n  Cache-Control: public, max-age=2592000\n"
+           "/*.webp\n  Cache-Control: public, max-age=2592000\n"
            "/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"
            "/*/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"
            "/*/*/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"
@@ -2820,7 +3186,7 @@ def _feed_xml(articles: list, title: str, link: str, description: str,
             f"      <guid>{xml_escape(alink)}</guid>\n"
             + (f"      <pubDate>{xml_escape(pub)}</pubDate>\n" if pub else "")
             + extra
-            + f"      <description>{xml_escape(body or '')}</description>\n"
+            + f"      <description>{xml_escape(('Rezumat generat automat de IZZ.ro. ' if a.get('model') in ('B', 'C') else '') + (body or ''))}</description>\n"
             "    </item>")
     # `atom:link rel="self"` = adresa canonica a FEEDULUI (nu a paginii din `<link>`). O cer
     # validatoarele RSS si o folosesc agregatoarele ca sa recunoasca acelasi flux mutat sau

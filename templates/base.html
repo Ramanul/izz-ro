@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="izz-editorial-version" content="{{ editorial_version | default('original') }}">
+  {# `pagina_usoara` = pagina de articol scrisa pentru oglinda (config.ARTICLE_LIGHT_PAGES, pusa de
+     article.html). Ramane acolo si dupa ce articolul expira, deci duce doar ce citeste omul:
+     fara meniu lung, JSON-LD, scripturi, data zilei sau `?v=`. Ultimele doua ar rescrie toate
+     cele ~45.000 de pagini la fiecare publicare, desi stirea e aceeasi. #}
+  {% if not pagina_usoara %}<meta name="izz-editorial-version" content="{{ editorial_version | default('original') }}">{% endif %}
   <title>{% block title %}{{ site.name }}{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.tagline }}{% endblock %}">
   {# Discover nu ia in considerare paginile fara max-image-preview:large — imaginea din feed
@@ -18,9 +22,15 @@
   <meta property="og:title" content="{{ self.title() }}">
   <meta property="og:description" content="{{ self.description() }}">
   {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+  <meta property="og:image" content="{{ og_image or (site.url ~ '/static/og-image.png') }}">
+  {% if pagina_usoara %}
+  <link rel="icon" type="image/svg+xml" href="{{ base }}/static/favicon.svg">
+  <link rel="stylesheet" href="{{ base }}/static/arhiva.css">
+  <script src="{{ base }}/static/arhiva.js"></script>
+  {% block head_extra_usoara %}{% endblock %}
+  {% else %}
   <meta property="og:locale" content="ro_RO">
   {% if canonical %}<link rel="alternate" hreflang="ro" href="{{ canonical }}">{% endif %}
-  <meta property="og:image" content="{{ og_image or (site.url ~ '/static/og-image.png') }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -65,9 +75,12 @@
      push.js asteapta inregistrarea prin `serviceWorker.ready`. #}
   <script defer src="{{ base }}/static/pwa.js?v={{ asset_ver['pwa.js'] }}"></script>
   <script defer src="{{ base }}/static/editorial-updates.js?v={{ asset_ver['editorial-updates.js'] }}"></script>
+  <script defer src="{{ base }}/static/copiaza-adresa.js?v={{ asset_ver['copiaza-adresa.js'] }}"></script>
   <script defer src="{{ base }}/static/push.js?v={{ asset_ver['push.js'] }}"></script>
+  {% endif %}
 </head>
 <body{% block body_attrs %}{% endblock %}>
+  <a class="skip-link" href="#continut">Sari la conținut</a>
   <div class="site-header-group">
   <header class="site-header">
     <a class="brand" href="{{ base }}/">
@@ -76,13 +89,18 @@
       <span class="logo">IZZ<b>.</b>ro</span>
       <span class="brand-descriptor">{{ site.descriptor }} &middot; {{ site.tagline }}</span>
     </a>
+    {% if pagina_usoara %}
+    <nav class="nav" aria-label="Secțiuni principale"><a href="{{ base }}/">Știri</a><a href="{{ base }}/sectiuni/">Secțiuni</a><a href="{{ base }}/cauta/">Caută</a></nav>
+  </header>
+  </div>
+    {% else %}
     <nav class="nav" aria-label="Secțiuni principale">
       <a href="{{ base }}/"{% if nav_section == 'stiri' %} class="active" aria-current="page"{% endif %}>Știri</a>
       <a href="{{ base }}/harta/"{% if nav_section == 'harta' %} class="active" aria-current="page"{% endif %}>Harta știrilor</a>
       <a href="{{ base }}/ghiduri/"{% if nav_section == 'ghiduri' %} class="active" aria-current="page"{% endif %}>Ai nevoie să știi</a>
       <a href="{{ base }}/calendar/"{% if nav_section == 'calendar' %} class="active" aria-current="page"{% endif %}>Ce urmează</a>
       <a href="{{ base }}/instrumente/"{% if nav_section == 'instrumente' %} class="active" aria-current="page"{% endif %}>Instrumente</a>
-      <a href="{{ base }}/cauta/">caută</a>
+      <a href="{{ base }}/cauta/">Caută</a>
       <button class="theme-toggle" type="button" aria-label="Comută tema"></button>
     </nav>
   </header>
@@ -113,22 +131,24 @@
     {#- Contorul de subtracție (E3): relatările citate de surse -> subiectele publicate după
         unirea relatărilor despre același eveniment. Arată ce a eliminat sistemul, nu doar ce a
         adunat. Fără `relatari` (context vechi), rămâne forma veche. -#}
-    {% if zi %}<span class="day-numbers">{% if zi.relatari and zi.relatari > zi.stiri %}<b>{{ zi.relatari }}</b> articole → {% endif %}<b>{{ zi.stiri }}</b> {{ 'subiecte' if zi.relatari and zi.relatari > zi.stiri else 'știri' }} · <b>{{ zi.surse }}</b> surse · <b>{{ zi.judete }}</b> județe în ultimele 24 de ore</span>{% endif %}
+    {% if zi %}<span class="day-numbers">{% if zi.relatari and zi.relatari > zi.stiri %}<b>{{ zi.relatari }}</b> {{ zi.relatari | de_ro }}articole → {% endif %}<b>{{ zi.stiri }}</b> {{ zi.stiri | de_ro }}{{ 'subiecte' if zi.relatari and zi.relatari > zi.stiri else 'știri' }} · <b>{{ zi.surse }}</b> {{ zi.surse | de_ro }}surse · <b>{{ zi.judete }}</b> {{ zi.judete | de_ro }}județe în ultimele 24 de ore</span>{% endif %}
   </p>
+  {% endif %}
 
-  <main>
-    <aside id="editorial-copy-status" class="notice" role="status" hidden></aside>
+  <main id="continut">
+    {% if not pagina_usoara %}<div id="editorial-copy-status" class="notice" role="status" hidden></div>{% endif %}
     {% block content %}{% endblock %}
   </main>
 
+  {% if pagina_usoara %}
+  <footer class="site-footer site-footer--usor"><div class="foot-base"><span>IZZ.ro</span> <a href="{{ base }}/despre/">Despre</a> <a href="{{ base }}/legal/contact/">Contact</a> <a href="{{ base }}/legal/corrections/">Corecții</a> <a href="{{ base }}/legal/takedown/">Drepturi de autor</a> <a href="{{ base }}/legal/privacy/">Confidențialitate</a></div></footer>
+  {% else %}
   <footer class="site-footer">
     <div class="site-footer-in">
       <div class="foot-brand">
         <span class="foot-logo">IZZ<b>.</b>ro</span>
         <p class="foot-tagline">{{ site.descriptor }} &middot; {{ site.tagline }}</p>
-        <p class="foot-note">Fără reclame, fără urmărire, fără paywall. Fiecare sinteză își arată
-          sursele, iar corecțiile rămân publice.</p>
-        <p class="foot-note">Operat independent de <a href="{{ base }}/despre/">Alexandru Nicolae Stanciu</a>, persoană fizică din România. <a href="https://github.com/Ramanul/izz-ro" target="_blank" rel="noopener noreferrer">Cod public</a>.</p>
+        <p class="foot-note">Răspunde editorial: <strong>Redacția IZZ.ro</strong> (<a href="{{ base }}/despre/">cine operează site-ul</a>).</p>
       </div>
       <nav class="foot-col" aria-label="Despre IZZ">
         <p class="foot-h">Despre</p>
@@ -149,6 +169,8 @@
         <p class="foot-h">Transparență</p>
         <a href="{{ base }}/legal/method/">Cum devin ideile funcții</a>
         <a href="{{ base }}/legal/corrections/">Corecții</a>
+        <a href="mailto:contact@izz.ro?subject=Raport%20eroare%20IZZ.ro&amp;body=Pagina%3A%20%0A%0ACe%20trebuie%20corectat%3A%0A%0ASursa%20sau%20contextul%20relevant%3A">Raportează o eroare</a>
+        <a href="{{ base }}/legal/ranit/">M-a rănit</a>
         <a href="{{ base }}/legal/security/">Securitate</a>
         <a href="{{ base }}/legal/accessibility/">Accesibilitate</a>
       </nav>
@@ -164,6 +186,11 @@
         <button type="button" data-text="mare">Text mare</button>
         <button type="button" data-text="spatiu">Spațiere</button>
         <button type="button" data-text="print">Tipărește</button>
+        {#- Instalarea stă aici, printre uneltele pe care cititorul le cere, nu plutind peste
+            text: serviciu la chemare, nu prin împingere (plan-paradigma-izz.md P4; proprietar,
+            8.11.2026). Apare doar când browserul poate instala; la coada documentului nu
+            mută nimic din ce e deja pictat (CLS). -#}
+        <span class="izz-install" id="izz-install" hidden><button type="button" id="izz-install-btn" title="Adaugă IZZ.ro pe ecranul de pornire, ca să-l citești și fără net">Instalează aplicația</button></span>
       </div>
     </div>
     {# Alertele stau ULTIMUL element din footer, dintr-un motiv masurabil: blocul apare si
@@ -173,19 +200,14 @@
     <div class="izz-alerte" id="izz-alerte" hidden>
       <button class="izz-alerte-btn" id="izz-alerte-btn" type="button" aria-expanded="false" aria-controls="izz-alerte-panou">Alerte de ultimă oră</button>
       <div class="izz-alerte-panou" id="izz-alerte-panou" hidden>
-        <p class="izz-alerte-text">Maximum <b>o alertă pe zi</b>, numai pentru știri de ultimă oră, scrise faptic. Fără îndemnuri, fără reclame, fără urmărire. Poți dezactiva oricând, din același loc.</p>
+        <p class="izz-alerte-text">Maximum <b>o alertă pe zi</b>, numai pentru știri de ultimă oră, scrise faptic. Poți dezactiva oricând, din același loc.</p>
         <button class="izz-alerte-actiune" id="izz-alerte-porneste" type="button">Activează alertele</button>
         <button class="izz-alerte-actiune" id="izz-alerte-opreste" type="button" hidden>Dezactivează alertele</button>
         <p class="izz-alerte-stare" id="izz-alerte-stare" role="status"></p>
       </div>
     </div>
   </footer>
-  {# Butonul de instalare e `position: fixed` (vezi comentariul din static/pwa.js): scos din
-     flux, deci nu poate impinge <main> in jos cand apare. #}
-  <div class="izz-install" id="izz-install" hidden>
-    <button class="izz-install-btn" id="izz-install-btn" type="button" title="Adaugă IZZ.ro pe ecranul de pornire, ca să-l citești și fără net">Instalează aplicația</button>
-    <button class="izz-install-inchide" id="izz-install-inchide" type="button" aria-label="Nu acum" title="Nu acum">×</button>
-  </div>
   <button class="back-to-top" type="button" title="Sus" aria-label="Înapoi sus">↑</button>
+  {% endif %}
 </body>
 </html>

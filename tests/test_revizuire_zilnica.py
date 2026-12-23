@@ -100,6 +100,113 @@ def test_argumentul_gol_cade_pe_ziua_implicita(monkeypatch, capsys):
     assert "Revizuire 20" in capsys.readouterr().out
 
 
+# --- mostre dupa risc (Frana, randul 19) ---------------------------------------------
+
+def _m(sursa, titlu, model="B", slug=None, zi="2026-08-04", rubrica="local"):
+    a = _a(sursa, zi, model=model, titlu=titlu)
+    a.update(category=rubrica, slug=slug or f"art-{sursa}", url=f"https://{sursa}.ro/{slug or 'x'}")
+    return a
+
+
+@pytest.mark.parametrize("titlu", [
+    "Primarul comunei a fost arestat preventiv pentru mita",
+    "Fost director, in arest preventiv",
+    "Procurorii DNA au descins la primarie",
+    "Ancheta de coruptie la spital",
+    "Doua fraude cu fonduri europene",
+    "A fost pusa in miscare urmarirea penala",
+    "Dosarul penal al fostului ministru",
+    "Parchetul a deschis o ancheta",
+    "Retea de trafic de droguri destructurata",
+    "Doi barbati au fost retinuti",
+])
+def test_procedura_penala_in_titlu_e_mostra(titlu):
+    assert [m for m, _ in rz.mostre_dupa_risc([_m("s", titlu)], "2026-08-04")] == ["penal in titlu"]
+
+
+def test_doamna_prescurtat_NU_e_dna():
+    """Dupa normalizare „Dna Popescu" (doamna) arata ca „dna": DNA se cauta cu majuscule."""
+    assert rz.mostre_dupa_risc([_m("s", "Dna Popescu a deschis expozitia")], "2026-08-04") == []
+
+
+def test_un_subiect_greu_in_titlu_e_mostra():
+    arts = [_m("s", "Doi oameni au murit intr-un accident pe DN1")]
+    assert [m for m, _ in rz.mostre_dupa_risc(arts, "2026-08-04")] == ["subiect greu"]
+
+
+@pytest.mark.parametrize("titlu", [
+    "Consiliul local a aprobat bugetul",
+    "Accident pe DN1, fara victime",
+])
+def test_un_titlu_obisnuit_NU_e_mostra(titlu):
+    """Negativul: mostrele sunt putine doar daca bazinul e ingust."""
+    assert rz.mostre_dupa_risc([_m("s", titlu)], "2026-08-04") == []
+
+
+def test_cel_mult_trei_mostre_sinteza_C_si_sursa_noua_intai():
+    zi_trecuta = [_m(f"v{i}", "Consiliul a aprobat bugetul", zi="2026-08-03") for i in range(4)]
+    azi = [_m(f"v{i}", f"Fost primar condamnat pentru frauda {i}", slug=f"b{i}") for i in range(4)]
+    azi += [_m("noua", "Fost primar condamnat pentru frauda n", slug="nou"),
+            _m("v0", "Fost primar condamnat pentru frauda c", model="C", slug="sinteza")]
+    mostre = rz.mostre_dupa_risc(zi_trecuta + azi, "2026-08-04")
+    assert len(mostre) == 3
+    assert [a["slug"] for _, a in mostre[:2]] == ["sinteza", "nou"]
+
+
+def test_ordinea_mostrelor_nu_depinde_de_ordinea_articolelor():
+    arts = [_m(f"s{i}", f"Fost primar condamnat pentru frauda {i}", slug=f"a{i}") for i in range(6)]
+    unu = [a["slug"] for _, a in rz.mostre_dupa_risc(arts, "2026-08-04")]
+    doi = [a["slug"] for _, a in rz.mostre_dupa_risc(list(reversed(arts)), "2026-08-04")]
+    assert unu == doi
+
+
+def test_un_articol_fara_pagina_nu_e_mostra():
+    """Fara slug sau rubrica n-ai ce deschide: un link mort e mai rau decat niciun link."""
+    a = _m("s", "Primarul a fost arestat pentru mita")
+    a.pop("slug")
+    assert rz.mostre_dupa_risc([a], "2026-08-04") == []
+
+
+def test_mostrele_au_link_izz_si_nu_cer_actiune():
+    arts = [_m("s", "Primarul a fost arestat pentru mita", model="C", slug="primar-arestat")]
+    text = rz.rezumat(arts, "2026-08-04")
+    assert "de citit, nu de actionat" in text
+    assert "(https://izz.ro/local/primar-arestat/)" in text
+    assert "penal in titlu, sinteza C" in text
+
+
+def test_o_zi_doar_cu_mostre_nu_se_contrazice():
+    """5/5 consultati: „Nicio exceptie" sub mostre parea ca le anuleaza."""
+    arts = [_m("s", "Primarul a fost arestat pentru mita", zi=z) for z in
+            ("2026-08-01", "2026-08-02", "2026-08-03", "2026-08-04")]
+    text = rz.rezumat(arts, "2026-08-04")
+    assert "Mostrele de mai sus sunt doar de citit" in text and "Nimic de facut" not in text
+    assert len(text.splitlines()) <= 6 + 2 + rz.MOSTRE, text
+
+
+def test_detectorul_lipsa_nu_se_ascunde_sub_nimic_de_facut(monkeypatch):
+    monkeypatch.setattr(rz, "_ton", lambda: None)
+    assert rz.mostre_dupa_risc([_m("s", "Primarul a fost arestat")], "2026-08-04") is None
+    assert "n-au rulat" in rz.rezumat([_m("s", "Primarul a fost arestat")], "2026-08-04")
+
+
+def test_titlul_extern_nu_face_mentiuni_in_issue():
+    arts = [_m("s", "Arestat @cineva in #617 cu `cod` si [link](x) <details>")]
+    text = rz.rezumat(arts, "2026-08-04")
+    assert "@cineva" not in text and "#617" not in text
+    assert "`cod`" not in text and "[link]" not in text and "<details>" not in text
+
+
+def test_cheia_de_ordine_e_totala_si_fara_url():
+    """Fara URL, ordinea vine din pagina (rubrica/slug), nu din ordinea intrarii."""
+    arts = [_m(f"s{i}", "Fost primar condamnat", slug=f"p{i}") for i in range(5)]
+    for a in arts:
+        a.pop("url")
+    unu = [a["slug"] for _, a in rz.mostre_dupa_risc(arts, "2026-08-04")]
+    doi = [a["slug"] for _, a in rz.mostre_dupa_risc(arts[::-1], "2026-08-04")]
+    assert unu == doi
+
+
 # --- postarea pe issue: URL construit din bucati validate, nu din interpolare ----------
 
 _spec_p = importlib.util.spec_from_file_location("posteaza_rezumat", ROOT / "tools" / "posteaza_rezumat.py")

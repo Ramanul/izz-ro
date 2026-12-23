@@ -16,6 +16,7 @@
 
 import oglinda from './worker-404-mirror.js';
 import { esteCalePush, raspunsPush } from './push.js';
+import { esteCaleRanit, raspunsRanit } from './ranit.js';
 
 // Fisiere pe care Workerul le serveste cu antet de revalidare, nu cu cache lung.
 // `/sw.js` e singurul caz si e critic: browserul compara octet cu octet fisierul SW la
@@ -31,7 +32,9 @@ async function cuAntete(request, env, cacheControl) {
   // Raspunsul unui asset e imuabil: se reconstruieste cu antetele noi, nu se modifica.
   const antete = new Headers(sursa.headers);
   antete.set('cache-control', cacheControl);
-  return new Response(sursa.body, { status: sursa.status, statusText: sursa.statusText, headers: antete });
+  if (request.method === 'HEAD' && sursa.body) void sursa.body.cancel().catch(() => {});
+  return new Response(request.method === 'HEAD' ? null : sursa.body,
+    { status: sursa.status, statusText: sursa.statusText, headers: antete });
 }
 
 export default {
@@ -39,6 +42,9 @@ export default {
     const url = new URL(request.url);
     if (esteCalePush(url.pathname)) {
       return raspunsPush(request, env, url, ctx);
+    }
+    if (esteCaleRanit(url.pathname)) {
+      return raspunsRanit(request, env, url);
     }
     const regula = REVALIDARE.get(url.pathname);
     if (regula) {

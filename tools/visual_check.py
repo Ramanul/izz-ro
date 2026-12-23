@@ -23,6 +23,9 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from generator import shard  # noqa: E402
+
 BASE = os.getenv("BASE_URL", "https://izz.ro").rstrip("/")
 SHOT_DIR = os.getenv("SHOT_DIR", "shots")
 fails = []
@@ -47,6 +50,8 @@ def _is_site_host(host, base_host):
     base_host = (base_host or "").lower()
     return bool(host) and (
         host == base_host or host == "izz.ro" or host.endswith(".izz.ro")
+        or (host.endswith(".workers.dev") and base_host.endswith(".workers.dev")
+            and host.startswith("izz-ro"))
     )
 
 
@@ -54,17 +59,23 @@ def _rewrite_site_origin(route, base_parts):
     """Trimite linkurile canonice izz.ro prin originea de test (de ex. workers.dev).
 
     Originea workers.dev evita challenge-ul WAF, dar homepage-ul poate avea linkuri
-    absolute spre izz.ro. Rescriem doar hostname-urile proprii; sursele externe raman intacte.
+    absolute spre izz.ro, iar pe workers.dev rutarea de zona nu muta categoriile pe
+    cioburi. Rescriem doar hostname-urile proprii spre originea ciobului care are
+    fisierul; sursele externe raman intacte.
     """
     requested = urlsplit(route.request.url)
-    if (_is_site_host(requested.hostname, base_parts.hostname)
-            and requested.hostname != base_parts.hostname):
-        target = urlunsplit((
-            base_parts.scheme, base_parts.netloc, requested.path, requested.query, ""
-        ))
-        route.continue_(url=target)
-    else:
-        route.continue_()
+    if _is_site_host(requested.hostname, base_parts.hostname):
+        origin = shard.workers_origin_for(
+            f"{base_parts.scheme}://{base_parts.netloc}", requested.path
+        )
+        origin_parts = urlsplit(origin)
+        if (requested.scheme, requested.netloc) != (origin_parts.scheme, origin_parts.netloc):
+            target = urlunsplit((
+                origin_parts.scheme, origin_parts.netloc, requested.path, requested.query, ""
+            ))
+            route.continue_(url=target)
+            return
+    route.continue_()
 
 
 def _check_mobile_overflow(page, label):
@@ -96,7 +107,9 @@ def check_visitor_journey(browser, mobile=False):
         if home_response is None or not home_response.ok:
             return
 
-        story_selector = "main article h2 a[href]"
+        # h2 = titlul de lead, h3 = cardurile (ierarhia de pe prima pagină: secțiune h2,
+        # articol h3, din 7 nov 2026). Ambele sunt linkul de articol căutat aici.
+        story_selector = "main article :is(h2, h3) a[href]"
         try:
             page.wait_for_selector(story_selector, state="visible", timeout=15000)
         except Exception as exc:
@@ -202,6 +215,80 @@ def check_visitor_journey(browser, mobile=False):
         context.close()
 
 
+def check_search(browser):
+    """Cauta ca un cititor: scrie un cuvant pe /cauta/, asteapta rezultate, deschide primul.
+
+    De ce exista: in decembrie 2026 cautarea a dat zile la rand „Niciun rezultat" la orice,
+    cu toate testele verzi. Indexul e un set de fisiere cu nume generat la build, incarcat de
+    browser la prima tasta: doar o cautare reala pe live vede ca lipseste. Cuvantul vine din
+    primul titlu de pe homepage, deci trebuie sa existe in index; cautarea simplificata (doar
+    in titluri) l-ar gasi si ea, de aceea se verifica separat ca nu ea a raspuns.
+    """
+    context = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True,
+                                  has_touch=True, service_workers="block")
+    page = context.new_page()
+    try:
+        goto(page, f"{BASE}/", "homepage pentru cautare", "domcontentloaded")
+        titluri = page.locator("main article :is(h2, h3) a[href]").all_inner_texts()
+        cuvant = cuvant_de_cautat(titluri)
+        check(bool(cuvant), "homepage da un cuvant de cautat")
+        if not cuvant:
+            return
+        goto(page, f"{BASE}/cauta/", "cautare", "domcontentloaded")
+        page.fill("#q", cuvant)
+        page.press("#q", "Enter")
+        try:
+            page.wait_for_selector("#search-results li a[href]", timeout=20000)
+        except Exception:
+            check(False, f"cautarea „{cuvant}” da rezultate "
+                         f"(pagina spune: {page.inner_text('#search-status')[:160]!r})")
+            return
+        stare = page.inner_text("#search-status")
+        n = page.locator("#search-results li a[href]").count()
+        check(n > 0, f"cautarea „{cuvant}” da rezultate ({n})")
+        check("simplificat" not in stare, f"raspunde indexul complet, nu modul simplificat ({stare[:120]!r})")
+        page.screenshot(path=f"{SHOT_DIR}/search-mobile.png")
+    except Exception as exc:
+        check(False, f"cautarea se poate folosi ({exc})")
+    finally:
+        context.close()
+
+
+def cuvant_de_cautat(titluri):
+    """Cel mai lung cuvant numai din litere, dintr-unul din primele titluri; fara nume proprii compuse."""
+    for titlu in titluri:
+        cuvinte = re.findall(r"[^\W\d_]{7,}", titlu)
+        if cuvinte:
+            return max(cuvinte, key=len)
+    return ""
+
+
+def measure_blocking(browser):
+    """Cat sta blocat firul principal la incarcare, pe un telefon incetinit de 4 ori.
+
+    Doar tipareste. O masuratoare facuta pe un PC cu Windows da ~1 s si pe o pagina goala cu un
+    singur „→" (cautarea fontului de rezerva), deci nu spune nimic despre site; runnerul de aici e
+    acelasi de fiecare data. Prag de esec abia dupa ce exista un sir de valori.
+    """
+    context = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True,
+                                  has_touch=True, service_workers="block")
+    page = context.new_page()
+    try:
+        context.new_cdp_session(page).send("Emulation.setCPUThrottlingRate", {"rate": 4})
+        page.add_init_script("window.__blocaje = []; new PerformanceObserver(l => l.getEntries().forEach("
+                             "e => window.__blocaje.push(e.duration))).observe({type: 'longtask', buffered: true})")
+        for path in ("/", "/cauta/", "/azi/"):
+            goto(page, BASE + path, f"viteza {path}")
+            page.wait_for_timeout(1500)
+            blocaje = page.evaluate("window.__blocaje")
+            print(f"  info blocaj {path}: {sum(max(0, b - 50) for b in blocaje):.0f} ms peste prag, "
+                  f"{len(blocaje)} pasi lungi, cel mai lung {max(blocaje, default=0):.0f} ms")
+    except Exception as exc:
+        print(f"  info blocaj: nemasurat ({exc})")
+    finally:
+        context.close()
+
+
 def map_state(p):
     return p.evaluate("""() => {
       const s = document.querySelector('#map svg.map-svg');
@@ -285,6 +372,8 @@ def main():
         br = pw.chromium.launch(args=['--no-sandbox', '--disable-dev-shm-usage'])
         check_visitor_journey(br, mobile=False)
         check_visitor_journey(br, mobile=True)
+        check_search(br)
+        measure_blocking(br)
         p = br.new_page(viewport={'width': 1280, 'height': 900})
         goto(p, BASE + '/static/harta-stiri/', 'harta', 'domcontentloaded')
         check_map(p)
