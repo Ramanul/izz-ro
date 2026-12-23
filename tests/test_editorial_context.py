@@ -236,11 +236,19 @@ def test_committed_pilot_is_valid_without_reexamining_the_source():
     assert not editorial.validate_annotations(index, articles)
 
 
-def test_report_stdout_is_machine_readable_even_when_pipeline_warns():
+def test_report_stdout_is_machine_readable_even_when_pipeline_warns(tmp_path, article):
+    """Set mic, nu arhiva: arhiva intreaga (44.730 de articole) trecea de limita de 30 s pe masura
+    ce crestea, desi aici conteaza doar separarea stdout/stderr. Arhiva reala are testul de sus."""
+    spam = {**article, "slug": "spam", "title": "Bonus fără depunere la cazino online, rotiri gratuite",
+            "url": "https://example.ro/spam", "original_link": "https://example.ro/spam"}
+    date = tmp_path / "articles.json"
+    date.write_text(json.dumps([article, spam], ensure_ascii=False), encoding="utf-8")
     root = Path(__file__).resolve().parents[1]
-    result = subprocess.run([sys.executable, str(root / "tools/editorial_report.py")],
+    result = subprocess.run([sys.executable, str(root / "tools/editorial_report.py"),
+                             "--articles", str(date)],
                             capture_output=True, text=True, encoding="utf-8",
-                            env={**os.environ, "PYTHONUTF8": "1"}, timeout=30, check=True)
+                            env={**os.environ, "PYTHONUTF8": "1"}, timeout=60, check=True)
+    assert "garda moderare: ascund" in result.stderr      # avertismentul chiar s-a produs
     report = json.loads(result.stdout)
     assert report["coverage"]["denominator"] == report["publishable_articles"]
     assert report["coverage"]["numerator"] == report["fresh"]

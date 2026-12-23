@@ -60,6 +60,14 @@ def test_wp_json_nu_crapa_pe_raspuns_nonjson(monkeypatch):
     assert items == [] and err and "non-JSON" in err
 
 
+def test_wp_json_recunoaste_pagina_anti_robot(monkeypatch):
+    """62 din 64 de primarii „moarte" trimiteau pagina asta (silent-probe 51390457575)."""
+    pagina = b'<!DOCTYPE html><html lang="en"><head><title>One moment, please...</title></head></html>'
+    monkeypatch.setattr(fetch, "_deschide", lambda req, timeout=20: _Resp(pagina))
+    items, err = fetch._fetch_wp_json("pl_test_x", SRC)
+    assert items == [] and "challenge anti-bot" in err and "non-JSON" not in err
+
+
 def test_wp_json_nu_crapa_pe_lista_golita(monkeypatch):
     monkeypatch.setattr(fetch, "_deschide", lambda req, timeout=20: _Resp(b"[]"))
     items, err = fetch._fetch_wp_json("pl_test_x", SRC)

@@ -136,6 +136,8 @@ def _alfabete_din_cuvant(cuvant: str) -> set:
 def _are_homoglife(text: str) -> bool:
     """Litera matematica oriunde, sau doua alfabete in ACELASI cuvant."""
     for cuvant in text.split():
+        if cuvant.isascii():        # un singur alfabet, prin definitie
+            continue
         alfabete = _alfabete_din_cuvant(cuvant)
         if "MATH" in alfabete or len(alfabete) > 1:
             return True
@@ -167,8 +169,11 @@ def _e_titlu_gunoi(titlu: str) -> bool:
 _SCHEME_PERMISE = ("http://", "https://")
 
 
+_CONTROL_RE = re.compile(r"[\x00-\x20\x7f]")
+
+
 def _fara_control(url: str) -> str:
-    return "".join(ch for ch in url if ord(ch) > 0x20 and ord(ch) != 0x7F)
+    return _CONTROL_RE.sub("", url)
 
 
 def url_ostil(url: str) -> str | None:

@@ -64,6 +64,8 @@ _STOPWORDS_RO = {
 
 
 def strip_diacritics(text: str) -> str:
+    if text.isascii():      # nimic de descompus
+        return text
     nfkd = unicodedata.normalize("NFKD", text)
     return "".join(c for c in nfkd if not unicodedata.combining(c))
 

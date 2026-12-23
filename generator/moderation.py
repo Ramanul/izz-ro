@@ -7,6 +7,7 @@ nu trebuie confundata cu „configurare goala".
 import json
 import os
 import re
+from collections import Counter
 from datetime import datetime, timezone, timedelta
 from urllib.parse import urlsplit
 
@@ -336,8 +337,18 @@ def _same_event(a: dict, b: dict) -> bool:
     return True
 
 
+_FEREASTRA_EVENIMENT = timedelta(hours=48)
+_EPOCA = datetime(1970, 1, 1, tzinfo=timezone.utc)
+
+
 def _dedup_visible(articles: list) -> list:
-    """Elimina duplicatele la ultimul punct inainte de publicare."""
+    """Elimina duplicatele la ultimul punct inainte de publicare.
+
+    Candidatii se cauta doar unde pot exista: index pe (radacina, transa de 48 h), citit in
+    transa articolului si in cele doua vecine, si fara anunturi oficiale, care nu se unesc
+    niciodata pe titlu. Inainte se comparau toate perechile si abia apoi se aruncau astea: la
+    44.730 de articole, 59 s din fiecare randare (profil 2026-12-23).
+    """
     ordered = sorted(
         articles,
         key=lambda a: (
@@ -348,9 +359,9 @@ def _dedup_visible(articles: list) -> list:
         reverse=True,
     )
     kept: list[dict] = []
-    kept_meta: list[tuple[str, datetime, set, set, bool]] = []
+    kept_meta: list[tuple[datetime, set, set]] = []
     seen_urls: set[str] = set()
-    by_stem: dict[str, list[int]] = {}
+    by_stem: dict[tuple[str, int], list[int]] = {}
     for article in ordered:
         norm_url = normalize_url(_article_url(article))
         if norm_url and norm_url in seen_urls:
@@ -358,29 +369,28 @@ def _dedup_visible(articles: list) -> list:
         ta_time = _article_time(article)
         ta = _event_stems(article)
         ea = _entity_stems(article)
-        oficial = e_anunt_oficial(article)
-        if ta:
-            counts: dict[int, int] = {}
+        # Anunt oficial de institutie: titlurile de sablon asemanatoare nu inseamna acelasi
+        # eveniment (audit extern 2026-10-03, cazul Primăria Moravița). Fereastra de 48h +
+        # poarta de entitati nu-l acopera, caci anunturile oficiale nu poarta entitati —
+        # dedup-ul pe titlu nu-i aplica, in niciun sens.
+        pe_titlu = bool(ta) and not e_anunt_oficial(article)
+        if pe_titlu:
+            transa = (ta_time - _EPOCA) // _FEREASTRA_EVENIMENT
+            counts: Counter = Counter()
             for stem in ta:
-                for idx in by_stem.get(stem, ()):
-                    counts[idx] = counts.get(idx, 0) + 1
+                for vecina in (transa - 1, transa, transa + 1):
+                    counts.update(by_stem.get((stem, vecina), ()))
             is_dup = False
             na = len(ta)
             for idx, inter in counts.items():
                 if inter < 3:
                     continue
-                _, tb_time, tb, eb, tb_oficial = kept_meta[idx]
-                if abs(ta_time - tb_time) > timedelta(hours=48):
+                tb_time, tb, eb = kept_meta[idx]
+                if abs(ta_time - tb_time) > _FEREASTRA_EVENIMENT:
                     continue
                 if not cluster._strict_match(inter, na + len(tb) - inter):
                     continue
                 if ea and eb and not (ea & eb):
-                    continue
-                if oficial or tb_oficial:
-                    # Anunt oficial de institutie: titlurile de sablon asemanatoare nu
-                    # inseamna acelasi eveniment (audit extern 2026-10-03, cazul Primăria
-                    # Moravița). Fereastra de 48h + poarta de entitati nu-l acopera, caci
-                    # anunturile oficiale nu poarta entitati — dedup-ul pe titlu nu-i aplica.
                     continue
                 is_dup = True
                 break
@@ -388,11 +398,12 @@ def _dedup_visible(articles: list) -> list:
                 continue
         new_idx = len(kept)
         kept.append(article)
-        kept_meta.append((norm_url, ta_time, ta, ea, oficial))
+        kept_meta.append((ta_time, ta, ea))
         if norm_url:
             seen_urls.add(norm_url)
-        for stem in ta:
-            by_stem.setdefault(stem, []).append(new_idx)
+        if pe_titlu:
+            for stem in ta:
+                by_stem.setdefault((stem, transa), []).append(new_idx)
     kept.sort(key=lambda a: a.get("published") or "", reverse=True)
     return kept
 

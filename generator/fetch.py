@@ -714,6 +714,10 @@ def _fetch_wp_json(key: str, source: dict) -> tuple[list, str | None]:
             raw = _read_limitat(resp)
     except (urllib.error.HTTPError, urllib.error.URLError, socket.timeout, ValueError) as exc:
         return [], f"{key}: {exc}"
+    # Acelasi refuz ca la RSS. Neverificat aici, trecea drept „non-JSON", deci sursa moarta:
+    # 64 de primarii dintr-o data pe un runner refuzat (feed-check 51383430785, 2026-12-23).
+    if _is_challenge(raw):
+        return [], f"{key}: challenge anti-bot servit cu 200 (sursa NU e moarta)"
     try:
         data = json.loads(raw.decode("utf-8", errors="replace"))
     except json.JSONDecodeError as exc:

@@ -59,33 +59,29 @@ def _dedup(articles: list) -> list:
     ordered.sort(key=lambda a: (0 if a.get("model") == "C" else 1, -len(a.get("sources") or [])))
     kept: list[dict] = []
     kept_len: list[int] = []
-    kept_oficial: list[bool] = []
     by_tok: dict[str, list[int]] = {}
     for a in ordered:
         tok = title_tokens(a.get("title") or a.get("original_title") or "")
-        oficial = e_anunt_oficial(a)
+        # Anunt oficial de institutie: asemanarea titlurilor e suflul sablonului, nu acelasi
+        # eveniment. Nu se compara cu nimic si nu intra in index, deci raman amandoua.
+        pe_titlu = bool(tok) and not e_anunt_oficial(a)
         is_dup = False
-        if tok:
-            counts: dict[int, int] = {}
+        if pe_titlu:
+            counts: Counter = Counter()
             for t in tok:
-                for idx in by_tok.get(t, ()):
-                    counts[idx] = counts.get(idx, 0) + 1
+                counts.update(by_tok.get(t, ()))
             nt = len(tok)
             for idx, inter in counts.items():
                 if inter >= 4 or inter / (nt + kept_len[idx] - inter) >= 0.55:
-                    if oficial or kept_oficial[idx]:
-                        # Unul din doua e anunt oficial de institutie: asemanarea titlurilor
-                        # e suflul sablonului, nu acelasi eveniment. Le lasam pe amandoua.
-                        continue
                     is_dup = True
                     break
         if not is_dup:
             new_idx = len(kept)
             kept.append(a)
             kept_len.append(len(tok))
-            kept_oficial.append(oficial)
-            for t in tok:
-                by_tok.setdefault(t, []).append(new_idx)
+            if pe_titlu:
+                for t in tok:
+                    by_tok.setdefault(t, []).append(new_idx)
     return kept
 
 def _diversify(items: list, max_run: int = 2, max_per_window: int = 3, window_size: int = 10) -> list:
