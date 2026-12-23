@@ -16,12 +16,12 @@ def test_old_item_is_stale():
     assert home_fresh(a, now=now) is False
 
 
-def test_missing_date_fail_open():
-    assert home_fresh({}, now=datetime.now(timezone.utc)) is True
+def test_missing_date_not_fresh():
+    assert home_fresh({}, now=datetime.now(timezone.utc)) is False
 
 
-def test_invalid_date_fail_open():
-    assert home_fresh({"published": "nu-e-data"}, now=datetime.now(timezone.utc)) is True
+def test_invalid_date_not_fresh():
+    assert home_fresh({"published": "nu-e-data"}, now=datetime.now(timezone.utc)) is False
 
 
 def test_boundary_exactly_max_age():
@@ -71,8 +71,8 @@ def test_published_whitespace_is_ignored():
     blank = {"published": "   "}
     assert home_fresh(padded_recent, now=now) is True
     # Spațiile se taie ÎNAINTE de parsare: fără strip, valoarea de mai jos ar fi
-    # neparsabilă și ar cădea pe fail-open (proaspăt), nu pe stale.
+    # neparsabilă; ambele trebuie să iasă vechi, dar din motivul corect.
     padded_old = {"published": " 2026-01-07T11:00:00+00:00 "}
     assert home_fresh(padded_old, now=now) is False
-    # Doar spații = dată lipsă, deci fail-open (proaspăt).
-    assert home_fresh(blank, now=now) is True
+    # Doar spații = dată lipsă, deci neproaspăt.
+    assert home_fresh(blank, now=now) is False

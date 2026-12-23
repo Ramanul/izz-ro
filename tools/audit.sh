@@ -7,6 +7,7 @@
 #   PORT=9000 bash tools/audit.sh       # custom port
 #   CHROME_PATH=/path/to/chrome bash tools/audit.sh   # override browser binary
 #   ARTICLE_PATH=/local/slug/ bash tools/audit.sh     # pin the article page (use for before/after)
+#   AUDIT_SKIP_RENDER=1 bash tools/audit.sh           # measure the output/ that is already there
 #
 # Tool versions + the article scored are written to .audit/versions.txt on every run: a
 # Lighthouse or Chromium upgrade moves the numbers, so a score without them is not comparable.
@@ -70,8 +71,16 @@ if ! command -v lighthouse >/dev/null 2>&1 || ! command -v pa11y >/dev/null 2>&1
   fi
 fi
 
-echo ">> render-only"
-( cd "$ROOT" && python -m generator.main --render-only >/dev/null )
+# AUDIT_SKIP_RENDER=1: apelantul a randat deja exact versiunea asta. Comparatia din CI masoara
+# acelasi output de trei ori, iar randarea dureaza ~3 minute pe runner: cu ea in fiecare
+# repetitie, jobul a depasit limita de 30 de minute (rularea 51369642560, 2026-12-23).
+if [ "${AUDIT_SKIP_RENDER:-}" = "1" ]; then
+  [ -f "$ROOT/output/index.html" ] || { echo "!! AUDIT_SKIP_RENDER=1, dar output/ nu e randat"; exit 1; }
+  echo ">> render sarit (output/ e deja randat)"
+else
+  echo ">> render-only"
+  ( cd "$ROOT" && python -m generator.main --render-only >/dev/null )
+fi
 
 echo ">> serve output/ on :$PORT"
 python -m http.server "$PORT" --directory "$ROOT/output" >/dev/null 2>&1 &
@@ -87,7 +96,8 @@ until curl -s -o /dev/null "http://localhost:$PORT/"; do sleep 0.3; done
 if [ -n "${ARTICLE_PATH:-}" ]; then
   ART="$ARTICLE_PATH"
 else
-  ART="$(cd "$ROOT/output" && find . -mindepth 3 -name index.html | LC_ALL=C sort | head -1 \
+  # Paginile de categorie (/ai/2/) sunt noindex intenționat; nu sunt articolul de referință.
+  ART="$(cd "$ROOT/output" && find . -mindepth 3 -name index.html | grep -Ev '/[0-9]+/index\.html$' | LC_ALL=C sort | head -1 \
          | sed 's|^\.||;s|index.html$||')"
 fi
 echo ">> article page: ${ART:-none}${ARTICLE_PATH:+  (pinned via ARTICLE_PATH)}"
