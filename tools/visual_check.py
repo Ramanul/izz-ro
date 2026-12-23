@@ -73,9 +73,19 @@ def _rewrite_site_origin(route, base_parts):
             target = urlunsplit((
                 origin_parts.scheme, origin_parts.netloc, requested.path, requested.query, ""
             ))
-            route.continue_(url=target)
+            # Raspunsul se da sub adresa ceruta, nu sub a ciobului: altfel `'self'` din CSP ar
+            # insemna ciobul, iar browserul ar bloca stilul, fonturile si scripturile paginii.
+            route.fulfill(response=route.fetch(url=target))
             return
     route.continue_()
+
+
+def _check_stil(page, label):
+    """O pagina ramasa fara foaia de stil pare „prea lata" pe telefon, iar cauza e alta."""
+    page.wait_for_load_state("load", timeout=30000)
+    reguli = page.evaluate("""() => [...document.querySelectorAll('link[rel=stylesheet]')].map(l => {
+        try { return l.sheet.cssRules.length } catch (e) { return 0 } })""")
+    check(bool(reguli) and all(reguli), f"{label}: foaia de stil se aplica ({reguli} reguli)")
 
 
 def _check_mobile_overflow(page, label):
@@ -162,6 +172,7 @@ def check_visitor_journey(browser, mobile=False):
               and actual_path == expected_path,
               f"{label}: navigarea ajunge la articolul selectat ({page.url})")
 
+        _check_stil(page, label)
         h1 = page.locator("main article h1")
         try:
             h1.wait_for(state="visible", timeout=15000)

@@ -324,3 +324,11 @@ def test_photo_probe_follows_only_bounded_site_redirects(monkeypatch, location, 
                                 "/redirect/")
     assert requested == (["www.izz.ro", "izz.ro"] if passes else ["www.izz.ro"])
     assert (not smoke.fails) is passes
+
+
+def test_descriptorul_cautat_e_cel_din_config():
+    """Smoke cauta textul pe care il scrie site-ul, nu unul copiat aici (rosu fals, 2026-12-23)."""
+    from generator import config, render
+    antet = render._env().get_template("base.html").render(**render._base_ctx("/"))
+    assert smoke._descriptor() in antet
+    assert config.SITE["descriptor"]

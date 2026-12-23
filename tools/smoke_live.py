@@ -14,6 +14,7 @@ Reguli verificate (CLAUDE.md sectiunea 7, decizia ownerului):
            exact un sources-box cu linkuri externe; fara btn-source
 """
 import datetime as dt
+import html
 from html.parser import HTMLParser
 import http.client
 import os
@@ -89,6 +90,12 @@ def _origin_for(path: str) -> str:
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     from generator import shard
     return shard.workers_origin_for(BASE, path)
+
+
+def _descriptor() -> str:
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from generator import config
+    return html.escape(config.SITE["descriptor"])
 
 
 def _check_article_images(markup: _ArticleMarkup, page: str) -> None:
@@ -235,7 +242,8 @@ def main() -> int:
     print("home:")
     home = _alege_originea()
     cards = re.findall(r'<article class="card.*?</article>', home, re.S)
-    check("Portalul știrilor tale" in home, "/", "descriptorul brand prezent")
+    # Din config, nu scris aici: textul s-a schimbat o data si proba a ramas la cel vechi.
+    check(_descriptor() in home, "/", "descriptorul brand prezent")
     check(len(cards) >= 10, "/", f"minim 10 carduri (gasite: {len(cards)})")
     check("Proveniență" not in home, "/", "eticheta 'Proveniență' nu exista (doar Sursă/Surse)")
     check(all('class="sources-inline"' in c for c in cards), "/", "fiecare card are linia de surse")
