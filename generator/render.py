@@ -2716,7 +2716,7 @@ def _write_search(env: Environment, articles: list) -> None:
 
 # Mapa de rezultate, impartita pe felii: la 34.883 de stiri, fisierul unic avea 2,3 MB
 # comprimat si 7,5 MB de citit pe telefon la prima cautare (masurat 2026-12-23), desi se afiseaza
-# 50 de titluri o data. O felie are ~5 KB. Numarul e contract cu `FELII` din static/search.js.
+# 50 de titluri o data. O felie are ~6 KB. Numarul e contract cu `FELII` din static/search.js.
 CAUTARE_FELII = 512
 
 
