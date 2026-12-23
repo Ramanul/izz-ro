@@ -9,7 +9,7 @@
 </nav>
 <section class="briefing-azi" aria-labelledby="azi-title">
   <h1 class="section-title" id="azi-title">Ce s-a întâmplat azi</h1>
-  <p class="section-intro">Doar titluri deja publicate, linkul către știre și câte surse stau în spate. Nu e un rezumat nou și nu e un e-mail: pagina se reface la fiecare publicare. Titlurile sunt generate automat, din sursele arătate pe pagina fiecărei știri.</p>
+  <p class="section-intro">Întâi subiectele despre care au scris azi mai multe publicații. Doar titluri deja publicate, linkul către știre și câte surse stau în spate. Nu e un rezumat nou și nu e un e-mail: pagina se reface la fiecare publicare. Titlurile sunt generate automat, din sursele arătate pe pagina fiecărei știri.</p>
   {% if items %}
   <ol>
     {% for a in items %}
@@ -20,7 +20,7 @@
     {% endfor %}
   </ol>
   {#- Punctul de oprire (E3, ecologia atenției): lista are un capăt și îl spune. -#}
-  <p class="azi-end">{% if items | length == 1 %}Ai parcurs singurul subiect publicat azi.{% else %}Ai parcurs toate cele {{ items | length }} {{ items | length | de_ro }}subiecte publicate azi.{% endif %} Lista se completează la următoarea publicare.</p>
+  <p class="azi-end">{% if items | length == 1 %}Ai parcurs singura știre publicată azi.{% elif total and total > items | length %}Ai parcurs primele {{ items | length }} din cele {{ total }} {{ total | de_ro }}știri publicate azi.{% else %}Ai parcurs toate cele {{ items | length }} {{ items | length | de_ro }}știri publicate azi.{% endif %} Lista se completează la următoarea publicare.</p>
   {% else %}
   <p class="empty">Încă nu e nicio știre publicată azi, ora Bucureștiului.</p>
   {% endif %}

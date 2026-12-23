@@ -24,7 +24,7 @@ from slugify import slugify
 from . import (ajutor, anonimizare, config, covers, dossiers, editorial, fetch_deep, geo, guard,
                htmlart, intrebari, memorie, pagefind_index, publication, source_publishers, ton)
 from .select import (_dedup, _dedup_sources, _diversify, _entity_index,
-                     _pick_hero, _quality_gate, anunt_oficial_fara_corp, filtru_cautare_rapida,
+                     _pick_hero, _quality_gate, anunt_oficial_fara_corp, dupa_acoperire, filtru_cautare_rapida,
                      publicitar_la_sursa, titlu_afisare, editorial_selection_comparison)
 # Re-export DELIBERAT, nu import mort: `tests/test_render_editorial.py` le cheama ca
 # `render._slug_stems` / `render.sources_coherent` (9 apeluri), iar `tools/qa_check.py:18`
@@ -1650,7 +1650,7 @@ def build(articles: list, mod: dict | None = None) -> None:
            env.get_template("index.html").render(**_base_ctx(
                "/", nav_section="stiri", articles=by_date, hero=hero, by_category=by_category,
                jsonld_nodes=[item_list], newsletter_html=_newsletter_html(), zi=zi,
-               briefing=by_date[:7], editorial_selection=editorial_selection,
+               briefing=_briefing_de_azi(by_date)[:7], editorial_selection=editorial_selection,
                ttl_days=config.ARTICLE_TTL_DAYS,
                judete=[{"code": c, "slug": s, "label": l}
                        for c, s, l in _harta_rute_judetene()])))
@@ -2135,7 +2135,9 @@ def _nr_surse(articol: dict) -> int:
 
 
 def _briefing_de_azi(articole: list) -> list:
-    """Titlurile zilei, în ora Bucureștiului. Fără text nou: doar ce e deja publicat."""
+    """Titlurile zilei, în ora Bucureștiului, în ordinea acoperirii (`select.dupa_acoperire`).
+
+    Fără text nou: doar ce e deja publicat."""
     try:
         from zoneinfo import ZoneInfo
         tz = ZoneInfo("Europe/Bucharest")
@@ -2154,17 +2156,17 @@ def _briefing_de_azi(articole: list) -> list:
         if moment.astimezone(tz).date().isoformat() != azi:
             continue
         alese.append(a)
-        if len(alese) >= 40:
-            break
-    return alese
+    return dupa_acoperire(alese, arhiva=articole)
+
+
+AZI_MAX = 40
 
 
 def _render_azi(env: Environment, articole: list) -> None:
     """Pagina /azi/: briefingul promis, fără cont Brevo și fără un rezumat inventat."""
     items = []
-    for a in _briefing_de_azi(articole):
-        if not a.get("slug") or not a.get("category"):
-            continue
+    toate = [a for a in _briefing_de_azi(articole) if a.get("slug") and a.get("category")]
+    for a in toate[:AZI_MAX]:
         items.append({
             "title": a.get("display_title") or a.get("title") or "",
             "category": a.get("category"),
@@ -2178,7 +2180,7 @@ def _render_azi(env: Environment, articole: list) -> None:
         })
     _write(os.path.join(OUT_DIR, "azi", "index.html"),
            env.get_template("azi.html").render(**_base_ctx(
-               "/azi/", nav_section="stiri", items=items,
+               "/azi/", nav_section="stiri", items=items, total=len(toate),
                jsonld_page={"name": "Ce s-a întâmplat azi"})))
 
 
@@ -2712,8 +2714,6 @@ def _write_search(env: Environment, articles: list) -> None:
                search_days=config.ARTICLE_TTL_DAYS)))
 
 
-def _write_search_index(articles: list, harta: dict | None = None) -> int:
-    """Mapa de rezultate a cautarii: `search-index.json`.
 # Mapa de rezultate, impartita pe felii: la 34.883 de stiri, fisierul unic avea 2,3 MB
 # comprimat si 7,5 MB de citit pe telefon la prima cautare (masurat 2026-12-23), desi se afiseaza
 # 50 de titluri o data. O felie are ~5 KB. Numarul e contract cu `FELII` din static/search.js.
@@ -2728,6 +2728,8 @@ def _felie_cautare(id_pagina: str) -> int:
     return h
 
 
+def _write_search_index(articles: list, harta: dict | None = None) -> int:
+    """Mapa de rezultate a cautarii: `search-index.json`.
 
     CE E SI DE CE EXISTA. Pagefind gaseste paginile si le ierarhizeaza, dar `search()`
     intoarce doar id-ul intern al paginii (`ro_1a2b3c4`); titlul, categoria si data stau in
@@ -2750,17 +2752,17 @@ def _felie_cautare(id_pagina: str) -> int:
     le poate folosi in cautarea simplificata — care e exact drumul de cadere cand lipseste
     `_pagefind/`. Ordinea campurilor e contract cu `static/search.js`; se schimba impreuna
     cu `v`.
-    """
-    import json as _json
 
     Fisierul intreg ramane doar pentru cautarea simplificata. Drumul obisnuit citeste
     `search-map/<felie>.json`: {"ro_1a2b3c4": [u, t, c, d, f], ...}, numai feliile titlurilor
     care se afiseaza.
+    """
+    import json as _json
     harta = harta or {}
     intrari = []
+    felii: list[dict] = [{} for _ in range(CAUTARE_FELII)] if harta else []
     indexate = 0
     for a in articles:
-    felii: list[dict] = [{} for _ in range(CAUTARE_FELII)] if harta else []
         cale = f"/{a['category']}/{a['slug']}/"
         id_pagina = harta.get(cale)
         if id_pagina:
@@ -2768,13 +2770,13 @@ def _felie_cautare(id_pagina: str) -> int:
         intrari.append([cale, a.get("display_title") or a.get("title", ""),
                         a.get("category", ""), a.get("published_human", ""),
                         a.get("tip_anunt", ""), id_pagina])
-    _write(os.path.join(OUT_DIR, "search-index.json"),
-           _json.dumps({"v": 2, "a": intrari}, ensure_ascii=False, separators=(",", ":")))
         if id_pagina:
             felii[_felie_cautare(id_pagina)][id_pagina] = intrari[-1][:5]
     for numar, felie in enumerate(felii):
         _write(os.path.join(OUT_DIR, "search-map", f"{numar}.json"),
                _json.dumps(felie, ensure_ascii=False, separators=(",", ":")))
+    _write(os.path.join(OUT_DIR, "search-index.json"),
+           _json.dumps({"v": 2, "a": intrari}, ensure_ascii=False, separators=(",", ":")))
     return indexate
 
 
@@ -2969,6 +2971,8 @@ def _write_headers() -> None:
            "/cauta/*\n  ! Content-Security-Policy\n"
            f"  Content-Security-Policy: {csp_cauta}\n"
            "/static/*\n  Cache-Control: public, max-age=2592000, immutable\n"
+           # Fara versiune in adresa, deci fara `immutable` (vezi `_write_static_arhiva`).
+           "/static/arhiva.*\n  ! Cache-Control\n  Cache-Control: public, max-age=86400\n"
            # Service workerul e singurul fisier pe care browserul il reciteste SINGUR, la
            # fiecare navigare, ca sa vada daca s-a schimbat. Servit cu cache lung, un SW
            # reparat nu ar ajunge la nimeni zile intregi; cu `max-age=0` ajunge la prima
@@ -2995,8 +2999,6 @@ def _write_headers() -> None:
            # (304) in loc de continut vechi. Restul bundle-ului e nume-amprentat, dar 300 s
            # e suficient si nu risca nimic.
            "/_pagefind/*\n  Cache-Control: public, max-age=300, must-revalidate\n"
-           # Fara versiune in adresa, deci fara `immutable` (vezi `_write_static_arhiva`).
-           "/static/arhiva.*\n  ! Cache-Control\n  Cache-Control: public, max-age=86400\n"
            "/_pagefind/pagefind-entry.json\n  ! Cache-Control\n"
            "  Cache-Control: public, max-age=0, must-revalidate\n"
            "/_pagefind/pagefind.js\n  ! Cache-Control\n"
@@ -3008,12 +3010,12 @@ def _write_headers() -> None:
            f"  Content-Security-Policy: {csp_cauta}\n"
            "/search-index.json\n  ! Cache-Control\n"
            "  Cache-Control: public, max-age=0, must-revalidate\n"
-           "/favicon.svg\n  Cache-Control: public, max-age=2592000\n"
-           "/*.jpg\n  Cache-Control: public, max-age=2592000\n"
            # Id-ul Pagefind e amprenta paginii: o felie de la publicarea dinainte nu cunoaste
            # paginile noi, deci se revalideaza (304 cand nu s-a schimbat). Literele tastate la
            # rand n-o mai cer oricum: scriptul o tine in memorie.
            "/search-map/*\n  Cache-Control: public, max-age=0, must-revalidate\n"
+           "/favicon.svg\n  Cache-Control: public, max-age=2592000\n"
+           "/*.jpg\n  Cache-Control: public, max-age=2592000\n"
            "/*.png\n  Cache-Control: public, max-age=2592000\n"
            "/*.webp\n  Cache-Control: public, max-age=2592000\n"
            "/feed.xml\n  Cache-Control: public, max-age=0, must-revalidate\n"

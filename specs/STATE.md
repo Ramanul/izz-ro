@@ -13,10 +13,11 @@
 > Where the rest lives: `specs/regim-reguli.md` — unified audit closure ·
 > `specs/registru.tsv` — decisions · `CLAUDE.md` — canonical contract.
 
-**Updated:** 2026-12-23 (căutarea live reparată; `specs/intreaba-stirile.md`).
+**Updated:** 2026-12-23 (verificări repornite, oglindă ușoară, căutare pe felii).
 
 ## Open
-- **Multi-Worker Free [IZZ-0454], feliile 2–4 COMPLETE (#568 merged – #579 merged, ultimul `714abdbdd`):** 21 cioburi live, max/ciob 1.527 (7,6% din 20k), TTL 90 zile. Invocări `izz-ro` măsurate (nu 907→1): 1.086–3.620/zi, sub 4% din 100.000; 504-urile din 8–9 nov = Early Hints (spec §23), oprit 12 nov, verificare 13 nov. >95% din `/sw.js`, `/offline/` și 404-urile `site.css`/`faza2.css` vin din China (4 din RO), probabil automat [INTERPRETARE]; fără PR în `sw.js`. Note: `handoff/to-claude/2026-11-08-multi-worker-felia2.md`.
+- **PR-uri deschise:** #635 (retenție, neactivat: cere aprobarea explicită a proprietarului) · #615 · #596 · #584 · #555.
+- **Multi-Worker Free [IZZ-0454], feliile 2–4 COMPLETE (#568 merged – #579 merged, ultimul `714abdbdd`):** 21 cioburi live, max/ciob 1.527 (7,6% din 20k), TTL 90 zile. Invocări `izz-ro` măsurate: 1.086–3.620/zi, sub 4% din 100.000. Note: `handoff/to-claude/2026-11-08-multi-worker-felia2.md`.
 - **Frâna, Felia 2 (lista 30.10):** `takedowns` scoate pagina și de pe oglindă (pasul `retrase` din jobul `mirror`; istoricul git public o păstrează). Rămân: criteriul scris + reparația, apoi „M-a rănit” (KV + Turnstile, acordul proprietarului).
 - **Fallback 404→oglindă LIVE (#566 merged, 8 nov):** ratarea invocă Workerul; expirate 200 din oglindă.
 - **Ținut deoparte (7 nov):** 3 commit-uri de artă (78f36f734, 4e59cc2c4, 2ec6ce903) nu sunt pe main; copie în backup-5-commits. Lotul local de 989 fișiere stagiate rămâne neatins.
@@ -28,7 +29,7 @@
 - **Harta [IZZ-0405, 0433, 0434]:** pini după precizie, proveniența în panoul județului, gesturi tactile. #454 merged: aria de click = umplerea (`pointer-events:fill`), garda citește ordinea de pictare (`tests/test_harta_arie_de_click.py`).
 - **FEREASTRA TTL — 90 zile (Felia 4 pas 3, aprobată 9 nov):** buget 17.000 și supapă per ciob (`config.SHARDS_LIVE`); max ciob 1.527 fișiere (7,6% din 20k). Detalii: `generator/config.py`.
 - **Free-readiness — gazda ÎNCĂ PAID [IZZ-0313]:** [IZZ-0386, 0391, 0399, 0421, 0424].
-- **`izz-failover` — SCOS DIN TRAFIC, 31 oct (decizie proprietar):** `izz.ro/*` stă pe `izz-ro` (`wrangler.jsonc`); revenire: `infra/README-failover.md`. Auditurile se fac pe `izz-ro.andifreelancer2.workers.dev`. Oglinda: arborele publicat 904 MB (7 nov; 774 MB pagini HTML), sub plafonul automat de 950 MB din jobul `mirror` — `curata_oglinda.py plafon` taie doar pagini >21 zile si cel mult 30%/rulare. Repo-ul pe disc (2,93 GB) e istoric; micsorarea lui cere rescrierea istoriei, deci ramane decizia proprietarului.
+- **`izz-failover` — SCOS DIN TRAFIC, 31 oct (decizie proprietar):** `izz.ro/*` stă pe `izz-ro` (`wrangler.jsonc`); revenire: `infra/README-failover.md`. Auditurile se fac pe `izz-ro.andifreelancer2.workers.dev`. **Oglinda [IZZ-0834]:** plafonul de 950 MB tăia la fiecare publicare aceleași ~7.800 de pagini, readuse la următoarea. Articolele se scriu acum ușor (`ARTICLE_LIGHT_PAGES`, ~5 KB în loc de 19); `plafon` pică dacă taie pagini din fereastra TTL. Istoricul git al repo-ului (5,3 GB, 23 dec) se micșorează doar prin rescriere: decizia proprietarului.
 
 ## Audit closure status
 - **K1–K14:** re-verified in `specs/regim-reguli.md` — registru, nu substitut pentru teste. **Grounding:** blochează citate inventate și cifre străine, fails closed.

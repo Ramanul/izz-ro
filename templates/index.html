@@ -19,7 +19,7 @@
       <li><a href="{{ base }}/{{ a.category }}/{{ a.slug }}/">{{ a.display_title or a.title }}</a> <span>{{ a.category | cat_label }}</span></li>
       {% endfor %}
     </ol>
-    <p class="cat-feed"><a href="{{ base }}/azi/">Briefingul complet, doar titluri și surse</a></p>
+    <p class="cat-feed">Întâi subiectele relatate de mai multe publicații. <a href="{{ base }}/azi/">Briefingul complet, doar titluri și surse</a></p>
   </section>
   {% endif %}
   {% if not articles %}
