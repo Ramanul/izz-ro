@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import urllib.error
 
 from tools import check_gemini_keys as check
@@ -31,6 +32,9 @@ def test_catalog_uses_header_and_reports_known_models():
 
 
 def test_errors_do_not_disclose_key_or_response(capsys, monkeypatch):
+    # Un calculator cu toate cheile setate nu are nicio cheie lipsa; testul isi face singur mediul.
+    for nume in [n for n in os.environ if n.startswith("GEMINI_API_KEY")]:
+        monkeypatch.delenv(nume)
     monkeypatch.setenv("GEMINI_API_KEY", "secret-value")
     monkeypatch.setattr(check, "check_key", lambda key: ("http_403", set()) if key else ("missing", set()))
     check.main()
