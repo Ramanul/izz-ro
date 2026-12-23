@@ -71,9 +71,13 @@ def test_article_exposes_update_source_chronology_and_error_reporting():
         topics=[], people=[], related=[]))
     assert "Actualizat: 19 august 2026, 14:00" in html
     assert "publicată prima" in html
-    # 2026-11-08: «Raportează o eroare» stă o singură dată, în subsolul site-ului, nu pe fiecare articol
-    assert "Raportează o eroare" not in html.split("<footer")[0]
-    assert html.count("Raportează o eroare") == 1
+    # 2026-12-14 (audit vizual): «Raportează o eroare» apare și pe articol, în
+    # rândul de sesizări de sub meta, alături de cea din subsol — cititorul care
+    # vede eroarea pe articol nu mai caută subsolul. Înlocuiește decizia din
+    # 2026-11-08 (o singură apariție, doar în subsol).
+    assert "Raportează o eroare" in html.split("<footer")[0]
+    assert "articol-sesizari" in html
+    assert html.count("Raportează o eroare") == 2
     assert "contact@izz.ro?subject=" in html
 
 

@@ -8,7 +8,7 @@
     intervalele se verifică la test, nu în browser; textul de aici rămâne singura sursă a
     ambului șir. -#}
 {% block title %}{{ site.name }} — Ultimele știri din România și din lume, pe scurt{% endblock %}
-{% block description %}Citește ultimele știri de azi din România și din lume pe IZZ.ro. Rezumate clare, fără reclame, grupate din surse publice, cu sursa originală la vedere.{% endblock %}
+{% block description %}Citește ultimele știri de azi din România și din lume pe IZZ.ro. Rezumate clare, grupate din surse publice, cu sursa originală la vedere.{% endblock %}
 {% block content %}
   <h1 class="visually-hidden">{{ site.name }} — {{ site.tagline }}</h1>
   {% if briefing %}
@@ -19,7 +19,7 @@
       <li><a href="{{ base }}/{{ a.category }}/{{ a.slug }}/">{{ a.display_title or a.title }}</a> <span>{{ a.category | cat_label }}</span></li>
       {% endfor %}
     </ol>
-    <p class="cat-feed"><a href="{{ base }}/azi/">Briefingul complet, doar titluri și surse</a></p>
+    <p class="cat-feed">Întâi subiectele relatate de mai multe publicații. <a href="{{ base }}/azi/">Briefingul complet, doar titluri și surse</a></p>
   </section>
   {% endif %}
   {% if not articles %}
@@ -27,17 +27,17 @@
   {% else %}
     {% if hero %}
     {% set top = hero[0] %}
+    {% set top_greu = top | subiect_greu_pagina %}
     <article class="lead-feature">
       <div class="lead-main">
-        <span class="badge{% if top.model == 'C' %} c{% endif %}">{{ top.category }}{% if top.anunt_fara_corp %} · Anunț oficial{% endif %}</span>
-        <p class="trust-label">{% if top.anunt_fara_corp %}Anunț oficial · citește textul integral la sursă{% elif top.model == 'C' %}Sinteză multi-sursă{% else %}Rezumat dintr-o sursă{% endif %}</p>
+        <p class="article-kicker"><span class="badge{% if top.model == 'C' %} c{% endif %}">{{ top.category | cat_label }}{% if top.anunt_fara_corp %} · Anunț oficial{% endif %}</span> <span class="trust-label">{% if top.anunt_fara_corp %}Anunț oficial · citește textul integral la sursă{% elif top.model == 'C' %}Sinteză multi-sursă{% else %}Rezumat dintr-o sursă{% endif %}</span></p>
         <h2 class="lead-title"><a href="{{ base }}/{{ top.category }}/{{ top.slug }}/">{{ top.title }}</a></h2>
         {% if not top.anunt_fara_corp %}
         <p class="lead-summary">{% if top.model == 'C' %}{{ top.synthesis }}{% else %}{{ top.teaser }}{% endif %}</p>
         {% endif %}
       </div>
       <aside class="lead-aside">
-        {% if top.art_path %}
+        {% if top.art_path and not top_greu %}
         <picture>
           {% if top.art_webp %}<source srcset="{{ base }}{{ top.art_webp }}" type="image/webp">{% endif %}
           <img class="lead-art" src="{{ base }}{{ top.art_path }}" alt="" width="960" height="504" sizes="(min-width: 1000px) 430px, 100vw" fetchpriority="high">
@@ -45,7 +45,7 @@
         {% if top.art_credit %}{{ credit_foto({'credit': top.art_credit}) }}{% endif %}
         {% elif top.art_style %}
         {%- set pr = top.art_style.portret %}
-        {%- set pr_ok = pr and (portret_nou is not defined or portret_nou(pr.img)) %}
+        {%- set pr_ok = pr and not top_greu and (portret_nou is not defined or portret_nou(pr.img)) %}
         {{ art(top, 'art--hero', portret=pr_ok) }}
         {%- if pr_ok and pr.credit %}{{ credit_foto(pr) }}{% endif %}
         {% endif %}
@@ -89,6 +89,14 @@
       <a class="see-all" href="{{ base }}/{{ cat }}/">Toate știrile din {{ cat | cat_label }} &rarr;</a>
       {% endif %}
     {% endfor %}
+    {#- Punctul de oprire al primei pagini (aceeași idee ca pe /azi/): pagina are un capăt și îl
+        spune. Textul numește SELECȚIA, nu „toate știrile". Numărul din ultimele 24 de ore apare
+        doar când e sigur mai mare decât tot ce poate arăta pagina (pe telefon intră mai puține
+        carduri decât pe ecran lat, deci cardurile nu se numără). /azi/ are doar ziua curentă,
+        de aceea e numită „titlurile de azi", nu „restul". #}
+    {% set pe_pagina = namespace(n=hero | length) %}
+    {% for _cat, _items in by_category.items() %}{% set pe_pagina.n = pe_pagina.n + (_items | length) %}{% endfor %}
+    <p class="home-end">Aici se termină selecția de pe prima pagină{% if zi and zi.stiri > pe_pagina.n %}. În ultimele 24 de ore au apărut {{ zi.stiri }} {{ zi.stiri | de_ro }}subiecte{% endif %}. Mai multe sunt în paginile rubricilor; titlurile de azi, în <a href="{{ base }}/azi/">lista zilei</a>.</p>
   {% endif %}
 
   {% if mini_harta %}

@@ -1,0 +1,299 @@
+# Felia 3 — lista de ajutor de lângă nota de subiect greu.
+#
+# Structura și candidații: propunerea Fable din 14.12.2026 (D3). Nicio intrare
+# nu se randează înainte de verificare pe pagina oficială: `stare: activ`
+# cere `url_oficial` (pagina exactă unde numărul a fost văzut) și
+# `verificat_la` mai nou de `valabilitate_zile`. Verificarea curentă a
+# linkurilor/numerelor e lunară (workflow verifica-ajutor), conținutul la
+# 6 luni. Abatere asumată de la planul din 30.10: 20 de candidați naționali
+# în loc de 40-60 — restul pragului real sunt DGASPC-urile pe județe, care
+# cer potrivire geografică (versiune ulterioară).
+# Politica (decizie Alexandru, 15.12.2026): numărul rămâne activ numai cu temei
+# într-un act normativ (câmpul `act_normativ`); fără act, intrarea stă
+# `de_verificat` și, la celelalte categorii potrivite, intervine fallback-ul 112
+# din generator/ajutor.py (ajutor la urgență, îndrumare în rest).
+versiune: 1
+aprobat_de: "delegare proprietar către Fable (D3), cu verificare pe surse oficiale la activare"
+aprobat_la: 2026-12-14
+politica:
+  tipuri_admise: [stat, nr_116, ong]
+  max_afisate: 2
+  valabilitate_zile: 190
+categorii:
+  suicid:
+    cuvinte_titlu: ["sinucidere", "sinucis", "suicid", "și-a luat viața", "își ia viața"]
+    exclude: []
+  copil_in_pericol:
+    cuvinte_copil: ["copil", "copii", "minor", "minori", "elev", "eleva", "bebelus", "fetita", "adolescent"]
+    exclude: []
+  violenta_domestica:
+    cuvinte_titlu: ["violență domestică", "violenței domestice", "violență în familie", "violenței în familie", "ordin de protecție", "și-a bătut soția", "și-a bătut concubina"]
+    exclude: []
+  violenta_sexuala:
+    cuvinte_titlu: ["agresiune sexuală", "agresiunii sexuale", "viol", "violată", "abuz sexual", "pornografie infantilă", "pornografiei infantile", "agresat sexual", "hărțuire sexuală"]
+    exclude: []
+  trafic_persoane:
+    cuvinte_titlu: ["trafic de persoane", "traficului de persoane", "trafic de minori", "traficului de minori", "exploatare sexuală", "exploatării sexuale", "muncă forțată"]
+    exclude: []
+  copil_disparut:
+    cuvinte_titlu: ["copil dispărut", "minor dispărut", "copii dispăruți", "fată dispărută", "băiat dispărut"]
+    exclude: []
+  dependente:
+    cuvinte_titlu: ["droguri", "supradoză", "antidrog", "dependență", "jocuri de noroc", "păcănele"]
+    exclude: []
+  sanatate_mintala:
+    cuvinte_titlu: ["depresie", "anxietate", "sănătate mintală", "tulburare psihică"]
+    exclude: []
+  varstnic:
+    cuvinte_titlu: ["vârstnic", "bătrân", "pensionar singur"]
+    exclude: []
+  victime_infractions:
+    cuvinte_titlu: ["despăgubiri pentru victime", "compensații pentru victime", "victimele infracțiunilor"]
+    exclude: []
+  dezastru:
+    cuvinte_titlu: ["cutremur", "inundație", "incendiu", "explozie", "prăbușire"]
+    exclude: []
+  munte:
+    cuvinte_titlu: ["accident montan", "salvamont", "alpinist"]
+    exclude: []
+intrari:
+  - id: urgenta-112
+    nume: "Apel unic de urgență"
+    operator: "STS"
+    tip_sursa: stat
+    telefon: "112"
+    program: "non-stop, 24/7"
+    url_oficial: "https://sts.ro/en/servicii/despre-112"
+    act_normativ: "OUG nr. 34/2008, art. 2"
+    categorii: [suicid, copil_in_pericol, violenta_domestica, copil_disparut]
+    prioritate: 90
+    stare: activ
+    verificat_la: 2026-12-14
+  - id: urgenta-113-sms
+    nume: "SMS la 113 pentru persoane cu deficiențe de auz sau vorbire"
+    operator: "STS"
+    tip_sursa: stat
+    telefon: "113"
+    program: "SMS, cu înregistrare prealabilă"
+    url_oficial: "https://sts.ro/ro/servicii/despre-112/numarul-de-urgenta-113"
+    act_normativ: "OUG nr. 34/2008, art. 2 alin. (2^1)"
+    categorii: [copil_in_pericol, dezastru]
+    prioritate: 30
+    stare: activ
+    verificat_la: 2026-12-15
+  - id: anes-violenta-domestica
+    nume: "Linia gratuită pentru victimele violenței domestice"
+    operator: "ANES"
+    tip_sursa: stat
+    telefon: "0800 500 333"
+    program: "non-stop, 24/7"
+    url_oficial: "https://anes.gov.ro/asistenta-pentru-victime/call-center"
+    act_normativ: "Legea nr. 217/2003, art. 16 alin. (4) lit. a) si art. 25; Legea nr. 30/2016, art. 24 (Conventia de la Istanbul)"
+    categorii: [violenta_domestica, violenta_sexuala]
+    prioritate: 10
+    stare: activ
+    verificat_la: 2026-12-14
+  - id: copil-119
+    nume: "Telefonul copilului — abuz și neglijare"
+    operator: "ANPDCA"
+    tip_sursa: stat
+    telefon: "119"
+    program: null
+    url_oficial: "https://copii.gov.ro/1/suna-la-119-curajul-incepe-cu-un-apel"
+    act_normativ: "OUG nr. 105/2021"
+    categorii: [copil_in_pericol]
+    prioritate: 10
+    stare: activ
+    verificat_la: 2026-12-14
+  - id: copil-116111
+    nume: "Telefonul Copilului"
+    operator: "Asociația Telefonul Copilului"
+    tip_sursa: nr_116
+    telefon: "116 111"
+    program: null
+    url_oficial: "https://telefonulcopilului.ro/cum-ajutam"
+    act_normativ: "Decizia ANRCTI nr. 321/2008 (alocare ANCOM); Decizia CE 2007/116/CE"
+    categorii: [copil_in_pericol]
+    prioritate: 20
+    stare: activ
+    verificat_la: 2026-12-14
+  - id: copil-disparut-116000
+    nume: "Linia pentru copii dispăruți"
+    operator: "Asociația Telefonul Copilului"
+    tip_sursa: nr_116
+    telefon: "116 000"
+    program: "non-stop, 24/7"
+    url_oficial: "https://www.salvaticopiii.ro/copii-disparuti"
+    act_normativ: "Decizia ANRCTI nr. 321/2008 (alocare ANCOM); Decizia CE 2007/116/CE"
+    categorii: [copil_disparut]
+    prioritate: 10
+    stare: activ
+    verificat_la: 2026-12-15
+  - id: antisuicid
+    nume: "Linia antisuicid"
+    operator: "Alianța Română de Prevenție a Suicidului"
+    tip_sursa: ong
+    telefon: "0800 801 200"
+    program: "vineri-duminică, 19:00-07:00"
+    url_oficial: "https://www.antisuicid.ro/contact"
+    act_normativ: null
+    categorii: [suicid]
+    prioritate: 10
+    stare: de_verificat
+    verificat_la: 2026-12-14
+  - id: suport-emotional-116123
+    nume: "Linie de sprijin emoțional"
+    operator: "Direcția Generală de Asistență Socială a Municipiului București"
+    tip_sursa: nr_116
+    telefon: "116 123"
+    program: null
+    url_oficial: "https://www.ancom.ro/reglementare-ro/numerotatie-ro/deschidere-numere-armonizate/registrul-numerelor-scurte-armonizate-pentru-servicii-cu-caracter-social-de-forma-116-xyz-3/"
+    act_normativ: "Decizia ANRCTI nr. 321/2008 (alocare ANCOM); Decizia CE 2007/116/CE"
+    categorii: [sanatate_mintala]
+    prioritate: 20
+    stare: activ
+    verificat_la: 2026-12-15
+  - id: deprehub
+    nume: "Helpline pentru depresie"
+    operator: "DepreHUB"
+    tip_sursa: ong
+    telefon: "0374 456 420"
+    program: "non-stop, 24/7"
+    url_oficial: "https://deprehub.ro/helpline-2"
+    act_normativ: null
+    categorii: [sanatate_mintala]
+    prioritate: 10
+    stare: de_verificat
+    verificat_la: 2026-12-15
+  - id: csm-lista
+    nume: "Centre de sănătate mintală (lista oficială HG 65/2025)"
+    operator: "Ministerul Sănătății"
+    tip_sursa: stat
+    telefon: null
+    program: null
+    url_oficial: "https://legislatie.just.ro/Public/DetaliiDocument/294910"
+    act_normativ: "HG nr. 65/2025"
+    categorii: [sanatate_mintala]
+    prioritate: 30
+    stare: activ
+    verificat_la: 2026-12-15
+  - id: ana-antidrog
+    nume: "TelVerde antidrog"
+    operator: "Agenția Națională Antidrog"
+    tip_sursa: stat
+    telefon: "0800 8700 700"
+    program: null
+    url_oficial: null
+    act_normativ: null
+    categorii: [dependente]
+    prioritate: 10
+    stare: de_verificat
+    verificat_la: null
+  - id: joc-responsabil
+    nume: "Linie de ajutor pentru dependența de jocuri de noroc"
+    operator: "Asociația Joc Responsabil"
+    tip_sursa: ong
+    telefon: "0800 800 099"
+    program: "luni-vineri, 09:00-17:00"
+    url_oficial: "https://jocresponsabil.ro/primeste-ajutor/"
+    act_normativ: null
+    categorii: [dependente]
+    prioritate: 20
+    stare: de_verificat
+    verificat_la: 2026-12-15
+  - id: anitp-trafic
+    nume: "TelVerde pentru victimele traficului de persoane"
+    operator: "ANITP"
+    tip_sursa: stat
+    telefon: "0800 800 678"
+    program: null
+    url_oficial: "https://anitp.mai.gov.ro/contact"
+    act_normativ: "Legea nr. 678/2001 (infiintarea ANITP)"
+    categorii: [trafic_persoane]
+    prioritate: 10
+    stare: activ
+    verificat_la: 2026-12-14
+  - id: esc-abuz
+    nume: "Raportarea abuzului online asupra copiilor"
+    operator: "Salvați Copiii"
+    tip_sursa: ong
+    telefon: null
+    program: null
+    url_oficial: "https://www.oradenet.ro/linia-de-raportare/"
+    act_normativ: null
+    categorii: [violenta_sexuala, copil_in_pericol]
+    prioritate: 25
+    stare: de_verificat
+    verificat_la: 2026-12-15
+  - id: mj-compensatii
+    nume: "Compensații pentru victimele infracțiunilor"
+    operator: "Ministerul Justiției"
+    tip_sursa: stat
+    telefon: null
+    program: null
+    url_oficial: "https://www.just.ro/drepturile-victimelor-infractiunilor/"
+    act_normativ: "Legea nr. 211/2004"
+    categorii: [victime_infractions]
+    prioritate: 20
+    stare: activ
+    verificat_la: 2026-12-15
+  - id: victime-116006
+    nume: "Linie pentru victimele infracțiunilor"
+    operator: null
+    tip_sursa: nr_116
+    telefon: "116 006"
+    program: null
+    url_oficial: null
+    act_normativ: null
+    categorii: [victime_infractions]
+    prioritate: 10
+    stare: de_verificat
+    verificat_la: null
+  - id: dgaspc-lista
+    nume: "Direcțiile Generale de Asistență Socială și Protecția Copilului (lista pe județe)"
+    operator: null
+    tip_sursa: stat
+    telefon: null
+    program: null
+    url_oficial: "https://copii.gov.ro/1/date-de-contact-dgaspc-uri/"
+    act_normativ: "Legea nr. 272/2004, art. 91 (telefonul copilului la fiecare DGASPC)"
+    categorii: [varstnic]
+    prioritate: 20
+    stare: activ
+    verificat_la: 2026-12-15
+  - id: telefonul-varstnicului
+    nume: "Telefonul Vârstnicului"
+    operator: "Fundația Regală Margareta a României"
+    tip_sursa: ong
+    telefon: "0800 460 001"
+    program: "luni-vineri 08:00-20:00, sâmbătă 08:00-16:00"
+    url_oficial: "https://fundatiaregala.ro/telefonul-varstnicului/"
+    act_normativ: null
+    categorii: [varstnic]
+    prioritate: 10
+    stare: de_verificat
+    verificat_la: 2026-12-15
+  - id: fii-pregatit
+    nume: "Ghid pentru situații de urgență"
+    operator: "Departamentul pentru Situații de Urgență"
+    tip_sursa: stat
+    telefon: null
+    program: null
+    url_oficial: "https://fiipregatit.ro/ghiduri"
+    act_normativ: "OUG nr. 1/2014 (infiintarea DSU); OUG nr. 21/2004 (SNMSU)"
+    categorii: [dezastru]
+    prioritate: 10
+    stare: activ
+    verificat_la: 2026-12-15
+  - id: salvamont
+    nume: "Dispeceratul Salvamont"
+    operator: "Asociația Națională a Salvatorilor Montani din România"
+    tip_sursa: stat
+    telefon: "0725 826 668"
+    program: null
+    url_oficial: "https://www.salvamontromania.ro/dispecerat.php"
+    act_normativ: "HG nr. 77/2003 (organizarea activitatii de salvare montana)"
+    categorii: [munte]
+    prioritate: 10
+    stare: activ
+    verificat_la: 2026-12-15

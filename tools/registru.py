@@ -191,9 +191,11 @@ def ids_din_toate_refurile() -> set[int]:
     return gasite
 
 
-def _next_id(rows: list[dict]) -> str:
+def _next_id(rows: list[dict], din_refuri: set[int] | None = None) -> str:
+    # `din_refuri` lasa apelantul sa citeasca refurile o singura data: sync adauga zeci de randuri,
+    # iar fara asta fiecare rand relua un `git show` pe fiecare ref si sync-ul nu mai termina.
     nums = {int(m.group(1)) for r in rows if (m := re.fullmatch(r"IZZ-(\d+)", r["id"]))}
-    nums |= ids_din_toate_refurile()
+    nums |= ids_din_toate_refurile() if din_refuri is None else din_refuri
     return f"IZZ-{max(nums, default=0) + 1:04d}"
 
 
@@ -323,6 +325,7 @@ def cmd_sync(_args) -> int:
         return 1
 
     noi, fara_motiv = 0, []
+    din_refuri = ids_din_toate_refurile()
     # Cronologic crescator, ca IZZ-0001 sa fie primul PR din proiect: id-urile devin monotone in
     # timp, deci un id mai mare inseamna mereu „mai recent" fara sa te uiti la coloana `data`.
     for pr in sorted(json.loads(raw), key=lambda p: p["number"]):
@@ -337,7 +340,7 @@ def cmd_sync(_args) -> int:
             stare, data = "propus", pr["createdAt"][:10]
         sha = ((pr.get("mergeCommit") or {}).get("oid") or "")[:8]
         rand = {
-            "id": _next_id(rows), "data": data, "zona": _zona_din_titlu(pr["title"]),
+            "id": _next_id(rows, din_refuri), "data": data, "zona": _zona_din_titlu(pr["title"]),
             "titlu": pr["title"], "stare": stare,
             "decident": (pr.get("author") or {}).get("login", "?"),
             "dovada": eticheta + (f" {sha}" if sha else ""), "motiv": "", "leaga": "",

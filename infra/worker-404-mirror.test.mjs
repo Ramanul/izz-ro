@@ -136,6 +136,26 @@ test("header and body stalls have finite deadlines and cancel bodies", async () 
   }
 });
 
+test("articolul mai vechi decat TTL primeste banner de arhiva si noindex (D4)", async () => {
+  const pub = new Date(Date.now() - 100 * 86400000).toISOString();
+  const htmlVechi = `<!doctype html><html><head><meta property="article:published_time" content="${pub}"></head><body><main><p>Text</p></main></body></html>`;
+  const { response } = await serve({ origin: () => new Response(htmlVechi, { headers: { "content-type": "text/html" } }) });
+  assert.equal(response.status, 200);
+  const text = await response.text();
+  assert.ok(text.includes("data-arhiva"));
+  assert.ok(text.includes("Arhivă"));
+  assert.equal(response.headers.get("x-robots-tag"), "noindex");
+});
+
+test("articolul din fereastra TTL nu primeste banner (D4)", async () => {
+  const pub = new Date(Date.now() - 5 * 86400000).toISOString();
+  const htmlProaspat = `<!doctype html><html><head><meta property="article:published_time" content="${pub}"></head><body><main><p>Text</p></main></body></html>`;
+  const { response } = await serve({ origin: () => new Response(htmlProaspat, { headers: { "content-type": "text/html" } }) });
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), htmlProaspat);
+  assert.equal(response.headers.get("x-robots-tag"), null);
+});
+
 test("pagina de articol iese din fereastra TTL -> oglinda", () => {
   assert.equal(e_cale_de_oglinda("/local/un-articol-vechi/"), true);
   assert.equal(e_cale_de_oglinda("/politic/alt-articol"), true);

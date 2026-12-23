@@ -245,3 +245,74 @@ def test_jobul_mirror_ruleaza_plafonul_dupa_publicare():
     assert job.index("Publica pe mirror") < job.index("curata_oglinda.py plafon --aplica"), (
         "plafonul trebuie să ruleze DUPĂ publicare, altfel măsoară arborele de dinainte")
     assert "MIRROR_DEPLOY_KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}" in job
+
+
+def test_retragerea_sterge_tot_directorul_paginii(oglinda):
+    inainte = _git(oglinda, "rev-parse", masurare.RAMURA)
+    uri = oglinda.as_uri()
+    rezultat = curata.retrage(uri, aplica=True, pagini={"/local/a-1/", "/sport/lipsa/"}, tinta=uri)
+    assert rezultat["sterse"] == ["local/a-1"]
+    assert _git(oglinda, "rev-parse", f"{masurare.RAMURA}~1") == inainte   # fara rescriere de istoric
+    ramase = _git(oglinda, "ls-tree", "-r", "--name-only", masurare.RAMURA).splitlines()
+    assert not [c for c in ramase if c.startswith("local/a-1/")]
+    assert "local/b-2/index.html" in ramase
+    # A doua rulare nu mai gaseste nimic, deci nu adauga un commit gol.
+    assert curata.retrage(uri, aplica=True, pagini={"/local/a-1/"}, tinta=uri)["commit"] is None
+
+
+def test_simularea_retragerii_nu_publica(oglinda):
+    inainte = _git(oglinda, "rev-parse", masurare.RAMURA)
+    uri = oglinda.as_uri()
+    assert curata.retrage(uri, aplica=False, pagini={"/local/a-1/"}, tinta=uri)["fisiere"] == 4
+    assert _git(oglinda, "rev-parse", masurare.RAMURA) == inainte
+
+
+@pytest.mark.parametrize("pagina", ["/local/", "/local/130/", "/local/../og/", "local/a-1/", "/og/x/",
+                                    "/local/a-1?ref=1/", "/local/A-1/"])
+def test_retragerea_refuza_o_cale_care_nu_e_articol(pagina):
+    with pytest.raises(curata.Refuz):
+        curata.selecteaza_retrase({"local/a-1/index.html": "s"}, {pagina})
+
+
+def test_prefixul_nu_prinde_slugul_vecin():
+    fisiere = {"local/a-1/index.html": "s", "local/a-10/index.html": "s"}
+    assert curata.selecteaza_retrase(fisiere, {"/local/a-1/"}) == ["local/a-1/index.html"]
+
+
+def test_calea_gresita_e_refuzata_inainte_de_clonare(tmp_path):
+    # Sursa nu exista: daca s-ar clona intai, eroarea ar fi de git, nu Refuz.
+    with pytest.raises(curata.Refuz):
+        curata.retrage((tmp_path / "nu-exista").as_uri(), aplica=False, pagini={"/local/"})
+
+
+def test_subdirectoarele_paginii_nu_se_numara_ca_pagini():
+    fisiere = ["local/a-1/index.html", "local/a-1/img/x.jpg", "sport/b/index.html"]
+    assert curata.pagini_din(fisiere) == ["local/a-1", "sport/b"]
+
+
+def test_fara_pagini_nu_cloneaza(tmp_path):
+    # Sursa nu exista: o clonare ar pica; lista goala trebuie sa iasa inainte.
+    rezultat = curata.retrage((tmp_path / "nu-exista").as_uri(), aplica=True, pagini=set())
+    assert rezultat == {"fisiere": 0, "commit": None, "sterse": []}
+
+
+@pytest.mark.parametrize("in_ttl,cod", [(0, 0), (7, 1)])
+def test_taierea_paginilor_inca_active_inroseste_jobul(monkeypatch, capsys, in_ttl, cod):
+    """Luni la rand plafonul a taiat pagini pe care publicarea urmatoare le readucea, tacut."""
+    monkeypatch.setattr(masurare, "arbore", lambda: {"local/a/index.html": 960 * masurare.MB})
+    monkeypatch.setattr(masurare, "cere_api", lambda _c: {"size": 1})
+    monkeypatch.setattr(masurare, "raport", lambda *_a: "")
+    monkeypatch.setattr(masurare, "publica_raport", lambda _t: None)
+    monkeypatch.setattr(curata, "taie_la_plafon", lambda *_a: {
+        "pagini": 9, "eliberat": 110 * masurare.MB, "commit": "x", "sterse": [], "in_ttl": in_ttl})
+    assert curata.comanda_plafon(True) == cod
+    assert ("::error::plafon: 7 din paginile taiate" in capsys.readouterr().out) is bool(in_ttl)
+
+
+def test_taierea_numara_paginile_din_fereastra(oglinda, monkeypatch):
+    monkeypatch.setattr(curata, "MAX_FRACTIE", 1.0)
+    marimi = {"local/a-1/index.html": 130 * masurare.MB, "portraits/x.webp": 820 * masurare.MB}
+    uri = oglinda.as_uri()
+    for ttl, asteptat in ((1, 0), (3650, 1)):
+        monkeypatch.setattr(curata.config, "ARTICLE_TTL_DAYS", ttl)
+        assert curata.taie_la_plafon(uri, False, marimi, AZI.replace(month=12))["in_ttl"] == asteptat

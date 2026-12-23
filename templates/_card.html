@@ -8,9 +8,12 @@
     ARTA GENERATĂ NU SE MAI DESENEAZĂ PE CARD: 58 de compoziții inline insemnau ~455 KB din
     prima pagina (76% din greutate). Cardul fara fotografie e tipografic, ca intr-un ziar;
     compozitiile rămân pe pagina de articol, unde cititorul chiar le priveste.
-    Fotografia REALA rămâne fisier (`art_path`), cu <picture> si lazy-load. -#}
+    Fotografia REALA rămâne fisier (`art_path`), cu <picture> si lazy-load.
+    La subiect greu de pagina (D1+D5): miniatura dispare complet — cardul ramane
+    tipografic, ca insigna sa nu anunțe o moarte cu chipul victimei. -#}
+  {%- set greu_pg = a | subiect_greu_pagina %}
 <article class="card{% if lead %} lead{% endif %}{% if extra %} {{ extra }}{% endif %}{% if a.model == 'C' %} card-c{% endif %}" data-cat="{{ a.category }}" data-source="{{ a.source_name }}" data-title="{{ a.title }}"{% if a.judet %} data-judet="{{ a.judet }}"{% endif %}>
-  {% if a.art_path or a.image_url %}<a class="card-media card-media--fullbleed" href="{{ base }}/{{ a.category }}/{{ a.slug }}/" tabindex="-1" aria-hidden="true"><picture>{% if a.art_webp %}<source srcset="{{ base }}{{ a.art_webp }}" type="image/webp">{% endif %}<img src="{% if a.art_path %}{{ base }}{{ a.art_path }}{% else %}{{ a.image_url }}{% endif %}" alt="" loading="lazy" decoding="async" width="960" height="504" sizes="(min-width: 1000px) 360px, (min-width: 640px) 45vw, 100vw"></picture></a>
+  {% if (a.art_path or a.image_url) and not greu_pg %}<a class="card-media card-media--fullbleed" href="{{ base }}/{{ a.category }}/{{ a.slug }}/" tabindex="-1" aria-hidden="true"><picture>{% if a.art_webp %}<source srcset="{{ base }}{{ a.art_webp }}" type="image/webp">{% endif %}<img src="{% if a.art_path %}{{ base }}{{ a.art_path }}{% else %}{{ a.image_url }}{% endif %}" alt="" loading="lazy" decoding="async" width="960" height="504" sizes="(min-width: 1000px) 360px, (min-width: 640px) 45vw, 100vw"></picture></a>
   {% if a.art_credit %}{{ credit_foto({'credit': a.art_credit}) }}{% endif %}
   {%- else %}
   {#- Portret licentiat (Wikimedia) — NU compozitia generata. Chip mic, o singura data pe
@@ -18,13 +21,13 @@
       de carduri. Portretul cu atribuire obligatorie poarta creditul COMPLET vizibil sub el —
       fara credit n-are voie pe card (content/legal/images.md). -#}
   {%- set pr = a.art_style.portret if a.art_style else none %}
-  {%- set pr_ok = pr and (portret_nou is not defined or portret_nou(pr.img)) %}
+  {%- set pr_ok = pr and not greu_pg and (portret_nou is not defined or portret_nou(pr.img)) %}
   {%- if pr_ok %}{% set t = pr.taiere %}
   <a class="card-face" href="{{ base }}/{{ a.category }}/{{ a.slug }}/" tabindex="-1" aria-hidden="true"><img class="card-face-img{% if t %} art-portret--fata{% endif %}" src="/{{ pr.img }}" alt="{{ pr.name }}" loading="lazy" decoding="async" width="96" height="96"{% if t %} style="--pw:{{ t.pw }}%;--px:{{ t.px }}%;--py:{{ t.py }}%"{% endif %}></a>
   {%- if pr.credit %}{{ credit_foto(pr) }}{% endif %}
   {%- endif %}
   {%- endif %}
-  <p class="card-kicker"><span class="badge{% if a.model == 'C' %} c{% endif %}">{{ a.category | cat_label }}</span>{% if a.anunt_fara_corp %} <span class="badge-extra">Anunț oficial</span>{% endif %}</p>
+  <p class="card-kicker"><span class="badge{% if a.model == 'C' %} c{% endif %}">{{ a.category | cat_label }}</span>{% if a.anunt_fara_corp %} <span class="badge-extra">Anunț oficial</span>{% endif %}{% if a | subiect_greu %} <span class="badge-extra subiect-greu">Subiect greu</span>{% endif %}</p>
   {% if a.moderation_note %}<p class="moderation-note">{{ a.moderation_note }}</p>{% endif %}
   {#- h3, nu h2: pe prima pagină titlul de știre stă sub un <h2> de secțiune, iar șaptezeci
       de h2-uri egale nu spuneau lui Google nimic ierarhic (raportul de SEO de pe 7 nov 2026,

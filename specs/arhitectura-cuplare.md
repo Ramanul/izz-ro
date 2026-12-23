@@ -9,6 +9,7 @@
 
 ## 1. Întrebarea de la care a pornit
 
+<!-- citat-aprobat: proprietarul, în cuvintele lui -->
 Proprietarul, textual: *„cum ar trebui să restructurăm codul ca structurile să fie cât mai
 independente una de alta, astfel încât când trebuie să modific ceva să modific cât mai puțin
 — să nu trebuiască să modific o ramură care poartă 10 rămurele și 200 de fructe, doar ca să

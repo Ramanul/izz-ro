@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% set pagina_usoara = pagini_usoare %}
 {% block title %}{{ a.display_title or a.title }} — {{ site.name }}{% endblock %}
 {# meta/og description taiata la limita SERP (~158c, la cuvant); corpul ramane intreg #}
 {# anuntul oficial n-are corp: meta description ar iesi GOALA (regresie SEO masurabila), asa ca
    spune faptul verificabil — cine a publicat anuntul — fara sa rezume ce nu s-a citit #}
 {% block description %}{% if a.anunt_fara_corp %}Anunț oficial publicat de {{ a.source_name }}.{% else %}{{ (a.synthesis if a.model == 'C' else a.teaser) | truncate(154, False, '…', 0) }}{% endif %}{% endblock %}
 {% block og_type %}article{% endblock %}
-{% block body_attrs %} data-category="{{ a.category }}" data-source="{{ a.source_name }}" data-title="{{ a.title }}"{% endblock %}
+{% block body_attrs %}{% if not pagini_usoare %} data-category="{{ a.category }}" data-source="{{ a.source_name }}" data-title="{{ a.title }}"{% endif %}{% endblock %}
 {% block head_extra %}
   <meta property="article:published_time" content="{{ a.published }}">
   {%- if a.ai_generat %}
@@ -15,8 +16,9 @@
   <meta name="digitalSourceType" content="trainedAlgorithmicMedia">
   {%- endif %}
 {% endblock %}
+{% block head_extra_usoara %}{{ self.head_extra() }}{% endblock %}
 {% block content %}
-<div class="progress" aria-hidden="true"></div>
+{% if not pagini_usoare %}<div class="progress" aria-hidden="true"></div>{% endif %}
 <nav class="breadcrumbs" aria-label="Breadcrumb">
   <a href="{{ base }}/">{{ site.name }}</a>
   <span class="sep">/</span>
@@ -31,6 +33,7 @@
      numele categoriei. Verificat prin masurare: cu `data-pagefind-body` pus pe <article>
      intreg, termenul „Rezumat" se potrivea pe toate paginile (eticheta de incredere) si
      „octombrie" pe toate din luna aia (meta cu data). -#}
+  {% if not pagini_usoare %}
   <span data-pagefind-filter="categorie: {{ a.category }}"></span>
   {% if a.tip_anunt %}
   <span data-pagefind-filter="tip: {{ a.tip_anunt }}"></span>
@@ -41,6 +44,7 @@
      cu microsecunde — amestecate cu restul, ordinea intre doua evenimente din aceeasi secunda
      ar depinde de punct, nu de timp. -#}
   <span data-pagefind-sort="data: {{ a.published[:19] }}"></span>
+  {% endif %}
   {#- Kicker: categoria si starea intr-un singur rand, nu doua etichete suprapuse.
       Textul de stare rămâne neschimbat (e contract editorial, vezi test_render_dialectic);
       se schimba doar asezarea. -#}
@@ -53,6 +57,19 @@
   {# `data-pagefind-body` marcheaza CE se indexeaza: titlul si rezumatul, nimic altceva. Greutatea
      mai mare pe titlu face ca o potrivire in titlu sa iasa deasupra uneia din corp. -#}
   <h1 data-pagefind-body data-pagefind-weight="3">{{ a.display_title or a.title }}</h1>
+  {% set greu_pg = a | subiect_greu_pagina %}
+  {% if greu_pg %}
+  <p class="subiect-greu-nota" role="note"><strong>Subiect greu.</strong> Acest text vorbește despre moarte sau violență, rezumat automat de un program care nu simte. <a href="{{ base }}/{{ a.category }}/">Treci la alte știri din {{ a.category | cat_label }}</a></p>
+  {% set ajutor = a | ajutor_pentru %}
+  {% if ajutor %}
+  <aside class="ajutor-lista" aria-label="Ajutor și sprijin">
+    <p><strong>Ai nevoie de ajutor sau sprijin?</strong></p>
+    <ul>
+      {% for e in ajutor %}<li>{{ e.nume }}{% if e.operator %} ({{ e.operator }}){% endif %}{% if e.telefon %}: <a href="tel:{{ e.telefon_digits }}">{{ e.telefon }}</a>{% endif %}{% if e.program %} · {{ e.program }}{% endif %}{% if e.url_oficial %} · <a href="{{ e.url_oficial | href_extern }}" target="_blank" rel="noopener noreferrer">pagina oficială</a>{% endif %}</li>{% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+  {% endif %}
   {% if a.moderation_note %}
   <aside class="notice moderation-notice" aria-label="Moderare manuală">
     <p><strong>{{ a.moderation_note }}</strong></p>
@@ -85,12 +102,13 @@
     {% if a.updated_human %}<span class="article-updated">Actualizat: {{ a.updated_human }}</span>{% endif %}
     {% if a.ai_generat %}<span class="ai-mark"><img src="{{ base }}/static/icons/ai-generated.svg" alt="" width="18" height="18"><a href="{{ base }}/legal/method/">Titlu și rezumat sintetizate automat</a></span>{% endif %}
   </div>
+  <p class="articol-sesizari"><a href="{{ base }}/legal/corrections/">Corecții</a> · <a href="{{ base }}/legal/ranit/?url={{ (site.url ~ '/' ~ a.category ~ '/' ~ a.slug ~ '/') | urlencode }}">M-a rănit</a> · <a href="mailto:contact@izz.ro?subject=Raport%20eroare%20IZZ.ro&amp;body=Pagina%3A%20%0A%0ACe%20trebuie%20corectat%3A%0A%0ASursa%20sau%20contextul%20relevant%3A">Raportează o eroare</a></p>
 
   {#- Banda de context: unde se intampla si despre ce e vorba, inainte de corp. Cine ajunge
       pe articol dintr-un link nu stia pana acum decat categoria, scrisa deasupra titlului;
       subiectele apareau abia la coada paginii. Județul rămâne text (fara link ghicit). -#}
   {% if a.judet or topics %}
-  <div class="context" aria-label="Context">
+  <div class="context" role="group" aria-label="Context">
     <span class="ctx-label">Context</span>
     {% set jl = (a.judet | judet_label) if a.judet else '' %}
     {% if a.judet %}<span class="chip">{{ jl }}</span>{% endif %}
@@ -104,7 +122,7 @@
      poarta legenda completa de mai jos. Nu exista pe carduri, in hero sau in og:image. #}
   {% set art_src = a.photo_path or a.art_path %}
   {% set art_src_webp = a.photo_webp if a.photo_path else a.art_webp %}
-  {% if art_src %}
+  {% if art_src and not greu_pg %}
   <figure class="article-art-fig">
     <picture>
       {% if art_src_webp %}<source srcset="{{ base }}{{ art_src_webp }}" type="image/webp">{% endif %}
@@ -114,7 +132,7 @@
     <figcaption class="art-credit">{% if a.lead_credit.kind == 'locality' %}Ilustrație: {{ a.lead_credit.name }}. {% elif a.lead_credit.kind == 'oficial' %}Fotografie oficială{% if a.lead_credit.sursa %} ({{ a.lead_credit.sursa }}{% if a.lead_credit.data_poza %}, {{ a.lead_credit.data_poza }}{% endif %}){% endif %}. {% endif %}Foto: {% if a.lead_credit.artist %}{{ a.lead_credit.artist }} · {% endif %}<a href="{{ a.lead_credit.page | href_extern }}"{# nosemgrep: generic.html-templates.security.var-in-href.var-in-href #} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · {% if a.lead_credit.license_url %}<a href="{{ a.lead_credit.license_url | href_extern }}" target="_blank" rel="noopener noreferrer">{{ a.lead_credit.license }}</a>{% else %}{{ a.lead_credit.license }}{% endif %}{% if a.photo_path %} · decupat de IZZ.ro{% endif %}</figcaption>
     {% endif %}
   </figure>
-  {% elif arhiva %}
+  {% elif arhiva and not greu_pg %}
   {#- Fara fotografie de la eveniment: portretul de ARHIVA al omului din titlu, compact si
       etichetat ca atare (render._foto_arhiva). Decorul generat nu se mai deseneaza pe pagina
       de articol — auditul din 2026-10-17, sect. 6.2: repeta categoria si data si impinge
@@ -233,6 +251,8 @@
     </ol>
   </section>
   {% endif %}
+  {% if intrebari and not pagini_usoare %}{% include '_intrebari.html' %}{% endif %}
+  <span id="surse"></span>
   <div class="sources-box">
     <h2>{{ 'Sursă' if srcs | length == 1 else 'Surse' }}</h2>
     <ul>
@@ -245,7 +265,7 @@
     {% if a.editorial %}{% include '_editorial_context.html' %}{% endif %}
     {% set editorial_relations = a.editorial_relations %}{% include '_editorial_relations.html' %}
   </div>
-  {% if people %}
+  {% if people and not greu_pg %}
   <h2 class="people-title">În imagini</h2>
   <div class="people">
     {% for p in people %}
@@ -259,24 +279,32 @@
     {% endfor %}
   </div>
   {% endif %}
-  {# share: linkuri simple, fara scripturi/trackere externe -> zero cost GDPR/perf #}
+  {# share: linkuri simple, fara scripturi/trackere externe -> zero cost GDPR/perf.
+     La subiect greu (D5 Fable): fără butoane sociale — adresa se copiază cu un
+     pas de gândire în plus, dar rămâne trimitabilă pentru corectie si raspundere. #}
+  {% if pagini_usoare %}
+  {% elif greu_pg %}
+  <p class="share"><button type="button" data-copiaza-adresa="{{ canonical }}">Copiază adresa</button> <span id="copiaza-confirmare" role="status" hidden>Adresă copiată — o poți trimite mai departe.</span></p>
+  {% else %}
   <p class="share">Distribuie:
     <a href="https://www.facebook.com/sharer/sharer.php?u={{ canonical | urlencode }}" target="_blank" rel="noopener noreferrer">Facebook</a> ·
     <a href="https://twitter.com/intent/tweet?url={{ canonical | urlencode }}&text={{ a.title | urlencode }}" target="_blank" rel="noopener noreferrer">X</a> ·
     <a href="https://wa.me/?text={{ (a.title ~ ' ' ~ canonical) | urlencode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a> ·
     <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ canonical | urlencode }}" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
     <a href="mailto:?subject={{ a.title | urlencode }}&body={{ canonical | urlencode }}">E-mail</a></p>
-  {% if related %}
+  {% endif %}
+  {% if related and not pagini_usoare %}
   <nav class="related" aria-label="Articole conectate">
     <h2>Articole conectate</h2>
     <ul>
       {% for r in related %}
       <li><a href="{{ base }}/{{ r.category }}/{{ r.slug }}/">{{ r.title }}</a>
-        <span class="related-meta">{{ r.category }} · {{ r.published_human }}</span></li>
+        <span class="related-meta">{{ r.category | cat_label }} · {{ r.published_human }}</span></li>
       {% endfor %}
     </ul>
   </nav>
   {% endif %}
 </article>
+{% if intrebari and intrebari.bara and not pagini_usoare %}<script defer src="{{ base }}/static/intreaba.js?v={{ asset_ver['intreaba.js'] }}"></script>{% endif %}
 {% endblock %}
 

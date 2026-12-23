@@ -181,6 +181,31 @@ function validHtml(bytes) {
   return /<html[\s>]/i.test(html) && /<\/html\s*>/i.test(html);
 }
 
+// D4 (Fable, 14.12.2026): un articol servit din oglinda dupa iesirea din
+// fereastra de actualitate ("TTL") pastreaza adresa, dar spune asta vizibil
+// si primeste noindex — sursa originala e cea care trebuie gasita in cautari,
+// nu rezumatul vechi. Pragul e sincronizat cu `ARTICLE_TTL_DAYS` din
+// `generator/config.py` (verificat de testul Python de sincronizare).
+const TTL_ARHIVA_ZILE = 90;
+
+function e_articol(pathname) {
+  const seg = pathname.split("/").filter(Boolean);
+  return seg.length === 2 && CATEGORII.has(seg[0]) && !DOAR_CIFRE.test(seg[1] || "");
+}
+
+export function bannerArhiva(html, acum = new Date()) {
+  const m = html.match(/article:published_time" content="([^"]+)"/);
+  if (!m) return null;
+  const publicat = Date.parse(m[1]);
+  if (Number.isNaN(publicat)) return null;
+  if (!((acum.getTime() - publicat) / 86400000 > TTL_ARHIVA_ZILE)) return null;
+  const zi = m[1].slice(0, 10);
+  const aside = `<aside data-arhiva style="border:1px solid #8a8a8a;padding:.8rem 1rem;margin:1rem auto;max-width:46rem;font-family:Georgia,serif"><p><strong>Arhivă:</strong> articol publicat la <time datetime="${zi}">${zi}</time>, ieșit din fereastra de actualitate a IZZ.ro. Informațiile pot fi depășite; sursa rămâne publicația originală.</p></aside>`;
+  if (/<main[\s>]/i.test(html)) return html.replace(/<main[^>]*>/i, (deschidere) => deschidere + aside);
+  if (/<body[^>]*>/i.test(html)) return html.replace(/<body[^>]*>/i, (deschidere) => deschidere + aside);
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const raspuns = await env.ASSETS.fetch(request);
@@ -210,9 +235,17 @@ export default {
             throw new Error("archive MIME mismatch");
           }
           if (request.method === "HEAD") return { body: null, type };
-          const body = await readBounded(upstream, type.startsWith("image/") ? 8388608 : 1048576, signal);
+          let body = await readBounded(upstream, type.startsWith("image/") ? 8388608 : 1048576, signal);
           if (type === "text/html" && !validHtml(body)) throw new Error("invalid archive HTML");
-          return { body, type };
+          let arhiva = false;
+          if (type === "text/html" && e_articol(pathname)) {
+            const marcat = bannerArhiva(new TextDecoder("utf-8").decode(body));
+            if (marcat) {
+              body = new TextEncoder().encode(marcat);
+              arhiva = true;
+            }
+          }
+          return { body, type, arhiva };
         } finally { discard(upstream); }
       }, 2000);
       if (result.redirect) {
@@ -223,11 +256,11 @@ export default {
       }
       if (!result.type) return local404(raspuns, request, env, result.absent);
       discard(raspuns);
-      return new Response(result.body, {
-        headers: headersFor(result.type === "text/html" ? "text/html; charset=utf-8" : result.type,
-          "public, max-age=0, s-maxage=300, must-revalidate",
-          { csp: result.type !== "text/html" }),
-      });
+      const headers = headersFor(result.type === "text/html" ? "text/html; charset=utf-8" : result.type,
+        "public, max-age=0, s-maxage=300, must-revalidate",
+        { csp: result.type !== "text/html" });
+      if (result.arhiva) headers.set("x-robots-tag", "noindex");
+      return new Response(result.body, { headers });
     } catch {
       return local404(raspuns, request, env);
     }

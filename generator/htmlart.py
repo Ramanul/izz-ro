@@ -30,7 +30,7 @@ import math
 import os
 import re
 
-from . import config, geo
+from . import config, geo, ton
 from .util import url_https
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1012,10 +1012,13 @@ def _portrete_toate() -> dict[str, dict]:
                     rec = {"img": img, "name": (v.get("name") or k).strip(),
                            "taiere": (incadrare.get(img) or {}).get("taiere"),
                            "credit_required": not _CREDIT_FREE_RE.match(lic)}
-                    if rec["credit_required"]:
-                        page = url_https(v.get("page"))
-                        if not page:
-                            continue   # fara pagina-sursa https creditul ar fi incomplet sau nesigur
+                    page = url_https(v.get("page"))
+                    if rec["credit_required"] and not page:
+                        continue   # fara pagina-sursa https creditul ar fi incomplet sau nesigur
+                    if page:
+                        # Creditul se ataseaza si portretelor PD/CC0: cardul il
+                        # arata mereu cand exista metadate, ca provenienta sa nu
+                        # dispara doar pentru ca licenta nu o cere (audit vizual V7).
                         rec["credit"] = {"artist": (v.get("artist") or "").strip(), "page": page,
                                          "license": lic, "license_url": license_url_cc(lic)}
                     out[k] = rec
@@ -1044,6 +1047,11 @@ def _portret_card(a: dict) -> dict | None:
     (previzualizarea sociala) nu foloseste functia asta: acolo nu exista loc de credit.
     """
     if not (a.get("entities") or []):
+        return None
+    # D5: la subiect greu pagina niciun sablon nu arata chipul (card/hero
+    # suprima miniatura) — nici nu-l inscriem la copiere, altfel fisierul
+    # ajunge orfan in output (bijecția din test_portrete_doar_folosite).
+    if ton.subiect_greu_pagina_articol(a):
         return None
     libere, toate = _portrete_libere(), _portrete_toate()
     ales = subiect_titlu(a, libere, toate)
