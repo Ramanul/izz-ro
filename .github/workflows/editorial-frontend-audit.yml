@@ -61,10 +61,16 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/izz-before" "$BASE_SHA"
           # Both revisions render the exact PR-head article snapshot; news churn is not a code delta.
           cp "$GITHUB_WORKSPACE/data/articles.json" "$RUNNER_TEMP/izz-before/data/articles.json"
+          # The same measuring script for both, so a change to it is never read as a site change.
+          cp "$GITHUB_WORKSPACE/tools/audit.sh" "$RUNNER_TEMP/izz-before/tools/audit.sh"
           # Retention can remove a formerly pinned article. Compare an actual route
           # present in both builds, then keep it fixed across all six measurements.
-          (cd "$RUNNER_TEMP/izz-before" && python -m generator.main --render-only >/dev/null)
+          # Each revision renders once, both at the same time; the six measurements reuse it.
+          (cd "$RUNNER_TEMP/izz-before" && python -m generator.main --render-only >/dev/null) &
+          before_pid=$!
           python -m generator.main --render-only >/dev/null
+          wait "$before_pid"
+          export AUDIT_SKIP_RENDER=1
           export ARTICLE_PATH="$(python - <<'PY'
           import os
           from pathlib import Path
