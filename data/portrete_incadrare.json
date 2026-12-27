@@ -11527,6 +11527,11 @@
 "py": -8.8
 }
 },
+"portraits/joao-pedro.jpg": {
+"fete": 1,
+"respins": "fata-mica",
+"sha256": "a7c399be3bd1b8c5f76ba1f63738a2c1d68054d95762e9982dfc982ee57665f2"
+},
 "portraits/joao-pereira.jpg": {
 "fete": 1,
 "poz": "50% 41%",
@@ -15849,6 +15854,16 @@
 "pw": 100.0,
 "px": 0.0,
 "py": -7.69
+}
+},
+"portraits/michel-de-nostredame.jpg": {
+"fete": 3,
+"poz": "50% 0%",
+"sha256": "88f52e1dac6ed3ca1d233ccc8f628643ef0074bc09d5de72d977e73801b4909b",
+"taiere": {
+"pw": 133.52,
+"px": -12.66,
+"py": -15.74
 }
 },
 "portraits/michel-houellebecq.jpg": {
@@ -21641,6 +21656,16 @@
 "respins": "fata-mica",
 "sha256": "822de940bdf7d173f95a0f38d645744eae370420849539c47b8a4b0335958b7c"
 },
+"portraits/tatiana-tarasova.jpg": {
+"fete": 1,
+"poz": "50% 11%",
+"sha256": "284b6b961966f449ed5c72fffd7921bd0265f0566e7fe8163073c6de8daba1f1",
+"taiere": {
+"pw": 100.0,
+"px": 0.0,
+"py": -4.38
+}
+},
 "portraits/taylor-swift.jpg": {
 "fete": 1,
 "poz": "50% 7%",
@@ -21913,6 +21938,11 @@
 "px": -0.0,
 "py": -9.8
 }
+},
+"portraits/timothy-garton-ash.jpg": {
+"fete": 4,
+"respins": "grup",
+"sha256": "78863bfd95c7b2335c125a65f2e8c5292a994f11e99073c073180ae02e040ca5"
 },
 "portraits/tini-stoessel.jpg": {
 "fete": 1,
