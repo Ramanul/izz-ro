@@ -78950,12 +78950,6 @@
   "motiv_loc": "loc_neeligibil",
   "motiv_ent": "ent_fara_qid"
  },
- "709618a7c6d199bb": {
-  "miss": true,
-  "v": 3,
-  "motiv_loc": "loc_neeligibil",
-  "motiv_ent": "ent_nenotabila"
- },
  "a5ff3a8e5fe58395": {
   "miss": true,
   "v": 3,
@@ -78967,16 +78961,6 @@
   "v": 3,
   "motiv_loc": "loc_neeligibil",
   "motiv_ent": "ent_fara_p18"
- },
- "df40978d16eafb43": {
-  "cover": "leads/sfantul-stefan.c.jpg",
-  "art": "leads/sfantul-stefan.jpg",
-  "webp": "leads/sfantul-stefan.webp",
-  "artist": "Carlo Crivelli",
-  "license": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Saint_Stephen_(Carlo_Crivelli).jpg",
-  "name": "Sfântul Ștefan",
-  "kind": "entity"
  },
  "2e9276a24438684d": {
   "miss": true,
@@ -79052,6 +79036,138 @@
   "miss": true,
   "v": 3,
   "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "1f87fe2de3cd4d8f": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "bf428bc461f5db5e": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_licenta_sau_format"
+ },
+ "160369f78afb4f61": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_respinsa_de_judecator"
+ },
+ "b404429a4ff48ffb": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "44a9f5a57f618d07": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "648636bce8c0a005": {
+  "cover": "leads/tel-aviv.c.jpg",
+  "art": "leads/tel-aviv.jpg",
+  "webp": "leads/tel-aviv.webp",
+  "artist": "Ynhockey",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sarona_CBD_01.jpg",
+  "name": "Tel Aviv",
+  "kind": "entity"
+ },
+ "7d00c3523fb33462": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "1dea55813bfd7f71": {
+  "cover": "leads/clark-gable.c.jpg",
+  "art": "leads/clark-gable.jpg",
+  "webp": "leads/clark-gable.webp",
+  "artist": "Unknown",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Clark_Gable_Publicity_Photo,_1945.jpg",
+  "name": "Clark Gable",
+  "kind": "entity"
+ },
+ "8865fb879a5f1f12": {
+  "cover": "leads/calin-georgescu.c.jpg",
+  "art": "leads/calin-georgescu.jpg",
+  "webp": "leads/calin-georgescu.webp",
+  "artist": "AUR Alianța pentru Unirea Românilor",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:C%C4%83lin_Georgescu_in_2025.jpg",
+  "name": "Călin Georgescu",
+  "kind": "entity"
+ },
+ "e55e1b5770147c1b": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_exclus_tematic",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "61e1cde8ebde5056": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "b268a02731e4d410": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "e16bfe340d4a5e0c": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "225d8a7121742d8d": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f8b89cc320447fb1": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "7a388682b51b9264": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "e6cbfc95626c741b": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "4f879974adf6efa7": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "7ed1aca5059bccbd": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "8f61a009c246f28f": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
   "motiv_ent": "ent_fara_entitati"
  }
 }
