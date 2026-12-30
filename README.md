@@ -18,7 +18,7 @@ Când mai multe publicații relatează același eveniment, IZZ.ro le grupează �
 - **Surse la vedere:** link direct către publicațiile originale și către afirmațiile folosite în sinteză.
 - **Mai puține duplicate:** relatările despre același eveniment sunt grupate.
 - **Transparență despre AI:** automatizarea, limitele și corecțiile sunt explicate public.
-- **Proiect open source:** pipeline-ul, testele și regulile editoriale pot fi inspectate.
+- **Cod sursă public (nu este open source):** pipeline-ul, testele și regulile editoriale pot fi inspectate; codul, conținutul editorial și identitatea vizuală sunt protejate (vezi [`LICENSE`](LICENSE)). Nu acceptăm contribuții externe de cod momentan.
 
 Dacă ideea de știri grupate, atribuite și cu surse la vedere ți se pare utilă, o **stea** ajută proiectul să fie descoperit de alți cititori și contributori.
 
