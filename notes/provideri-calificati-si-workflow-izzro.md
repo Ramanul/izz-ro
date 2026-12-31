@@ -1,7 +1,7 @@
 # Furnizori calificați și workflow recomandat pentru IZZ.ro
 
-**Data cercetării:** 19 august 2026.  
-**Regulă geografică:** Asia fără China, Europa și America.  
+**Data cercetării:** 19 august 2026.
+**Regulă geografică:** Asia fără China, Europa și America.
 **Scop:** selectarea unei echipe multi-provider pentru agregare de știri în limba română, cu cost minim, calitate controlabilă și fallback rezilient.
 
 ## 1. Criterii de calificare

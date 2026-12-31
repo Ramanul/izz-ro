@@ -53,7 +53,7 @@ def test_photo_fits_failsafe_rejects_on_error():
 
 def test_build_pick_user_lists_numbered_candidates():
     u = pj.build_pick_user("Senatorul John Kennedy l-a criticat pe Trump",
-                           "Senatorul de Louisiana...", 
+                           "Senatorul de Louisiana...",
                            ["John F. Kennedy (presedinte SUA 1961-1963, 1917-1963)",
                             "John N. Kennedy (senator de Louisiana, n. 1951)"])
     for needle in ("Senatorul John Kennedy", "[0] John F. Kennedy",

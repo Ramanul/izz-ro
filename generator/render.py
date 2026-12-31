@@ -1692,7 +1692,7 @@ def build(articles: list, mod: dict | None = None) -> None:
         has_feed = len(d["articles"]) >= config.SUBJECT_FEED_MIN_ARTICLES
         co: dict = {}
         for a in d["articles"]:
-            for other in art_slugs.get(a["url"], ()):  
+            for other in art_slugs.get(a["url"], ()):
                 if other != s:
                     co[other] = co.get(other, 0) + 1
         # Departajare la egalitate de co-ocurente. Fara ea, ordinea venea din iterarea lui
@@ -3217,4 +3217,3 @@ def _write_feed(articles: list) -> None:
 def _write_corrections_feed(corrections: dict) -> None:
     _write(os.path.join(OUT_DIR, "corectii", "feed.xml"),
            publication.corrections_feed(corrections, config.SITE["url"]))
-
