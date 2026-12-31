@@ -58,7 +58,7 @@ ARGES,BASCOV,http://www.primariabascov.ro/portal/arges/bascov/beta/portal.nsf/In
 ARGES,CIOMAGESTI,http://primaria-ciomagesti.ro,no,dns_failed_real
 BACAU,ASAU,https://comunaasau.ro/ro,yes,404
 ARGES,MORARESTI,http://primariamoraresti.ro,no,dns_failed_real
-BACAU,DAMIENESTI,https://www.primariadamienesti.judetbacau.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+BACAU,DAMIENESTI,https://www.primariadamienesti.judetbacau.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 BACAU,BERESTI-TAZLAU,http://www.comunaberestitazlau.ro,no,dns_failed_real
 ARGES,MUNICIPIUL CURTEA DE ARGES,http://www.primariacurteadearges.ro/portal/arges/cda/portalcda.nsf,yes,404
 BACAU,HORGESTI,http://www.comunahorgesti.ro,no,dns_failed_real
@@ -77,7 +77,7 @@ BACAU,STANISESTI,https://primariastanisesti.ro,yes,200
 BIHOR,ORAS VALEA LUI MIHAI,http://www.valealuimihai.ro,yes,200
 BIHOR,BIHARIA,https://e.comunabiharia.ro,no,dns_failed_real
 BIHOR,ABRAMUT,http://comuna-abramut.ro,no,dns_failed_real
-BIHOR,MUNICIPIUL BEIUS,https://www.primariabeius.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+BIHOR,MUNICIPIUL BEIUS,https://www.primariabeius.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 BIHOR,CHISLAZ,http://chislaz.ro,yes,200
 BIHOR,CIUHOI,https://www.saniob.ro,yes,200
 BIHOR,CABESTI,https://cabesti-bh.ro,no,dns_failed_real
@@ -168,7 +168,7 @@ BRAILA,CIRESU,https://cjbraila.ro/dm/portal.nsf/AllByUNID/Prim%C4%83ria-Cire%C5%
 BRAILA,GEMENELE,https://cjbraila.ro/dm/portal.nsf/AllByUNID/Prim%C4%83ria-Gemenele-00019512?OpenDocument,yes,404
 BRASOV,TELIU,http://www.primariateliu.ro,yes,200
 BRAILA,VISANI,http://primariavisani.ro,no,dns_failed_real
-BRASOV,PARAU,https://comuna-parau.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+BRASOV,PARAU,https://comuna-parau.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 BIHOR,DOBRESTI,https://primdobresti.ro,no,URLError: <urlopen error timed out>
 BIHOR,DIOSIG,https://www.diosig.ro,no,URLError: <urlopen error timed out>
 BRAILA,TUDOR VLADIMIRESCU,https://www.primariatudorvladimirescu-br.ro,no,dns_failed_real
@@ -243,7 +243,7 @@ CARAS-SEVERIN,SACU,https://www.comunasacu.ro,yes,200
 CALARASI,MUNICIPIUL OLTENITA,https://www.primariaoltenita.ro,yes,200
 CLUJ,JICHISU DE JOS,https://N/A,no,fara url
 CLUJ,MARGAU,https://N/A,no,fara url
-CLUJ,BELIS,https://primariabelis.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+CLUJ,BELIS,https://primariabelis.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 CALARASI,VALCELELE,http://www.primariavilcelele.ro,no,dns_failed_real
 CLUJ,ICLOD,https://www.primariaiclod.ro,no,dns_failed_real
 CLUJ,PLOSCOS,http://www.primariaploscos.ro,no,dns_failed_real
@@ -267,7 +267,7 @@ CLUJ,SANMARTIN,https://www.primariasinmartin.ro,yes,200
 CONSTANTA,COSTINESTI,https://primariacostinesti.ro,yes,200
 CONSTANTA,HORIA,https://www.primariahoriaconstanta.ro,no,dns_failed_real
 CLUJ,POIENI,https://www.primariapoieni.ro,yes,200
-CONSTANTA,CUZA VODA,https://www.primariacuzavodact.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+CONSTANTA,CUZA VODA,https://www.primariacuzavodact.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 COVASNA,BATANI,https://nagybacon.ro/index.php/hu,yes,503
 CONSTANTA,DUMBRAVENI,https://www.primaria-dumbraveni.ro,yes,200
 CONSTANTA,CIOBANU,http://primaria-ciobanu.ro,no,dns_failed_real
@@ -388,11 +388,11 @@ GIURGIU,GRADINARI,https://primariagradinari-gr.ro,no,dns_failed_real
 GIURGIU,HOTARELE,https://primariahotarele.ro,no,dns_failed_real
 GALATI,DRAGUSENI,http://www.dragusenigalati.ro,no,dns_failed_real
 GIURGIU,IEPURESTI,http://www.primariaiepuresti.ro,no,dns_failed_real
-GIURGIU,LETCA NOUA,https://www.comunaletcanoua.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+GIURGIU,LETCA NOUA,https://www.comunaletcanoua.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 GIURGIU,MARSA,http://primariamirsa.ro,no,dns_failed_real
 GIURGIU,VANATORII MICI,http://www.primariavanatoriimici.ro,no,dns_failed_real
 GORJ,ORAS TURCENI,http://www.turceni.ro,no,dns_failed_real
-GIURGIU,STOENESTI,https://www.comunastoenesti.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+GIURGIU,STOENESTI,https://www.comunastoenesti.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 GORJ,BERLESTI,https://N/A,no,fara url
 GORJ,ALBENI,https://primariaalbeni.ro,no,dns_failed_real
 GORJ,BENGESTI-CIOCADIA,http://www.primariabengesti.ro,no,dns_failed_real
@@ -421,7 +421,7 @@ GORJ,PLOPSORU,http://www.primariaplopsoru.ro,no,dns_failed_real
 HARGHITA,FELICENI,https://N/A,no,fara url
 GORJ,PADES,http://www.primaria-pades.ro,no,dns_failed_real
 HARGHITA,LAZAREA,https://www.lazarea.ro,yes,503
-HARGHITA,CIUCSANGEORGIU,https://www.csikszentgyorgy.eu,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+HARGHITA,CIUCSANGEORGIU,https://www.csikszentgyorgy.eu,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 HARGHITA,SACEL,https://N/A,no,fara url
 HARGHITA,CIUMANI,https://www.csomafalva.info,yes,500
 HARGHITA,SANCRAIENI,https://N/A,no,fara url
@@ -433,7 +433,7 @@ HARGHITA,VARSAG,http://www.comunavarsag.ro/main,yes,404
 GORJ,STOINA,https://primariastoina.ro,no,dns_failed_real
 HARGHITA,AVRAMESTI,http://www.szentabraham.ro,yes,200
 HARGHITA,ULIES,http://www.comunaulies.ro,yes,200
-HARGHITA,CORUND,https://www.primariacorund.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+HARGHITA,CORUND,https://www.primariacorund.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 GORJ,LELESTI,https://www.primarialelesti.ro,yes,200
 HUNEDOARA,ORAS ANINOASA,https://orasulaninoasa.ro,yes,200
 HARGHITA,TOMESTI,https://www.csikszenttamas.ro/web/?lang=ro,yes,200
@@ -479,7 +479,7 @@ IASI,ANDRIESENI,http://www.primariaandrieseni.ro,no,dns_failed_real
 IALOMITA,MUNICIPIUL FETESTI,https://www.primariafetesti.ro,yes,200
 IASI,LESPEZI,https://www.primarialespezi.ro,yes,404
 IASI,VALEA SEACA,https://www.valeaseaca.ro,yes,200
-IASI,BELCESTI,https://primaria.belcesti.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+IASI,BELCESTI,https://primaria.belcesti.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 IASI,SIRETEL,https://N/A,no,fara url
 IASI,COTNARI,http://www.primaria-cotnari.ro/contact.html,no,dns_failed_real
 HARGHITA,LUNCA DE SUS,http://gyimesfelsolok.ro,yes,200
@@ -508,7 +508,7 @@ MARAMURES,ONCESTI,https://www.primariaoncesti.ro,yes,200
 MARAMURES,BAIUT,https://www.comunabaiut.ro/ari2_364-contact.html,yes,404
 ILFOV,TUNARI,https://www.primaria-tunari.ro,yes,200
 MARAMURES,REMETI,https://N/A,no,fara url
-MARAMURES,ORAS VISEU DE SUS,https://www.viseudesus.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+MARAMURES,ORAS VISEU DE SUS,https://www.viseudesus.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 MARAMURES,RUSCOVA,https://N/A,no,fara url
 MARAMURES,VADU IZEI,https://N/A,no,fara url
 MARAMURES,VIMA MICA,https://N/A,no,fara url
@@ -577,7 +577,7 @@ MURES,FANTANELE,https://www.fantanele-ms.ro,yes,200
 MURES,CRACIUNESTI,https://www.comunacraciunesti.ro,yes,200
 MURES,BRANCOVENESTI,https://www.primariabrincovenesti.ro,yes,200
 MURES,BALA,https://www.primariabala.ro,yes,200
-MARAMURES,STRAMTURA,https://www.primariastramtura.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+MARAMURES,STRAMTURA,https://www.primariastramtura.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 MURES,GALESTI,https://galesti.ro/ro,yes,404
 MURES,MADARAS,https://N/A,no,fara url
 MURES,MICA,https://www.primaria-mica.ro,yes,200
@@ -596,7 +596,7 @@ MURES,SANCRAIU DE MURES,http://www.sancraiums.ro,yes,200
 MURES,RUSII-MUNTI,https://rusiimunti.com,yes,200
 NEAMT,ORAS ROZNOV,https://www.primariaroznov.ro,yes,200
 MURES,PASARENI,https://www.pasareni.ro,yes,200
-MURES,PAPIU ILARIAN,https://papiuilarian.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+MURES,PAPIU ILARIAN,https://papiuilarian.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 MURES,VARGATA,http://ms.ovelo.ro/vargata,yes,200
 MURES,LUNCA,https://www.comunalunca.ro,yes,200
 NEAMT,BAHNA,http://www.bahna.ro,yes,200
@@ -830,7 +830,7 @@ TIMIS,PARTA,http://www.comunaparta.ro,no,dns_failed_real
 TIMIS,SECAS,https://www.primariasecas.ro,yes,200
 TIMIS,PESAC,https://www.primariapesac.ro,yes,200
 TIMIS,PERIAM,https://primatimperiam.ro,no,dns_failed_real
-TIMIS,SANANDREI,https://www.primaria-sinandrei.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+TIMIS,SANANDREI,https://www.primaria-sinandrei.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 TIMIS,TOMNATIC,http://www.primariatomnatic.ro,no,dns_failed_real
 TIMIS,SANPETRU MARE,https://www.primariasanpetrumare.ro,yes,200
 TIMIS,NADRAG,http://primarianadrag.ro,yes,200
@@ -860,7 +860,7 @@ VASLUI,GARCENI,https://www.primariagirceni.ro,no,dns_failed_real
 VALCEA,GALICEA,https://primariagalicea-valcea.ro,yes,200
 VASLUI,MUNICIPIUL VASLUI,https://www.primariavs.ro,yes,200
 VASLUI,COSTESTI,http://www.comunacostestivs.ro,no,dns_failed_real
-VASLUI,SULETEA,https://www.suletea.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of 
+VASLUI,SULETEA,https://www.suletea.ro,no,URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of
 VASLUI,PADURENI,https://www.comuna-padureni.ro,no,dns_failed_real
 VALCEA,GHIOROIU,http://www.ghioroiu.ro,yes,200
 VALCEA,GUSOENI,http://www.gusoeni.ro,yes,200

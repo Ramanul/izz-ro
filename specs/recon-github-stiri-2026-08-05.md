@@ -1083,7 +1083,7 @@ Use this option when the project is a static website to be hosted locally that d
   --maxAutodiscoverUrls      The maximum number of pages to collect when using the staticDistDir
                              option with no specified URL. Disable this limit by setting to 0.
                                                                                [number] [default: 5]
-  --staticDirFileDiscoveryDepth The maximum depth of nested folders Lighthouse will look into to discover 
+  --staticDirFileDiscoveryDepth The maximum depth of nested folders Lighthouse will look into to discover
                                 URLs on a static file folder.
                                                                                [number] [default: 2]
 
@@ -2017,7 +2017,7 @@ E singura piesă de NER românesc pe care am găsit-o împachetată ca bibliotec
 import roner
 ner = roner.NER()
 
-input_texts = ["George merge cu trenul Cluj - Timișoara de ora 6:20.", 
+input_texts = ["George merge cu trenul Cluj - Timișoara de ora 6:20.",
                "Grecia are capitala la Atena."]
 
 output_texts = ner(input_texts)

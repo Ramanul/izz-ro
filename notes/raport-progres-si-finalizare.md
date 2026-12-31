@@ -1,8 +1,8 @@
 # Raport de progres și plan de definitivare totală
 
-**Proiecte:** Agentic OS și IZZ.ro  
-**Data raportului:** 19 august 2026  
-**Branch activ pentru IZZ.ro:** `feat/multi-provider-router`  
+**Proiecte:** Agentic OS și IZZ.ro
+**Data raportului:** 19 august 2026
+**Branch activ pentru IZZ.ro:** `feat/multi-provider-router`
 **Repository:** [Ramanul/izz-ro](https://github.com/Ramanul/izz-ro)
 
 ## 1. Rezumat executiv

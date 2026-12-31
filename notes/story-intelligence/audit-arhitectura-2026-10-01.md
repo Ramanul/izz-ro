@@ -281,7 +281,7 @@ cititor.
 **Etapa 3 — Contradicții + timeline determinist.**
 - Conținut: `contradictions` opțional în același răspuns C (text scurt + sursele în conflict);
   `timeline` construită FĂRĂ AI la fiecare absorbție: {published, title, url} pentru fiecare
-  membru al story-ului, sortată — datele există deja pe iteme. 
+  membru al story-ului, sortată — datele există deja pe iteme.
 - Fișiere: `generator/process.py` (câmpul contradictions), `generator/main.py` (agregarea
   timeline la combinare), `tests/test_story_timeline.py` (nou).
 
@@ -299,7 +299,7 @@ cititor.
   deja existent în `attach_recent`, doar candidatii devin rep-urile C); prag NEschimbat față de
   azi la prima livrare (doar候选人 extinși), recalibrat doar cu probe over/under-merge pe corpus
   real, cum cere CLAUDE.md §7.
-- Fișiere: `generator/cluster.py` (`attach_recent`), `generator/main.py` (apelul), 
+- Fișiere: `generator/cluster.py` (`attach_recent`), `generator/main.py` (apelul),
   `tools/qa_check.py` (metricate story: sinteze separate pe acelasi eveniment), tests.
 
 Cost total estimat al planului: 0 apeluri AI suplimentare pe rulare, 0 fișiere output

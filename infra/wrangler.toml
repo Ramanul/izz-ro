@@ -15,4 +15,3 @@ compatibility_date = "2026-07-01"
 # curatata cândva intre timp), deci nu mai exista nimic de sters, iar migrarea ramasa otraveste
 # orice deploy viitor. Sectiunea s-a scos complet. Daca un DO/Workflow revine vreodata in acest
 # worker, migrarea se scrie iar — cu tag NOU, pentru ca migrarile vechi sunt no-op.
-
