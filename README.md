@@ -5,6 +5,7 @@
 [![Live site](https://img.shields.io/website?url=https%3A%2F%2Fizz.ro&label=izz.ro&style=flat-square)](https://izz.ro)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Ramanul/izz-ro/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/Ramanul/izz-ro/actions/workflows/tests.yml)
 [![Deploy](https://img.shields.io/github/actions/workflow/status/Ramanul/izz-ro/deploy-worker.yml?branch=main&label=deploy&style=flat-square)](https://github.com/Ramanul/izz-ro/actions/workflows/deploy-worker.yml)
+![License](https://img.shields.io/github/license/Ramanul/izz-ro)
 
 ![IZZ.ro — portal de știri românești cu titluri factuale](static/og-image.png)
 
