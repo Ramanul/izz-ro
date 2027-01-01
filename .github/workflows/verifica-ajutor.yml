@@ -46,7 +46,11 @@ jobs:
               if e.get("stare") != "activ":
                   continue
               verificat = str(e.get("verificat_la") or "")[:10]
-              if not verificat or (azi - datetime.date.fromisoformat(verificat)).days > limita:
+              try:
+                  veche = (azi - datetime.date.fromisoformat(verificat)).days > limita
+              except ValueError:
+                  veche = True  # lipsa sau scrisa gresit: pe site nu apare, deci se anunta
+              if veche:
                   esecuri.append(f"- `{e['id']}`: verificat_la {verificat or 'lipsa'} — reverifica si actualizeaza data, altfel dispare de pe site")
               url = e.get("url_oficial")
               if not url:

@@ -1,5 +1,5 @@
 """Felia 3 (D3 Fable): schemă, activare doar pe verificare oficială, potrivire."""
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta
 
 import pytest
 
@@ -77,7 +77,8 @@ def test_intrarile_neactivate_nu_apar_niciodata():
 
 def test_intrarea_expirata_dupa_190_de_zile_nu_se_randeaza():
     articol = _articol("Tentativă de sinucidere, un tânăr a fost salvat")
-    verificat = datetime.now(timezone.utc).date()  # vezi _ajutor_proaspat din conftest
+    # data pusa de _ajutor_proaspat din conftest, citita de acolo ca sa nu depinda de miezul noptii
+    verificat = date.fromisoformat(next(e["verificat_la"] for e in ajutor._incarca()["intrari"] if e.get("verificat_la")))
     assert ajutor.intrari_pentru(articol, acum=verificat + timedelta(days=190))
     assert ajutor.intrari_pentru(articol, acum=verificat + timedelta(days=191)) == []
 
