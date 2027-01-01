@@ -95,10 +95,8 @@ def main() -> int:
         return 0
 
     with open(ARTICLES, "w", encoding="utf-8") as f:
-        # indent=2 = EXACT formatul scris de `state.py:208`. Cu orice alta valoare,
-        # un fisier de 5300 de articole apare integral ca diff (129.000 de linii pentru
-        # 37 de modificari) si review-ul devine imposibil.
-        json.dump(arts, f, ensure_ascii=False, indent=2)
+        # Acelasi format ca `state.save`, altfel tot fisierul apare ca diff.
+        f.write(state.serializeaza(arts))
     vechi = set()
     if os.path.exists(REDIRECTS):
         with open(REDIRECTS, encoding="utf-8") as f:

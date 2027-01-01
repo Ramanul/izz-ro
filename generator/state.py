@@ -256,6 +256,13 @@ def _impune_published_utc(articles: list) -> int:
     return reparate
 
 
+def serializeaza(articles: list) -> str:
+    """Un articol pe linie, fara spatii. GitHub refuza fisierele peste 100 MiB, iar indentarea
+    costa 14% (masurat 2027-01-01: 68,2 MB fata de 58,6 MB). Linia per articol tine diff-urile mici."""
+    linii = ",\n".join(json.dumps(a, ensure_ascii=False, separators=(",", ":")) for a in articles)
+    return f"[\n{linii}\n]\n" if linii else "[]\n"
+
+
 def save(articles: list) -> None:
     _refuza_colapsul(articles)
     articles_to_save = [dict(a) for a in articles]
@@ -284,7 +291,7 @@ def save(articles: list) -> None:
     # pe POSIX, deci fisierul final e ori cel vechi intreg, ori cel nou intreg. Niciodata pe jumatate.
     tmp = STATE_PATH + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(articles_sorted, fh, ensure_ascii=False, indent=2)
+        fh.write(serializeaza(articles_sorted))
         fh.flush()
         os.fsync(fh.fileno())
     os.replace(tmp, STATE_PATH)
