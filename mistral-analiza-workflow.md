@@ -337,5 +337,3 @@ Workflow-ul face push pe **orice branch pe care ruleazÄƒ**, inclusiv `main`, �
 
 ---
 **Concluzie:** E o **vulnerabilitate** â€” orice OWNER/COLLABORATOR care scrie `@mistralai` Ã®ntr-un review/comentariu pe un PR deschis pe `main` va declanÈ™a un push direct pe `main`.
-
-

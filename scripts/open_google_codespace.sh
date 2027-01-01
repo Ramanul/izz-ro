@@ -20,7 +20,7 @@ if command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null
   CHROME=$(command -v chromium || command -v chromium-browser)
   echo "Folosing ${CHROME} --headless --no-sandbox --dump-dom '${URL}' > ${OUT}"
   "${CHROME}" --headless --no-sandbox --dump-dom "${URL}" > "${OUT}"
-  echo "Salvat ${OUT}. Deschide-l cu Simple Browser (Ctrl+Shift+P → Simple Browser: Show) sau în editorul tău." 
+  echo "Salvat ${OUT}. Deschide-l cu Simple Browser (Ctrl+Shift+P → Simple Browser: Show) sau în editorul tău."
   exit 0
 fi
 

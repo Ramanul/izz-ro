@@ -223,4 +223,3 @@ def test_covers_generate_produce_jpeg_editorial_valid(tmp_path):
     assert dst.is_file() and dst.stat().st_size > 5000
     with covers.Image.open(dst) as im:
         assert im.size == (1200, 630)
-

@@ -182,5 +182,3 @@ def test_registrul_real_respecta_garda_memoriei():
         assert memorie._text_eligibil(e.get("titlu") or "", e.get("fapt") or "", e.get("ent") or []), e
         assert e.get("url") == memorie._curata_url(e.get("url") or ""), e
     assert len(memorie._igienizeaza(intrari)) == len(intrari)
-
-

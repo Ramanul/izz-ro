@@ -50,7 +50,7 @@ Toate rândurile de mai jos sunt `[FAPT]`, cu sursa lângă ele.
    modify SSL/TLS settings, or configure Workers routes".
    *Sursa: `/changelog/post/2026-04-15-agentlee-writeops-genui/`, citat verbatim.*
 3. **Poarta de aprobare.** „every write operation requires **explicit user approval** [...] enforced at the
-   infrastructure level". *Aceeași sursă, verbatim (fragment scurtat la sens).* 
+   infrastructure level". *Aceeași sursă, verbatim (fragment scurtat la sens).*
 4. **Generative UI.** Randează grafice inline din telemetria reală a contului. *Aceeași sursă.*
 5. **Stare: Beta**, iar disponibilitatea e legată de planul Free.
    *Sursa: changelog („available in Beta for all users on the Free plan") + pagina `/agent-lee/`.*
