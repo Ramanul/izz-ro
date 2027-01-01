@@ -2,13 +2,13 @@
  "bbc_europe": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:35+00:00",
+  "fetched_at": "2027-01-01T23:23:02+00:00",
   "server": "Belfrage"
  },
  "guardian_eu": {
-  "etag": "W/\"hash-8321744173062581760\"",
+  "etag": "W/\"hash337064680845161352\"",
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:35+00:00",
+  "fetched_at": "2027-01-01T23:23:02+00:00",
   "server": null
  },
  "politico_eu": {
@@ -20,43 +20,43 @@
  "dw_europe": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:37+00:00",
+  "fetched_at": "2027-01-01T23:23:02+00:00",
   "server": null
  },
  "el_moldova": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:36+00:00",
+  "fetched_at": "2027-01-01T23:23:03+00:00",
   "server": null
  },
  "extern": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:43+00:00",
+  "fetched_at": "2027-01-01T23:23:10+00:00",
   "server": "RDS-WebServer v2"
  },
  "gsp": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:55+00:00",
+  "fetched_at": "2027-01-01T23:23:23+00:00",
   "server": "cloudflare"
  },
  "digisport": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:46+00:00",
+  "fetched_at": "2027-01-01T23:23:13+00:00",
   "server": "RDS-WebServer v2"
  },
  "prosport": {
-  "etag": "\"04ecd62672491a085c4915ce9a6ed1f5\"",
-  "last_modified": "Fri, 01 Jan 2027 22:16:20 GMT",
-  "fetched_at": "2027-01-01T22:20:58+00:00",
+  "etag": "\"e0fde08c932ee959b8d353cf6bbc9c06\"",
+  "last_modified": "Fri, 01 Jan 2027 23:21:24 GMT",
+  "fetched_at": "2027-01-01T23:23:26+00:00",
   "server": "cloudflare"
  },
  "startup": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:59+00:00",
+  "fetched_at": "2027-01-01T23:23:27+00:00",
   "server": "cloudflare"
  },
  "autocritica": {
@@ -78,9 +78,9 @@
   "server": "RDS-WebServer v2"
  },
  "hotnews": {
-  "etag": "\"e3cf43ba804b050a71717650405c12ce\"",
-  "last_modified": "Fri, 01 Jan 2027 22:06:36 GMT",
-  "fetched_at": "2027-01-01T22:20:56+00:00",
+  "etag": "\"d775b91c7743036725758bf84ce6f370\"",
+  "last_modified": "Fri, 01 Jan 2027 22:51:19 GMT",
+  "fetched_at": "2027-01-01T23:23:23+00:00",
   "server": "nginx"
  },
  "g4media": {
@@ -90,15 +90,15 @@
   "server": "cloudflare"
  },
  "recorder": {
-  "etag": "W/\"5ccdf7a6f94062c01886310b2ff00d53\"",
-  "last_modified": "Thu, 31 Dec 2026 13:24:05 GMT",
-  "fetched_at": "2027-01-01T22:21:07+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:23:35+00:00",
   "server": "cloudflare"
  },
  "contributors": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:21:09+00:00",
+  "fetched_at": "2027-01-01T23:23:37+00:00",
   "server": "cloudflare"
  },
  "tolo": {
@@ -109,8 +109,8 @@
  },
  "zf": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 22:20:41 GMT",
-  "fetched_at": "2027-01-01T22:21:04+00:00",
+  "last_modified": "Fri, 01 Jan 2027 23:23:14 GMT",
+  "fetched_at": "2027-01-01T23:23:31+00:00",
   "server": "nginx"
  },
  "economica": {
@@ -134,13 +134,13 @@
  "protv": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:21:20+00:00",
+  "fetched_at": "2027-01-01T23:23:49+00:00",
   "server": "cloudflare"
  },
  "libertatea": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:21:15+00:00",
+  "fetched_at": "2027-01-01T23:23:42+00:00",
   "server": "cloudflare"
  },
  "csid": {
@@ -150,21 +150,21 @@
   "server": "cloudflare"
  },
  "urban": {
-  "etag": "\"2aa054347f92c67591ff8687b0a56ea0\"",
-  "last_modified": "Fri, 01 Jan 2027 22:10:00 GMT",
-  "fetched_at": "2027-01-01T22:12:17+00:00",
+  "etag": "\"04ea1c6b53cafb557dfd056cee85b67a\"",
+  "last_modified": "Fri, 01 Jan 2027 22:50:00 GMT",
+  "fetched_at": "2027-01-01T23:14:15+00:00",
   "server": "cloudflare"
  },
  "avantaje": {
   "etag": "\"06dfe5166ac525470ba4436cab4f1559\"",
   "last_modified": "Fri, 01 Jan 2027 10:00:00 GMT",
-  "fetched_at": "2027-01-01T17:27:27+00:00",
+  "fetched_at": "2027-01-01T23:14:18+00:00",
   "server": "cloudflare"
  },
  "nwradu": {
-  "etag": "\"59d0d49d11034b65217e73264d684e32\"",
-  "last_modified": "Fri, 01 Jan 2027 10:11:49 GMT",
-  "fetched_at": "2027-01-01T22:12:18+00:00",
+  "etag": "\"497c3a013e8018d59274e318139f8df2\"",
+  "last_modified": "Fri, 01 Jan 2027 22:20:21 GMT",
+  "fetched_at": "2027-01-01T23:14:16+00:00",
   "server": "nginx"
  },
  "unica": {
@@ -174,27 +174,27 @@
   "server": "cloudflare"
  },
  "elle": {
-  "etag": "\"49a7b313af4492f693acfb4f6e416bc6\"",
-  "last_modified": "Tue, 29 Dec 2026 17:50:09 GMT",
-  "fetched_at": "2026-12-29T18:52:35+00:00",
+  "etag": "\"7f16685d1996b5f1954fda990ec1f41a\"",
+  "last_modified": "Fri, 01 Jan 2027 22:01:08 GMT",
+  "fetched_at": "2027-01-01T23:14:16+00:00",
   "server": "cloudflare"
  },
  "sfatulparintilor": {
-  "etag": "\"a467536f4fc69055995522df0712e2ee\"",
-  "last_modified": "Fri, 01 Jan 2027 22:12:08 GMT",
-  "fetched_at": "2027-01-01T22:12:13+00:00",
+  "etag": "\"73023a9800d294b06ef44862d3308d19\"",
+  "last_modified": "Fri, 01 Jan 2027 22:54:25 GMT",
+  "fetched_at": "2027-01-01T23:14:11+00:00",
   "server": "nginx/1.28.1"
  },
  "liternet": {
   "etag": "W/\"2306-6640881e7a979-gzip\"",
   "last_modified": "Fri, 01 Jan 2027 21:06:02 GMT",
-  "fetched_at": "2027-01-01T22:12:21+00:00",
+  "fetched_at": "2027-01-01T23:14:20+00:00",
   "server": "cloudflare"
  },
  "scena9": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:12:14+00:00",
+  "fetched_at": "2027-01-01T23:14:12+00:00",
   "server": "nginx"
  },
  "bookhub": {
@@ -212,13 +212,13 @@
  "zcj": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:19:55+00:00",
+  "fetched_at": "2027-01-01T23:22:24+00:00",
   "server": "Apache/2.4.6 (CentOS) OpenSSL/1.0.2k-fips mod_fcgid/2.3.9 PHP/5.6.33"
  },
  "bzi": {
-  "etag": "\"dab7375d6e08ce45a46a3df0c818e7dc\"",
-  "last_modified": "Tue, 29 Dec 2026 18:50:01 GMT",
-  "fetched_at": "2026-12-29T19:00:17+00:00",
+  "etag": "\"03ba5d9d26b67966e2b8e14cea0ae76a\"",
+  "last_modified": "Fri, 01 Jan 2027 21:50:52 GMT",
+  "fetched_at": "2027-01-01T23:22:17+00:00",
   "server": null
  },
  "ziaruldeiasi": {
@@ -240,16 +240,16 @@
   "server": "nginx"
  },
  "bizbrasov": {
-  "etag": "\"378f46a66814f6c9baced914ad6f76ff\"",
-  "last_modified": "Fri, 01 Jan 2027 12:50:46 GMT",
-  "fetched_at": "2027-01-01T22:19:59+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:25+00:00",
+  "server": "nginx/1.31.9"
  },
  "newsbv": {
-  "etag": "\"df8fe28819bef48d6c01b1261f565c47\"",
-  "last_modified": "Fri, 01 Jan 2027 18:02:45 GMT",
-  "fetched_at": "2027-01-01T22:19:59+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:27+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mehedinti_municipiul_drobeta_turnu_severin": {
   "etag": "\"58379fdeeea9722cc1c14f5133f96e41\"",
@@ -264,10 +264,10 @@
   "server": "LiteSpeed"
  },
  "pl_botosani_todireni": {
-  "etag": "\"a3f234b386c6f65dda621497365b5bd4\"",
-  "last_modified": "Tue, 22 Dec 2026 12:51:33 GMT",
-  "fetched_at": "2027-01-01T22:16:09+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:54+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_risca": {
   "etag": "\"bafc847205c1795ab703fe60bb3a08c5\"",
@@ -301,27 +301,27 @@
  },
  "pl_bistrita_nasaud_municipiul_bistrita": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 07:25:59 GMT",
-  "fetched_at": "2027-01-01T22:12:36+00:00",
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:26+00:00",
   "server": "Apache"
  },
  "pl_brasov_sanpetru": {
-  "etag": "\"5edef497d250022f2974ee671674040a\"",
-  "last_modified": "Thu, 31 Dec 2026 09:47:27 GMT",
-  "fetched_at": "2027-01-01T22:15:23+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:11+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ilfov_domnesti": {
-  "etag": "\"9912be90ca897c35892645cabe126cf2\"",
-  "last_modified": "Wed, 30 Dec 2026 09:40:55 GMT",
-  "fetched_at": "2027-01-01T22:15:34+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:22+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_neamt_secuieni": {
-  "etag": "\"851e693734538c31a0e895518ad4bd82\"",
-  "last_modified": "Wed, 30 Dec 2026 11:00:11 GMT",
-  "fetched_at": "2027-01-01T22:14:56+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:43+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_neamt_municipiul_roman": {
   "etag": "\"f76a6a59b5eede0e7071ee66279baaf3\"",
@@ -330,16 +330,16 @@
   "server": "Apache"
  },
  "pl_neamt_vanatori_neamt": {
-  "etag": "\"516a8733fcbf8c11c1bc5f1890731620\"",
-  "last_modified": "Tue, 29 Dec 2026 10:56:59 GMT",
-  "fetched_at": "2027-01-01T22:14:57+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:45+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_arad_oras_sebis": {
-  "etag": "\"ba504efb04b2835643a4d5ac03ed6795\"",
-  "last_modified": "Thu, 19 Nov 2026 11:14:09 GMT",
-  "fetched_at": "2027-01-01T22:14:02+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:49+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_constanta_costinesti": {
   "etag": "\"173db2fe0b631831adb1748658befeb5\"",
@@ -348,10 +348,10 @@
   "server": "Apache/2.4.59 (Win64) OpenSSL/3.1.5 PHP/8.2.18 mod_fcgid/2.3.10-dev"
  },
  "pl_dolj_sadova": {
-  "etag": "\"68fbc03ac4b652fefafa6c373a742826\"",
-  "last_modified": "Wed, 30 Dec 2026 13:33:52 GMT",
-  "fetched_at": "2027-01-01T22:16:23+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:09+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_braila_municipiul_braila": {
   "etag": "\"88a893b437523e8efbe9be2c4eb0563f\"",
@@ -408,10 +408,10 @@
   "server": "LiteSpeed"
  },
  "pl_mures_sanpaul": {
-  "etag": "\"24a6c8a46a0e7a107a4442c692e94108\"",
-  "last_modified": "Tue, 15 Dec 2026 12:08:57 GMT",
-  "fetched_at": "2027-01-01T22:17:19+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:05+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_santana_de_mures": {
   "etag": "\"517c158618d272061bfa270b4c95e8fa\"",
@@ -485,10 +485,10 @@
   "server": "openresty"
  },
  "cj_giurgiu": {
-  "etag": "\"e787c3e3fa31ca43edff96867edb3e91\"",
-  "last_modified": "Wed, 30 Dec 2026 14:09:08 GMT",
-  "fetched_at": "2027-01-01T22:19:49+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:16+00:00",
+  "server": "nginx/1.31.9"
  },
  "cj_ialomita": {
   "etag": "\"77501f09b6468982d07e57e2d0ee18cd\"",
@@ -497,10 +497,10 @@
   "server": "nginx"
  },
  "cj_vaslui": {
-  "etag": "\"bcf0533981e29a6535b89c25e2dbbde7\"",
-  "last_modified": "Thu, 31 Dec 2026 07:07:13 GMT",
-  "fetched_at": "2027-01-01T22:19:51+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:18+00:00",
+  "server": "nginx/1.31.9"
  },
  "cj_vrancea": {
   "etag": "\"efa6f109f3660b21f1bd62a8ce459362\"",
@@ -511,7 +511,7 @@
  "pl_vrancea_municipiul_focsani": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:12:42+00:00",
+  "fetched_at": "2027-01-01T23:14:31+00:00",
   "server": "nginx"
  },
  "pl_satu_mare_municipiul_carei": {
@@ -521,16 +521,16 @@
   "server": "Apache"
  },
  "pl_bacau_municipiul_bacau": {
-  "etag": "\"b9b155ed630aa4c1364283f72ef39463\"",
-  "last_modified": "Wed, 30 Dec 2026 09:41:03 GMT",
-  "fetched_at": "2027-01-01T22:12:35+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:24+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_constanta_municipiul_mangalia": {
-  "etag": "\"49cb974208efab5bab6a45a2733cadbb\"",
-  "last_modified": "Fri, 01 Jan 2027 20:22:44 GMT",
-  "fetched_at": "2027-01-01T22:12:17+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:15+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_hunedoara_municipiul_brad": {
   "etag": "\"7a5f6b6e14555b9ee443cb620315f6ba\"",
@@ -539,16 +539,16 @@
   "server": "nginx"
  },
  "pl_alba_municipiul_sebes": {
-  "etag": "\"a7b8e92cd68f1530e13775e59b0695de\"",
-  "last_modified": "Wed, 30 Dec 2026 06:12:20 GMT",
-  "fetched_at": "2027-01-01T22:12:41+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:30+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_prahova_municipiul_campina": {
-  "etag": "\"a9157d3385efbad5fca5b6a69002eb91\"",
-  "last_modified": "Wed, 30 Dec 2026 10:35:03 GMT",
-  "fetched_at": "2027-01-01T22:12:30+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:20+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_giurgiu_municipiul_giurgiu": {
   "etag": "\"c5890f8abf805b2f5b9505083d995137\"",
@@ -571,7 +571,7 @@
  "pl_ialomita_oras_tandarei": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:12:54+00:00",
+  "fetched_at": "2027-01-01T23:14:43+00:00",
   "server": "nginx/1.24.0 (Ubuntu)"
  },
  "pl_prahova_municipiul_ploiesti": {
@@ -587,10 +587,10 @@
   "server": "cloudflare"
  },
  "pl_bihor_municipiul_marghita": {
-  "etag": "\"763af09c2566b56121b0c996afb5d12e\"",
-  "last_modified": "Mon, 21 Dec 2026 13:04:47 GMT",
-  "fetched_at": "2027-01-01T22:12:44+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:32+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ilfov_oras_pantelimon": {
   "etag": null,
@@ -599,21 +599,21 @@
   "server": "Apache"
  },
  "pl_constanta_oras_baneasa": {
-  "etag": "\"93d3b0a0167c8c87bdcbd1867ba0ac2e\"",
-  "last_modified": "Tue, 29 Dec 2026 08:40:58 GMT",
-  "fetched_at": "2027-01-01T22:17:39+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:21+00:00",
+  "server": "nginx"
  },
  "pl_timis_oras_faget": {
-  "etag": "\"e29f52b27f3169e3a9bd28d3144aaf59\"",
-  "last_modified": "Thu, 17 Dec 2026 12:17:31 GMT",
-  "fetched_at": "2027-01-01T22:13:58+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:48+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_alba_oras_zlatna": {
-  "etag": "\"53246e365113b46809fecef8c0595f33\"",
-  "last_modified": "Tue, 29 Dec 2026 10:50:59 GMT",
-  "fetched_at": "2027-01-01T22:12:47+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:35+00:00",
   "server": "Apache"
  },
  "pl_harghita_oras_vlahita": {
@@ -629,10 +629,10 @@
   "server": "LiteSpeed"
  },
  "pl_salaj_oras_simleu_silvaniei": {
-  "etag": "\"6c785fd3c127e960b9df347dbc564bc8\"",
-  "last_modified": "Tue, 29 Dec 2026 11:26:40 GMT",
-  "fetched_at": "2027-01-01T22:13:36+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:25+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_hunedoara_orastioara_de_sus": {
   "etag": "\"1ea0e6855c91b87863d48ba94542e91a\"",
@@ -640,10 +640,10 @@
   "fetched_at": "2026-07-24T15:41:51.986259+00:00"
  },
  "pl_prahova_oras_comarnic": {
-  "etag": "\"b5cb3d777e44448b2715ae27208661bf\"",
-  "last_modified": "Tue, 29 Dec 2026 15:27:53 GMT",
-  "fetched_at": "2027-01-01T22:13:54+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:41+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_vrancea_oras_odobesti": {
   "etag": null,
@@ -664,28 +664,28 @@
   "server": "Apache"
  },
  "pl_alba_oras_teius": {
-  "etag": "W/\"857c1edfa05f2005c0bbae96b055b9c5\"",
-  "last_modified": "Tue, 29 Dec 2026 08:03:57 GMT",
-  "fetched_at": "2027-01-01T22:13:38+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:26+00:00",
   "server": "cloudflare"
  },
  "pl_arad_oras_pecica": {
-  "etag": "\"b23fd5de321c772554f9da297b7d6c31\"",
-  "last_modified": "Thu, 31 Dec 2026 09:05:15 GMT",
-  "fetched_at": "2027-01-01T22:12:49+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:38+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_oras_miercurea_nirajului": {
-  "etag": "\"da320f26b228e7e8e61ceac5ce54f825\"",
-  "last_modified": "Wed, 23 Dec 2026 09:35:47 GMT",
-  "fetched_at": "2027-01-01T22:14:12+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:01+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_brasov_oras_zarnesti": {
-  "etag": "\"51c73f61ce34ea2c23203662687dbf1e\"",
-  "last_modified": "Tue, 29 Dec 2026 17:08:37 GMT",
-  "fetched_at": "2027-01-01T22:13:00+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:48+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bacau_oras_slanic_moldova": {
   "etag": "\"ec263a3d604b69a585590fbfc058ac4c\"",
@@ -700,10 +700,10 @@
   "server": null
  },
  "pl_braila_oras_faurei": {
-  "etag": "\"ff8213033a5a8935548388f13825c5b8\"",
-  "last_modified": "Wed, 23 Dec 2026 12:46:36 GMT",
-  "fetched_at": "2027-01-01T22:13:39+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:29+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bihor_oras_valea_lui_mihai": {
   "etag": "W/\"5f317b562795548c4819db23f2f68f5e-gzip\"",
@@ -712,28 +712,28 @@
   "server": "cloudflare"
  },
  "pl_botosani_oras_bucecea": {
-  "etag": "\"3b121af8785e10bb212cec19e8771568\"",
-  "last_modified": "Wed, 30 Dec 2026 12:04:37 GMT",
-  "fetched_at": "2027-01-01T22:13:04+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:51+00:00",
   "server": "Apache"
  },
  "pl_bacau_oras_buhusi": {
-  "etag": "\"23908483308061b25ca07d376cdd2a90\"",
-  "last_modified": "Wed, 30 Dec 2026 09:13:19 GMT",
-  "fetched_at": "2027-01-01T22:12:48+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:37+00:00",
   "server": "Apache"
  },
  "pl_braila_oras_ianca": {
-  "etag": "\"feca33b3690f085e692521cc7a3aa3ca\"",
-  "last_modified": "Wed, 30 Dec 2026 10:41:57 GMT",
-  "fetched_at": "2027-01-01T22:14:08+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:57+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_oras_nehoiu": {
-  "etag": "\"3ff93874a238595c1241318ba9d4edef\"",
-  "last_modified": "Tue, 29 Dec 2026 12:56:54 GMT",
-  "fetched_at": "2027-01-01T22:14:05+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:55+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_oras_pogoanele": {
   "etag": "\"acecf4b08ccc125912c39a35b6718581\"",
@@ -754,22 +754,22 @@
   "server": null
  },
  "pl_brasov_oras_predeal": {
-  "etag": "\"cb45190096528f4f5dc8d724d0fec5b6\"",
-  "last_modified": "Thu, 17 Dec 2026 18:11:00 GMT",
-  "fetched_at": "2027-01-01T22:13:50+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:39+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_calarasi_oras_budesti": {
-  "etag": "\"c8bd6b038b8365eb8b047892b0273013\"",
-  "last_modified": "Tue, 29 Dec 2026 07:54:47 GMT",
-  "fetched_at": "2027-01-01T22:12:53+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:42+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_oras_huedin": {
-  "etag": "\"929c8b62cba1ae8329efdf796ba95264\"",
-  "last_modified": "Thu, 31 Dec 2026 12:11:30 GMT",
-  "fetched_at": "2027-01-01T22:13:21+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:11+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_caras_severin_oras_baile_herculane": {
   "etag": "\"c33ff18c0aa7350fb18c51185570e5be\"",
@@ -806,10 +806,10 @@
   "fetched_at": "2026-07-24T15:42:00.307641+00:00"
  },
  "pl_galati_oras_targu_bujor": {
-  "etag": "\"647369bd068d3fcc68967d7d40be9dcc\"",
-  "last_modified": "Wed, 30 Dec 2026 19:44:46 GMT",
-  "fetched_at": "2027-01-01T22:17:44+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:29+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_giurgiu_oras_mihailesti": {
   "etag": "W/\"0c574107d88e38d26ce0fa754857e741\"",
@@ -817,22 +817,22 @@
   "fetched_at": "2026-07-24T17:48:01.332423+00:00"
  },
  "pl_constanta_oras_cernavoda": {
-  "etag": "\"b0bed41b1832dd3620ac30f89cabb603\"",
-  "last_modified": "Wed, 30 Dec 2026 09:28:59 GMT",
-  "fetched_at": "2027-01-01T22:13:05+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:53+00:00",
   "server": "Apache"
  },
  "pl_dambovita_oras_fieni": {
-  "etag": "\"79f3cbf142c95786321c4f12cabb9a50\"",
-  "last_modified": "Tue, 29 Dec 2026 09:26:18 GMT",
-  "fetched_at": "2027-01-01T22:14:11+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:00+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_galati_oras_beresti": {
-  "etag": "\"90e67a49b4d15c67a861e92c7f92f808\"",
-  "last_modified": "Wed, 23 Dec 2026 11:33:01 GMT",
-  "fetched_at": "2027-01-01T22:17:42+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:27+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_gorj_borascu": {
   "etag": null,
@@ -840,22 +840,22 @@
   "fetched_at": "2026-07-24T17:48:02.078014+00:00"
  },
  "pl_hunedoara_oras_uricani": {
-  "etag": "\"48b3ab9845d0048bba063eac00a6cdfe\"",
-  "last_modified": "Thu, 31 Dec 2026 09:04:34 GMT",
-  "fetched_at": "2027-01-01T22:13:56+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:45+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_gorj_oras_ticleni": {
-  "etag": "\"7a42fc6bcd2a1d2b3dda2682e72b7eb0\"",
-  "last_modified": "Wed, 30 Dec 2026 13:32:01 GMT",
-  "fetched_at": "2027-01-01T22:13:27+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:17+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ialomita_oras_amara": {
-  "etag": "\"6d59ad4c239cf8e765ccb04750b1040b\"",
-  "last_modified": "Wed, 30 Dec 2026 14:58:33 GMT",
-  "fetched_at": "2027-01-01T22:12:55+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:43+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_gorj_oras_rovinari": {
   "etag": "\"a33be7fe753a27bd5eb71f86f0eddae5\"",
@@ -864,10 +864,10 @@
   "server": "Apache"
  },
  "pl_ilfov_oras_magurele": {
-  "etag": "\"1e59ddd9d039f7daf65a836745997472\"",
-  "last_modified": "Thu, 31 Dec 2026 08:48:00 GMT",
-  "fetched_at": "2027-01-01T22:13:45+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:35+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_maramures_oras_tautii_magheraus": {
   "etag": "\"6ca26a62a81d02ac0ed4035ec33b86e3\"",
@@ -882,10 +882,10 @@
   "server": "Apache"
  },
  "pl_maramures_oras_ulmeni": {
-  "etag": "\"2e7c503111271b4d0fe9ca4c1dc23358\"",
-  "last_modified": "Fri, 18 Dec 2026 07:56:03 GMT",
-  "fetched_at": "2027-01-01T22:13:41+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:31+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_oras_iernut": {
   "etag": "\"1e61f61f2b315d1eaad9251908a2e4d1\"",
@@ -894,28 +894,28 @@
   "server": null
  },
  "pl_neamt_oras_targu_neamt": {
-  "etag": "W/\"d74d85485e19c98d97dd90d30fa1ac60\"",
-  "last_modified": "Wed, 30 Dec 2026 06:18:57 GMT",
-  "fetched_at": "2027-01-01T22:12:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:48+00:00",
   "server": "cloudflare"
  },
  "pl_hunedoara_oras_calan": {
-  "etag": "\"0675702342638c654a930ffe98f00881\"",
-  "last_modified": "Wed, 30 Dec 2026 10:49:18 GMT",
-  "fetched_at": "2027-01-01T22:13:11+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:59+00:00",
   "server": "Apache"
  },
  "pl_mehedinti_oras_strehaia": {
-  "etag": "\"3a8e2e197ea6e1f01f02cb1ebef0125e\"",
-  "last_modified": "Wed, 22 Jul 2026 08:19:14 GMT",
-  "fetched_at": "2027-01-01T22:14:02+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:49+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_oras_ungheni": {
-  "etag": "\"4f1cdbbcd570b38c6d31e1ea9d8464fc\"",
-  "last_modified": "Wed, 30 Dec 2026 11:00:17 GMT",
-  "fetched_at": "2027-01-01T22:13:01+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:50+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_olt_oras_bals": {
   "etag": "\"f118a35e399466c5ad18962d695b4ef6\"",
@@ -935,21 +935,21 @@
   "fetched_at": "2026-07-24T15:42:06.176145+00:00"
  },
  "pl_prahova_oras_urlati": {
-  "etag": "\"5e77ef776a44e2804e84623dd9eaa8ce\"",
-  "last_modified": "Mon, 28 Dec 2026 11:35:19 GMT",
-  "fetched_at": "2027-01-01T22:13:32+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:21+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_prahova_oras_busteni": {
-  "etag": "\"f753a87d8e56213bb8a4c4a60089f4b3\"",
-  "last_modified": "Wed, 16 Dec 2026 08:56:25 GMT",
-  "fetched_at": "2027-01-01T22:14:06+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:53+00:00",
   "server": "nginx"
  },
  "pl_sibiu_oras_agnita": {
-  "etag": "W/\"731d0ea707fe7a252dfc908a5084a782-br\"",
-  "last_modified": "Thu, 03 Dec 2026 14:36:57 GMT",
-  "fetched_at": "2027-01-01T22:17:44+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:27+00:00",
   "server": "cloudflare"
  },
  "pl_prahova_oras_baicoi": {
@@ -959,22 +959,22 @@
   "server": "Apache"
  },
  "pl_sibiu_oras_cisnadie": {
-  "etag": "\"859674837b3b4ff32e7d567c4ac1930a\"",
-  "last_modified": "Wed, 30 Dec 2026 10:45:00 GMT",
-  "fetched_at": "2027-01-01T22:13:10+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:56+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_prahova_oras_slanic": {
-  "etag": "\"450a3c3201c8a83eb5eb40cff0f2e0ed\"",
-  "last_modified": "Thu, 24 Dec 2026 04:45:23 GMT",
-  "fetched_at": "2027-01-01T22:13:13+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:00+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_olt_oras_piatra_olt": {
-  "etag": "\"e2d909ea482268cef413824470e5e666\"",
-  "last_modified": "Mon, 26 Oct 2026 12:15:47 GMT",
-  "fetched_at": "2027-01-01T22:14:06+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:53+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_oras_cajvana": {
   "etag": "\"d4e56d026c143d83549c9beedf0959c3\"",
@@ -983,16 +983,16 @@
   "server": "HTTP Server"
  },
  "pl_sibiu_oras_miercurea_sibiului": {
-  "etag": "W/\"a16fc7047fc9e94ccfdda078668eb72f-br\"",
-  "last_modified": "Mon, 07 Dec 2026 10:41:57 GMT",
-  "fetched_at": "2027-01-01T22:13:23+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:11+00:00",
   "server": "cloudflare"
  },
  "pl_sibiu_oras_ocna_sibiului": {
-  "etag": "\"466297667fe8923e88bc420dff953fa5\"",
-  "last_modified": "Wed, 23 Dec 2026 06:21:43 GMT",
-  "fetched_at": "2027-01-01T22:13:20+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:06+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_sibiu_oras_talmaciu": {
   "etag": "\"a8e47fd43b5d71a936c5cf0ecca8c898\"",
@@ -1001,15 +1001,15 @@
   "server": "Apache"
  },
  "pl_suceava_oras_frasin": {
-  "etag": "\"ac3172d3fdbd4d48ff562ac1d00ed551\"",
-  "last_modified": "Wed, 30 Dec 2026 12:27:45 GMT",
-  "fetched_at": "2027-01-01T22:12:55+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:44+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_sibiu_oras_saliste": {
-  "etag": "W/\"ba4ac464cc31c3f4b01e31e8968ed6cd-br\"",
-  "last_modified": "Tue, 29 Dec 2026 12:27:53 GMT",
-  "fetched_at": "2027-01-01T22:13:59+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:48+00:00",
   "server": "cloudflare"
  },
  "pl_timis_oras_buzias": {
@@ -1025,28 +1025,28 @@
   "server": null
  },
  "pl_suceava_oras_milisauti": {
-  "etag": "\"0916608d6038e3a9548b1253d156df3d\"",
-  "last_modified": "Wed, 22 Apr 2026 13:06:49 GMT",
-  "fetched_at": "2027-01-01T22:17:54+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:33+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_oras_gura_humorului": {
-  "etag": "\"a5a834ab3d8aa2515933d3681e5d15f0\"",
-  "last_modified": "Fri, 01 Jan 2027 15:51:16 GMT",
-  "fetched_at": "2027-01-01T22:12:57+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:46+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_timis_oras_recas": {
-  "etag": "\"f87745ca3f03a558551797da1673090c\"",
-  "last_modified": "Tue, 29 Dec 2026 15:06:43 GMT",
-  "fetched_at": "2027-01-01T22:14:15+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:04+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_vrancea_ciorasti": {
-  "etag": "\"960f9b9d8bff91440da0dc5e4578bf83\"",
-  "last_modified": "Wed, 23 Dec 2026 06:55:03 GMT",
-  "fetched_at": "2027-01-01T22:16:04+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:51+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_timis_oras_deta": {
   "etag": "\"bbb1358c6ae91c818f007b450ec24802\"",
@@ -1055,15 +1055,15 @@
   "server": "nginx"
  },
  "pl_vrancea_oras_marasesti": {
-  "etag": "\"f0090c8024e33f1c8ee6f43b1a12dfa9\"",
-  "last_modified": "Tue, 29 Dec 2026 15:09:58 GMT",
-  "fetched_at": "2027-01-01T22:13:10+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:57+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_tulcea_oras_macin": {
-  "etag": "\"843a30642d474a3f6efaab643c173692\"",
-  "last_modified": "Tue, 08 Dec 2026 11:29:04 GMT",
-  "fetched_at": "2027-01-01T22:13:15+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:03+00:00",
   "server": "Apache"
  },
  "pl_valcea_oras_babeni": {
@@ -1078,9 +1078,9 @@
   "server": null
  },
  "pl_timis_oras_ciacova": {
-  "etag": "\"3f5cfa4696e960df6db12c0c87edd442\"",
-  "last_modified": "Sun, 27 Dec 2026 14:07:25 GMT",
-  "fetched_at": "2027-01-01T22:13:49+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:34+00:00",
   "server": "Apache"
  },
  "pl_vrancea_slobozia_ciorasti": {
@@ -1096,14 +1096,14 @@
  },
  "gazetadetransilvania": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 15:44:57 GMT",
-  "fetched_at": "2027-01-01T22:20:21+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:48+00:00",
+  "server": "nginx/1.31.9"
  },
  "expressdebanat": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 20:29:15 GMT",
-  "fetched_at": "2027-01-01T22:20:18+00:00",
+  "last_modified": "Fri, 01 Jan 2027 22:29:27 GMT",
+  "fetched_at": "2027-01-01T23:22:46+00:00",
   "server": "nginx"
  },
  "actualmm": {
@@ -1119,57 +1119,57 @@
   "server": "cloudflare"
  },
  "zch": {
-  "etag": "W/\"eee0d00d598ea60007ae3ce98456c604\"",
-  "last_modified": "Fri, 01 Jan 2027 15:59:06 GMT",
-  "fetched_at": "2027-01-01T22:20:36+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:23:03+00:00",
   "server": "cloudflare"
  },
  "criticarad": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:33+00:00",
+  "fetched_at": "2027-01-01T23:23:01+00:00",
   "server": "cloudflare"
  },
  "banatnews": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:32+00:00",
+  "fetched_at": "2027-01-01T23:23:00+00:00",
   "server": "cloudflare"
  },
  "stirilemoldovei": {
-  "etag": "\"9ce311840e2752512f720747297d98b8\"",
-  "last_modified": "Fri, 01 Jan 2027 11:08:00 GMT",
-  "fetched_at": "2027-01-01T22:20:33+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:23:00+00:00",
+  "server": "nginx/1.31.9"
  },
  "ziarultransilvaniei": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 11:13:06 GMT",
-  "fetched_at": "2027-01-01T22:20:20+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:46+00:00",
+  "server": "nginx/1.31.9"
  },
  "jurnalulolteniei": {
   "etag": "\"eebfb29fd25d51ea676db130cd4ba1e1\"",
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:40+00:00",
+  "fetched_at": "2027-01-01T23:23:07+00:00",
   "server": "cloudflare"
  },
  "stirimuntenia": {
   "etag": null,
-  "last_modified": "Wed, 23 Dec 2026 20:38:36 GMT",
-  "fetched_at": "2027-01-01T22:20:35+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:23:02+00:00",
+  "server": "nginx/1.31.9"
  },
  "cronicaolteniei": {
-  "etag": "\"d3fae1b81e42e1848c1b0c837a62f525\"",
-  "last_modified": "Fri, 01 Jan 2027 15:51:35 GMT",
-  "fetched_at": "2027-01-01T22:20:33+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:23:00+00:00",
+  "server": "nginx/1.31.9"
  },
  "newsbucovina": {
   "etag": "W/\"568ad8795f901d0502c479d79cf87184\"",
   "last_modified": "Fri, 01 Jan 2027 17:59:52 GMT",
-  "fetched_at": "2027-01-01T22:20:39+00:00",
+  "fetched_at": "2027-01-01T23:23:06+00:00",
   "server": "cloudflare"
  },
  "dobrogeaonline": {
@@ -1179,22 +1179,22 @@
   "server": "HTTP Server"
  },
  "stirileolteniei": {
-  "etag": "\"07e55dd7287669836bb5014eb85158ff\"",
-  "last_modified": "Fri, 01 Jan 2027 11:35:52 GMT",
-  "fetched_at": "2027-01-01T22:20:40+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:23:06+00:00",
+  "server": "nginx/1.31.9"
  },
  "dobrogeanews": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 12:30:24 GMT",
-  "fetched_at": "2027-01-01T22:20:42+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:23:08+00:00",
+  "server": "nginx/1.31.9"
  },
  "zdp": {
-  "etag": "\"4e2e582abe3eaa11f7954f58c736aece\"",
-  "last_modified": "Thu, 31 Dec 2026 20:02:31 GMT",
-  "fetched_at": "2027-01-01T22:20:39+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:23:04+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_topliceni": {
   "etag": "\"9b52d27466848c88e4606e329fb95c6d\"",
@@ -1204,14 +1204,14 @@
  },
  "alba24": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 21:26:26 GMT",
-  "fetched_at": "2027-01-01T22:20:00+00:00",
+  "last_modified": "Fri, 01 Jan 2027 22:26:28 GMT",
+  "fetched_at": "2027-01-01T23:22:29+00:00",
   "server": "nginx"
  },
  "zidezi": {
   "etag": "W/\"ae99eadb2b03ccd66d9519188de7a7a3-gzip\"",
   "last_modified": "Fri, 01 Jan 2027 18:54:42 GMT",
-  "fetched_at": "2027-01-01T22:19:59+00:00",
+  "fetched_at": "2027-01-01T23:22:28+00:00",
   "server": "cloudflare"
  },
  "turnulsfatului": {
@@ -1227,9 +1227,9 @@
   "server": "nginx"
  },
  "b365": {
-  "etag": "W/\"27e6b8591ce65622a9a8fd8193902e80\"",
-  "last_modified": "Fri, 01 Jan 2027 21:34:31 GMT",
-  "fetched_at": "2027-01-01T22:20:02+00:00",
+  "etag": "W/\"6f1f241aaf346454a56b52fc62be1710\"",
+  "last_modified": "Fri, 01 Jan 2027 23:00:37 GMT",
+  "fetched_at": "2027-01-01T23:22:31+00:00",
   "server": "cloudflare"
  },
  "bihon": {
@@ -1247,14 +1247,14 @@
  "mytex": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:00+00:00",
+  "fetched_at": "2027-01-01T23:22:26+00:00",
   "server": "Apache"
  },
  "sptgiurgiu": {
-  "etag": "\"a7c3d9e965896c257a7c543a1a986805\"",
-  "last_modified": "Thu, 31 Dec 2026 18:24:25 GMT",
-  "fetched_at": "2027-01-01T22:20:01+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:29+00:00",
+  "server": "nginx/1.31.9"
  },
  "monitorulbt": {
   "etag": "\"abc3f25a6ad1b0cc7daf4f6eb4510c3b\"",
@@ -1287,15 +1287,15 @@
   "server": "cloudflare"
  },
  "zonait": {
-  "etag": "\"b7e508d68f877ea66861dfddb59774ba\"",
-  "last_modified": "Thu, 31 Dec 2026 17:00:53 GMT",
-  "fetched_at": "2027-01-01T22:20:43+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:23:10+00:00",
+  "server": "nginx/1.31.9"
  },
  "fcinter1908": {
-  "etag": "\"5567f430cd56cefa2f0b2642eb1b0e6bf0cb493f92f454368bb1222eddf9a4bb\"",
-  "last_modified": "Fri, 01 Jan 2027 22:01:04 GMT",
-  "fetched_at": "2027-01-01T22:20:43+00:00",
+  "etag": "\"77820d9c5ad93d20c893e48b2d7021a7fe7c4e709547fe5dc0cf3586507fbe25\"",
+  "last_modified": "Fri, 01 Jan 2027 23:22:54 GMT",
+  "fetched_at": "2027-01-01T23:23:10+00:00",
   "server": "Caddy"
  },
  "kitguru": {
@@ -1319,13 +1319,13 @@
  "sportro": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:44+00:00",
+  "fetched_at": "2027-01-01T23:23:11+00:00",
   "server": "cloudflare"
  },
  "automarket": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:45+00:00",
+  "fetched_at": "2027-01-01T23:23:12+00:00",
   "server": "Apache"
  },
  "opiniatm": {
@@ -1337,91 +1337,91 @@
  "antena3": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:49+00:00",
+  "fetched_at": "2027-01-01T23:23:17+00:00",
   "server": "cloudflare"
  },
  "adevarul": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:43+00:00",
+  "fetched_at": "2027-01-01T23:23:10+00:00",
   "server": null
  },
  "profit": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 21:55:08 GMT",
-  "fetched_at": "2027-01-01T22:20:47+00:00",
+  "last_modified": "Fri, 01 Jan 2027 22:55:12 GMT",
+  "fetched_at": "2027-01-01T23:23:15+00:00",
   "server": "cloudflare"
  },
  "observator": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:52+00:00",
+  "fetched_at": "2027-01-01T23:23:19+00:00",
   "server": "cloudflare"
  },
  "pl_botosani_municipiul_dorohoi": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 22:12:16 GMT",
-  "fetched_at": "2027-01-01T22:12:16+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:13+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_arges_municipiul_campulung": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:12:16+00:00",
+  "fetched_at": "2027-01-01T23:14:13+00:00",
   "server": "Apache"
  },
  "pl_buzau_municipiul_ramnicu_sarat": {
   "etag": "\"c57ac7e7df3ae8226670f2ed95f5291f\"",
   "last_modified": "Wed, 30 Dec 2026 17:55:42 GMT",
-  "fetched_at": "2027-01-01T14:41:29+00:00",
+  "fetched_at": "2027-01-01T23:14:19+00:00",
   "server": "nginx"
  },
  "pl_mures_municipiul_tarnaveni": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 16:40:01 GMT",
-  "fetched_at": "2027-01-01T22:12:32+00:00",
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:22+00:00",
   "server": "Apache"
  },
  "pl_teleorman_municipiul_turnu_magurele": {
-  "etag": "\"659ad7f34e93081192e508c466caabcd\"",
-  "last_modified": "Thu, 31 Dec 2026 08:58:08 GMT",
-  "fetched_at": "2027-01-01T22:12:33+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:22+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_tulcea_municipiul_tulcea": {
-  "etag": "W/\"2f2bc3f24c07b3b3aa77bafc80afe1aa\"",
-  "last_modified": "Wed, 30 Dec 2026 14:24:20 GMT",
-  "fetched_at": "2027-01-01T22:12:30+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:22+00:00",
   "server": "cloudflare"
  },
  "pl_constanta_municipiul_medgidia": {
-  "etag": "\"ef4dcb0abd212d66bf4ac009eede88e8\"",
-  "last_modified": "Wed, 30 Dec 2026 10:43:19 GMT",
-  "fetched_at": "2027-01-01T22:12:39+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:28+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_brasov_municipiul_sacele": {
-  "etag": "\"32bc7f82d35d3613e4e544760ec2e9d1\"",
-  "last_modified": "Wed, 30 Dec 2026 15:46:43 GMT",
-  "fetched_at": "2027-01-01T22:12:38+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:26+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_municipiul_targu_mures": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 22:12:34 GMT",
-  "fetched_at": "2027-01-01T22:12:35+00:00",
+  "last_modified": "Fri, 01 Jan 2027 23:14:24 GMT",
+  "fetched_at": "2027-01-01T23:14:24+00:00",
   "server": "cloudflare"
  },
  "pl_harghita_municipiul_toplita": {
-  "etag": "\"872a324e67f9efee2bb7624133817e74\"",
-  "last_modified": "Tue, 29 Dec 2026 09:21:34 GMT",
-  "fetched_at": "2027-01-01T22:12:35+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:23+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_olt_municipiul_caracal": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 21:22:00 GMT",
-  "fetched_at": "2027-01-01T22:12:41+00:00",
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:28+00:00",
   "server": "Apache"
  },
  "pl_covasna_municipiul_targu_secuiesc": {
@@ -1431,16 +1431,16 @@
   "server": "cloudflare"
  },
  "pl_bihor_municipiul_salonta": {
-  "etag": "\"d3f6fe494f6915eabe94bd52f9048325\"",
-  "last_modified": "Thu, 31 Dec 2026 08:27:25 GMT",
-  "fetched_at": "2027-01-01T22:12:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:33+00:00",
   "server": "nginx"
  },
  "pl_dolj_municipiul_calafat": {
-  "etag": "\"2decc87fdd4f71b9573dc9ee91d63637\"",
-  "last_modified": "Sun, 27 Dec 2026 20:32:37 GMT",
-  "fetched_at": "2027-01-01T22:12:46+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:34+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_calarasi_municipiul_calarasi": {
   "etag": null,
@@ -1449,22 +1449,22 @@
   "server": "Apache"
  },
  "pl_arad_oras_ineu": {
-  "etag": "\"f119a0009aa9270be75ceceb22d6aa45\"",
-  "last_modified": "Wed, 30 Dec 2026 13:11:16 GMT",
-  "fetched_at": "2027-01-01T22:12:47+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:36+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bihor_oras_stei": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:12:49+00:00",
+  "fetched_at": "2027-01-01T23:14:37+00:00",
   "server": "nginx"
  },
  "pl_bistrita_nasaud_oras_beclean": {
-  "etag": "\"e8c70996445f2b2c0b94d844c0cbd78d\"",
-  "last_modified": "Wed, 30 Dec 2026 09:21:06 GMT",
-  "fetched_at": "2027-01-01T22:12:50+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:40+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_maramures_oras_seini": {
   "etag": "\"4a892920573461370d1f35a478d3bb53\"",
@@ -1486,14 +1486,14 @@
  },
  "pl_alba_oras_ocna_mures": {
   "etag": null,
-  "last_modified": "Wed, 30 Dec 2026 15:25:59 GMT",
-  "fetched_at": "2027-01-01T22:12:58+00:00",
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:45+00:00",
   "server": "Apache"
  },
  "pl_arad_oras_nadlac": {
-  "etag": "\"73747fd14b0fac1b25a2eb705d32fa47\"",
-  "last_modified": "Wed, 30 Dec 2026 08:52:58 GMT",
-  "fetched_at": "2027-01-01T22:13:02+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:47+00:00",
   "server": "Apache"
  },
  "pl_bacau_oras_darmanesti": {
@@ -1509,22 +1509,22 @@
   "server": "Apache"
  },
  "pl_teleorman_oras_zimnicea": {
-  "etag": "\"631c16e45cf38b4594f5108bd08f81b3\"",
-  "last_modified": "Mon, 28 Dec 2026 12:26:28 GMT",
-  "fetched_at": "2027-01-01T22:13:15+00:00",
-  "server": "Apache"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:01+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_satu_mare_oras_negresti_oas": {
-  "etag": "\"f429d71273809d7f3d9e6e7ed8660256\"",
-  "last_modified": "Wed, 23 Dec 2026 17:22:58 GMT",
-  "fetched_at": "2027-01-01T22:13:09+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:56+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_prahova_oras_breaza": {
-  "etag": "\"c30d27212aff25fb7998eebf75edea0f\"",
-  "last_modified": "Tue, 29 Dec 2026 06:49:27 GMT",
-  "fetched_at": "2027-01-01T22:13:13+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:14:58+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_botosani_oras_stefanesti": {
   "etag": "\"564071aa226a13acdc894322016ff146\"",
@@ -1533,16 +1533,16 @@
   "server": "Apache"
  },
  "pl_timis_oras_jimbolia": {
-  "etag": "\"ab1942cea50efa04a9d4a1541cbcdd9f\"",
-  "last_modified": "Wed, 23 Dec 2026 08:28:55 GMT",
-  "fetched_at": "2027-01-01T22:13:15+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:02+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_gorj_oras_novaci": {
-  "etag": "\"81c676f52226ecf54731f4ed7b06af3c\"",
-  "last_modified": "Tue, 29 Dec 2026 09:24:20 GMT",
-  "fetched_at": "2027-01-01T22:13:18+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:05+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_iasi_oras_targu_frumos": {
   "etag": "\"640ca9d3e6b76174b5072637ad641d8d\"",
@@ -1558,26 +1558,26 @@
  },
  "pl_constanta_oras_murfatlar": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 22:13:22 GMT",
-  "fetched_at": "2027-01-01T22:13:24+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:14+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bacau_oras_targu_ocna": {
-  "etag": "\"757b2a185c7d8e065934fca5f32995b2\"",
-  "last_modified": "Wed, 30 Dec 2026 11:51:03 GMT",
-  "fetched_at": "2027-01-01T22:13:27+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:15+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_tulcea_oras_isaccea": {
-  "etag": "\"3d0d95274eb8fb9b7ca5d44584ee9063\"",
-  "last_modified": "Tue, 29 Dec 2026 14:20:52 GMT",
-  "fetched_at": "2027-01-01T22:13:33+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:23+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_sibiu_oras_copsa_mica": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T14:42:25+00:00",
+  "fetched_at": "2027-01-01T23:15:13+00:00",
   "server": "cloudflare"
  },
  "pl_arad_oras_curtici": {
@@ -1588,81 +1588,81 @@
  },
  "pl_ialomita_oras_cazanesti": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 22:13:37 GMT",
-  "fetched_at": "2027-01-01T22:13:38+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:27+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_olt_oras_corabia": {
-  "etag": "\"78fe69efe7c8337a5f7cec760d4ea43e\"",
-  "last_modified": "Tue, 29 Dec 2026 13:03:59 GMT",
-  "fetched_at": "2027-01-01T22:13:44+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:33+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_vaslui_oras_negresti": {
-  "etag": "\"6e0f5e99bcfaf36242d9fdba89e3bf25\"",
-  "last_modified": "Tue, 22 Dec 2026 09:54:22 GMT",
-  "fetched_at": "2027-01-01T22:13:47+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:37+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_arges_oras_stefanesti": {
-  "etag": "\"3f320ff5bf57a36e0393a3999b2dc24b\"",
-  "last_modified": "Mon, 14 Sep 2026 17:29:38 GMT",
-  "fetched_at": "2027-01-01T22:14:02+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:51+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_maramures_oras_baia_sprie": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 22:13:54 GMT",
-  "fetched_at": "2027-01-01T22:13:58+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:47+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_salaj_oras_jibou": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 04:44:30 GMT",
-  "fetched_at": "2027-01-01T22:14:01+00:00",
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:50+00:00",
   "server": "Apache"
  },
  "pl_mures_oras_sarmasu": {
-  "etag": "\"7cb40d2ee300d90997752db3660d0c81\"",
-  "last_modified": "Tue, 10 Nov 2026 13:38:07 GMT",
-  "fetched_at": "2027-01-01T22:14:03+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:52+00:00",
   "server": "Apache"
  },
  "pl_vaslui_oras_murgeni": {
-  "etag": "\"5335f3d334ced5cc2e6551ccc55e9904\"",
-  "last_modified": "Mon, 21 Dec 2026 12:05:45 GMT",
-  "fetched_at": "2027-01-01T22:14:05+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:15:54+00:00",
   "server": "Apache"
  },
  "pl_bacau_dealu_morii": {
-  "etag": "\"42abaf0077273787456c2f74e78eafcb\"",
-  "last_modified": "Wed, 30 Dec 2026 07:21:44 GMT",
-  "fetched_at": "2027-01-01T22:14:21+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:11+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_alba_miraslau": {
-  "etag": "\"12dcf808c2944b6bad0af84ab73bf439\"",
-  "last_modified": "Thu, 17 Dec 2026 13:47:46 GMT",
-  "fetched_at": "2027-01-01T22:14:20+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:09+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_alba_farau": {
-  "etag": "\"cf6ca4831539f5688f0f1de1a10fac73\"",
-  "last_modified": "Wed, 30 Dec 2026 11:49:56 GMT",
-  "fetched_at": "2027-01-01T22:14:18+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:07+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_dambovita_oras_racari": {
-  "etag": "\"845232549a63c2d87d749040c1acd9bf\"",
-  "last_modified": "Tue, 22 Dec 2026 16:03:54 GMT",
-  "fetched_at": "2027-01-01T22:14:15+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:05+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_brasov_oras_rupea": {
-  "etag": "\"02e85ee5db70c89fd8bb09ceaa3f75fb\"",
-  "last_modified": "Tue, 29 Dec 2026 22:38:49 GMT",
-  "fetched_at": "2027-01-01T22:14:14+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:03+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_arad_bocsig": {
   "etag": "W/\"e15907c16f534e1fda63fcfac67a16a5\"",
@@ -1672,8 +1672,8 @@
  },
  "pl_bacau_helegiu": {
   "etag": null,
-  "last_modified": "Mon, 28 Dec 2026 16:52:52 GMT",
-  "fetched_at": "2027-01-01T22:14:16+00:00",
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:04+00:00",
   "server": "Apache"
  },
  "pl_bacau_magura": {
@@ -1713,16 +1713,16 @@
   "server": "Apache"
  },
  "pl_bihor_balc": {
-  "etag": "\"7d75bad96975c1bf66ec9b90a8508248\"",
-  "last_modified": "Thu, 17 Dec 2026 08:03:42 GMT",
-  "fetched_at": "2027-01-01T22:14:20+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:08+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_largu": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 22:14:29 GMT",
-  "fetched_at": "2027-01-01T22:14:29+00:00",
-  "server": null
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:17+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_galbinasi": {
   "etag": "W/\"2f40e26d6f0bef15f3b9d0b05b6d7584\"",
@@ -1731,33 +1731,33 @@
   "server": "cloudflare"
  },
  "pl_braila_ulmu": {
-  "etag": "\"3dcf615e3c8a7fcd5db09c7aaef54688\"",
-  "last_modified": "Wed, 30 Dec 2026 14:57:36 GMT",
-  "fetched_at": "2027-01-01T22:14:31+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:17+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_botosani_curtesti": {
-  "etag": "\"79f34650b1a7a7a97c8309f1251614ce\"",
-  "last_modified": "Wed, 30 Dec 2026 07:03:20 GMT",
-  "fetched_at": "2027-01-01T22:14:23+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:12+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_braila_maxineni": {
-  "etag": "\"bb6f9931bcc40f6f65f88fc688ddb73e\"",
-  "last_modified": "Thu, 26 Nov 2026 21:58:39 GMT",
-  "fetched_at": "2027-01-01T22:14:24+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:13+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_calarasi_lupsanu": {
-  "etag": "\"1e2fda5f72a42fb4eb2a628d528d6495\"",
-  "last_modified": "Mon, 28 Dec 2026 16:33:53 GMT",
-  "fetched_at": "2027-01-01T22:14:30+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:17+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_brasov_feldioara": {
-  "etag": "\"6c0c0d4164ad65c814d9f1247387b9fe\"",
-  "last_modified": "Tue, 29 Dec 2026 08:08:14 GMT",
-  "fetched_at": "2027-01-01T22:14:29+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:17+00:00",
   "server": "nginx"
  },
  "pl_cluj_floresti": {
@@ -1767,16 +1767,16 @@
   "server": "nginx"
  },
  "pl_cluj_ceanu_mare": {
-  "etag": "\"ff747f27f00eaccf477f507aa3312684\"",
-  "last_modified": "Wed, 30 Dec 2026 11:34:28 GMT",
-  "fetched_at": "2027-01-01T22:14:31+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:19+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_cozieni": {
   "etag": null,
-  "last_modified": "Mon, 28 Dec 2026 12:35:33 GMT",
-  "fetched_at": "2027-01-01T22:14:33+00:00",
-  "server": null
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:17+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bucuresti_bucuresti_sectorul_4": {
   "etag": "\"97d2c72ffb6974326dd7a69307f8c89a\"",
@@ -1793,50 +1793,50 @@
  "pl_dambovita_cornatelu": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:14:39+00:00",
-  "server": "LiteSpeed"
+  "fetched_at": "2027-01-01T23:16:27+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_gilau": {
-  "etag": "\"9cd2a5b23ba642f9373a585cf9649255\"",
-  "last_modified": "Wed, 30 Dec 2026 18:25:00 GMT",
-  "fetched_at": "2027-01-01T22:14:37+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:23+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_constanta_lumina": {
-  "etag": "\"6dc12d05f6b874fc7026015227376fb6\"",
-  "last_modified": "Thu, 31 Dec 2026 16:28:28 GMT",
-  "fetched_at": "2027-01-01T22:14:39+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:25+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_dabaca": {
-  "etag": "\"6a297454179875eb32faff8418783fdc\"",
-  "last_modified": "Tue, 15 Dec 2026 14:01:40 GMT",
-  "fetched_at": "2027-01-01T22:14:34+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:21+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_iasi_holboca": {
-  "etag": "W/\"319c6480681118337c6ae3a541e80f33\"",
-  "last_modified": "Wed, 30 Dec 2026 09:02:32 GMT",
-  "fetched_at": "2027-01-01T22:14:43+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:30+00:00",
   "server": "cloudflare"
  },
  "pl_iasi_ciurea": {
-  "etag": "\"8900f9bb447556bf530bfd300b264dbd\"",
-  "last_modified": "Mon, 28 Dec 2026 05:13:11 GMT",
-  "fetched_at": "2027-01-01T22:14:46+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:33+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_giurgiu_calugareni": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T14:43:39+00:00",
+  "fetched_at": "2027-01-01T23:16:23+00:00",
   "server": "nginx"
  },
  "pl_harghita_tusnad": {
-  "etag": "\"c1fb3626d207b3147c735ed6ff58b9df\"",
-  "last_modified": "Fri, 01 Jan 2027 10:01:26 GMT",
-  "fetched_at": "2027-01-01T22:14:43+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:31+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_gorj_prigoria": {
   "etag": "\"34384dd3133f1f424820caaf1a793d3c\"",
@@ -1845,22 +1845,22 @@
   "server": "nginx"
  },
  "pl_iasi_letcani": {
-  "etag": "\"365df633661993a761768647eaad608b\"",
-  "last_modified": "Fri, 11 Dec 2026 09:47:26 GMT",
-  "fetched_at": "2027-01-01T22:14:47+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:35+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_dambovita_odobesti": {
-  "etag": "\"6004274f673e5547826864bcd62ff590\"",
-  "last_modified": "Tue, 29 Dec 2026 08:58:09 GMT",
-  "fetched_at": "2027-01-01T22:14:42+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:29+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_neamt_dumbrava_rosie": {
-  "etag": "\"c225af81b008baaf0418b3b9381b06e6\"",
-  "last_modified": "Wed, 30 Dec 2026 09:31:47 GMT",
-  "fetched_at": "2027-01-01T22:14:52+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:39+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ilfov_corbeanca": {
   "etag": "\"74b4af7e39c142e68abb699543bbc755\"",
@@ -1869,10 +1869,10 @@
   "server": "cloudflare"
  },
  "pl_prahova_aricestii_rahtivani": {
-  "etag": "\"c3538d10930aaac4e01b60f757891dcc\"",
-  "last_modified": "Wed, 30 Dec 2026 15:31:39 GMT",
-  "fetched_at": "2027-01-01T22:14:58+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:47+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_gorj_pestisani": {
   "etag": "\"8650e387ce407c54e5ab5a293d240bc6\"",
@@ -1881,64 +1881,64 @@
   "server": "Apache"
  },
  "pl_iasi_motca": {
-  "etag": "\"3037fbcf36d17f6b1dabef4d03d1bc99\"",
-  "last_modified": "Tue, 22 Dec 2026 12:40:49 GMT",
-  "fetched_at": "2027-01-01T22:14:49+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:37+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_neamt_pastraveni": {
-  "etag": "\"8b3986914388973b0aa9c4a39481a86b\"",
-  "last_modified": "Wed, 16 Dec 2026 08:37:29 GMT",
-  "fetched_at": "2027-01-01T22:14:56+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:41+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_harghita_cozmeni": {
-  "etag": "\"f18e6f5eece9ea5fb08fd85a9a0704cd\"",
-  "last_modified": "Tue, 03 Nov 2026 07:05:37 GMT",
-  "fetched_at": "2027-01-01T22:14:51+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:32+00:00",
   "server": "nginx"
  },
  "pl_salaj_plopis": {
-  "etag": "\"c1c29560dcaa0bbbdebfaa7c1a3e1d70\"",
-  "last_modified": "Tue, 29 Dec 2026 14:41:30 GMT",
-  "fetched_at": "2027-01-01T22:15:03+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:51+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_galanesti": {
-  "etag": "\"b5429b83fe2334e65a9b60598f40d746\"",
-  "last_modified": "Tue, 29 Dec 2026 08:43:14 GMT",
-  "fetched_at": "2027-01-01T22:15:07+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:55+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_prahova_maneciu": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:15:02+00:00",
-  "server": "LiteSpeed"
+  "fetched_at": "2027-01-01T23:16:49+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_salaj_valcau_de_jos": {
-  "etag": "\"57cbb0fc2981ede4855e3a3453e9611c\"",
-  "last_modified": "Mon, 28 Dec 2026 11:28:17 GMT",
-  "fetched_at": "2027-01-01T22:15:06+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:53+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_tulcea_cerna": {
-  "etag": "\"7e94e5b88ff1e98a00cddeaa1c4884df\"",
-  "last_modified": "Mon, 28 Dec 2026 12:03:20 GMT",
-  "fetched_at": "2027-01-01T22:15:09+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:57+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_alba_hoparta": {
-  "etag": "\"207fa60fc6e6dc28a49d3249a49cd0ac\"",
-  "last_modified": "Thu, 31 Dec 2026 12:07:21 GMT",
-  "fetched_at": "2027-01-01T22:15:15+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:03+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_valcea_stefanesti": {
-  "etag": "\"696818a96262aabcbadcaba532d3e595\"",
-  "last_modified": "Tue, 08 Dec 2026 07:24:20 GMT",
-  "fetched_at": "2027-01-01T22:15:11+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:59+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_ipotesti": {
   "etag": "\"787ed8de681b595b0c4d52b16a90a3af\"",
@@ -1947,28 +1947,28 @@
   "server": null
  },
  "pl_arad_cermei": {
-  "etag": "\"449a4720111b6c17a3ed010e55103e2e\"",
-  "last_modified": "Wed, 23 Dec 2026 13:47:25 GMT",
-  "fetched_at": "2027-01-01T22:15:17+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:05+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_vrancea_vidra": {
-  "etag": "\"c481a67b8cfb3cd442d8e3709c765dd8\"",
-  "last_modified": "Tue, 29 Dec 2026 08:45:10 GMT",
-  "fetched_at": "2027-01-01T22:15:14+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:01+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_salaj_maeriste": {
-  "etag": "\"7e780f146028fcaf8cf69cbfc98e2e05\"",
-  "last_modified": "Mon, 21 Dec 2026 12:34:59 GMT",
-  "fetched_at": "2027-01-01T22:14:50+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:16:36+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bacau_agas": {
-  "etag": "\"55c4a6da980d8f7f29666aa78f29406d\"",
-  "last_modified": "Wed, 09 Dec 2026 15:37:35 GMT",
-  "fetched_at": "2027-01-01T22:15:19+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:07+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_arges_micesti": {
   "etag": "\"d797624b3893d1731ddb2c2121bb7d08\"",
@@ -2007,16 +2007,16 @@
   "server": "Apache"
  },
  "pl_bacau_manastirea_casin": {
-  "etag": "\"e920cfc2e23b7762251ee085a3049543\"",
-  "last_modified": "Wed, 30 Dec 2026 10:48:33 GMT",
-  "fetched_at": "2027-01-01T22:15:21+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:09+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_sapoca": {
-  "etag": "\"b26ac4fb99e89e65551ab8d7d98c88e4\"",
-  "last_modified": "Wed, 30 Dec 2026 06:26:40 GMT",
-  "fetched_at": "2027-01-01T22:15:25+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:13+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bucuresti_bucuresti_sectorul_6": {
   "etag": "\"1798837199\"",
@@ -2037,64 +2037,64 @@
   "server": "nginx"
  },
  "pl_cluj_tureni": {
-  "etag": "\"ec6b3b1d506d06d5a2ce3c3e8f07ead8\"",
-  "last_modified": "Wed, 23 Dec 2026 08:49:57 GMT",
-  "fetched_at": "2027-01-01T22:15:31+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:19+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_caras_severin_domasnea": {
-  "etag": "\"dc307b9167aa0c8afa3b40e60d00c1bf\"",
-  "last_modified": "Thu, 29 Oct 2026 13:17:47 GMT",
-  "fetched_at": "2027-01-01T22:15:28+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:15+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_luna": {
-  "etag": "\"3e97dba89edefd99c1a9a2e30a3fc1ca\"",
-  "last_modified": "Mon, 28 Dec 2026 11:17:06 GMT",
-  "fetched_at": "2027-01-01T22:15:30+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:17+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_cojocna": {
-  "etag": "\"eca2270f3d04bd6a16cb84a5fd710dfb\"",
-  "last_modified": "Mon, 21 Dec 2026 12:52:21 GMT",
-  "fetched_at": "2027-01-01T22:15:21+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:09+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_braila_salcia_tudor": {
-  "etag": "\"929dfd0fb22ceddfc8a76650e316bf43\"",
-  "last_modified": "Mon, 19 Oct 2026 13:30:06 GMT",
-  "fetched_at": "2027-01-01T22:15:24+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:12+00:00",
   "server": "Apache"
  },
  "pl_iasi_deleni": {
-  "etag": "\"43ea9257e8f6cca4b1359660a5f3c275\"",
-  "last_modified": "Mon, 28 Dec 2026 19:19:37 GMT",
-  "fetched_at": "2027-01-01T22:15:34+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:22+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_constanta_rasova": {
-  "etag": "\"61b18584bdc9264ff27db782af2a86c0\"",
-  "last_modified": "Fri, 11 Dec 2026 09:33:06 GMT",
-  "fetched_at": "2027-01-01T22:15:33+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:21+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_hunedoara_bosorod": {
-  "etag": "\"8156dcea37ccc5aa2d25d6e94749704f\"",
-  "last_modified": "Wed, 11 Nov 2026 07:12:53 GMT",
-  "fetched_at": "2027-01-01T22:15:35+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:23+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_hunedoara_pestisu_mic": {
-  "etag": "\"d59b7ec6bac28cc036209fe798943a08\"",
-  "last_modified": "Tue, 29 Dec 2026 11:04:34 GMT",
-  "fetched_at": "2027-01-01T22:15:39+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:27+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_hunedoara_bretea_romana": {
   "etag": null,
-  "last_modified": "Mon, 07 Dec 2026 09:01:17 GMT",
-  "fetched_at": "2027-01-01T22:15:37+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:25+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ilfov_vidra": {
   "etag": "W/\"1d1038ed725ebe42b0a4fd91de8577d1\"",
@@ -2103,21 +2103,21 @@
   "server": "cloudflare"
  },
  "pl_mehedinti_ponoarele": {
-  "etag": "\"863ceecc6999b4d42c9b34e4e427a330\"",
-  "last_modified": "Thu, 03 Dec 2026 11:43:43 GMT",
-  "fetched_at": "2027-01-01T22:15:43+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:31+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ilfov_dobroesti": {
-  "etag": "\"4316e6ffec2c0629baf7ce80c1b21dfe\"",
-  "last_modified": "Fri, 01 Jan 2027 15:22:14 GMT",
-  "fetched_at": "2027-01-01T22:15:42+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:29+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_albesti": {
-  "etag": "W/\"97a45d6184b998d733c6e7c23a823429-br\"",
-  "last_modified": "Mon, 28 Dec 2026 19:18:22 GMT",
-  "fetched_at": "2027-01-01T22:15:37+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:24+00:00",
   "server": "cloudflare"
  },
  "pl_constanta_mereni": {
@@ -2127,10 +2127,10 @@
   "server": "nginx"
  },
  "pl_mures_alunis": {
-  "etag": "\"746258a1510f3326ce308037093c07b5\"",
-  "last_modified": "Mon, 28 Dec 2026 11:41:54 GMT",
-  "fetched_at": "2027-01-01T22:15:46+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:33+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_hunedoara_baita": {
   "etag": "\"7e72a5e42245623e1701f0bc729ea740\"",
@@ -2139,58 +2139,58 @@
   "server": "Apache"
  },
  "pl_mures_band": {
-  "etag": "\"32dc98c9a89d3253ab673b39c325b7ff\"",
-  "last_modified": "Wed, 30 Dec 2026 08:50:20 GMT",
-  "fetched_at": "2027-01-01T22:15:48+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:35+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_ideciu_de_jos": {
-  "etag": "\"0e5269b5e75859221ec4933dc4e9cbb1\"",
-  "last_modified": "Mon, 23 Nov 2026 12:30:32 GMT",
-  "fetched_at": "2027-01-01T22:15:49+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:37+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_prahova_paulesti": {
-  "etag": "\"1500a597e55e8ddf52c4fe4549ebacae\"",
-  "last_modified": "Mon, 28 Dec 2026 09:15:14 GMT",
-  "fetched_at": "2027-01-01T22:15:55+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:42+00:00",
   "server": "nginx"
  },
  "pl_salaj_napradea": {
-  "etag": "\"cbc5b17327c4ac337a592edd727de526\"",
-  "last_modified": "Tue, 29 Dec 2026 09:20:11 GMT",
-  "fetched_at": "2027-01-01T22:16:00+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:47+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_prahova_valea_calugareasca": {
-  "etag": "\"3e82dc837d2cc88baa82e8ff439e9ce8\"",
-  "last_modified": "Tue, 29 Dec 2026 06:40:50 GMT",
-  "fetched_at": "2027-01-01T22:16:02+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:45+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_sanger": {
-  "etag": "\"2c2e047274283f35c4b4f0153e2ae6ec\"",
-  "last_modified": "Wed, 30 Dec 2026 15:39:41 GMT",
-  "fetched_at": "2027-01-01T22:15:52+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:39+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_satu_mare_halmeu": {
-  "etag": "W/\"cd3670d936cf09e7c16842595d518011\"",
-  "last_modified": "Wed, 23 Dec 2026 08:14:35 GMT",
-  "fetched_at": "2027-01-01T22:15:56+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:42+00:00",
   "server": "cloudflare"
  },
  "pl_prahova_provita_de_jos": {
-  "etag": "\"16a8481d9057019345adbeb745ae4a46\"",
-  "last_modified": "Wed, 30 Dec 2026 14:08:04 GMT",
-  "fetched_at": "2027-01-01T22:15:56+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:43+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_neamt_valea_ursului": {
-  "etag": "\"0c1588a149307b233477d9c4aa76f1b5\"",
-  "last_modified": "Mon, 28 Dec 2026 09:16:49 GMT",
-  "fetched_at": "2027-01-01T22:15:54+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:41+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_patrauti": {
   "etag": null,
@@ -2205,10 +2205,10 @@
   "server": null
  },
  "pl_timis_sacalaz": {
-  "etag": "\"82171486b26a9917e24b45812483e90e\"",
-  "last_modified": "Tue, 15 Dec 2026 14:12:29 GMT",
-  "fetched_at": "2027-01-01T22:15:57+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:42+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_vaslui_zorleni": {
   "etag": "\"6d37801e43f6ee24e19a2bb30183b161\"",
@@ -2217,28 +2217,28 @@
   "server": "Apache"
  },
  "pl_vaslui_dimitrie_cantemir": {
-  "etag": "\"bc365a4b9727037e8f7d5ae11398dc73\"",
-  "last_modified": "Mon, 16 Nov 2026 12:59:08 GMT",
-  "fetched_at": "2027-01-01T22:15:58+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:43+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_marginea": {
-  "etag": "\"59fbb52d25c307ea8dae36fdce93d3d1\"",
-  "last_modified": "Wed, 30 Dec 2026 12:54:51 GMT",
-  "fetched_at": "2027-01-01T22:16:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:46+00:00",
   "server": "nginx"
  },
  "pl_suceava_dorna_candrenilor": {
-  "etag": "\"f7f4562e19ca7b7f038cc55d22fc10dd\"",
-  "last_modified": "Thu, 24 Dec 2026 07:02:30 GMT",
-  "fetched_at": "2027-01-01T22:15:58+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:44+00:00",
   "server": "nginx"
  },
  "pl_vaslui_falciu": {
-  "etag": "\"9748f7dce97c0cad4d0e8e9e810a2737\"",
-  "last_modified": "Mon, 28 Dec 2026 11:39:03 GMT",
-  "fetched_at": "2027-01-01T22:16:02+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:49+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bacau_gaiceana": {
   "etag": "\"a7d2a945fc02ac980a02e0ed5e4d9a24\"",
@@ -2259,10 +2259,10 @@
   "server": "Apache"
  },
  "pl_arad_ignesti": {
-  "etag": "\"d738193f795a566ba6d3e38171c9a5c4\"",
-  "last_modified": "Wed, 30 Dec 2026 16:18:02 GMT",
-  "fetched_at": "2027-01-01T22:15:59+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:46+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bacau_scorteni": {
   "etag": "\"092f821489f5708dd478983d7020436c\"",
@@ -2271,10 +2271,10 @@
   "server": "Apache"
  },
  "pl_buzau_braesti": {
-  "etag": "\"dd88cb9fc04c0355034538c7952d18ad\"",
-  "last_modified": "Wed, 23 Dec 2026 11:45:00 GMT",
-  "fetched_at": "2027-01-01T22:16:10+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:57+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bihor_bratca": {
   "etag": "\"5ec54a80c20e23ae6f32e30d2738f42b\"",
@@ -2289,154 +2289,154 @@
   "server": "LiteSpeed"
  },
  "pl_cluj_borsa": {
-  "etag": "\"c28a51e29756d0ab651dfe264d42fe06\"",
-  "last_modified": "Thu, 17 Dec 2026 11:47:30 GMT",
-  "fetched_at": "2027-01-01T22:16:17+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:03+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_brasov_ormenis": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 22:16:05 GMT",
-  "fetched_at": "2027-01-01T22:16:09+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:55+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_caras_severin_coronini": {
-  "etag": "\"66aec97535c7695732faac9735b0731b\"",
-  "last_modified": "Fri, 18 Dec 2026 12:05:32 GMT",
-  "fetched_at": "2027-01-01T22:16:16+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:01+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_cochirleanca": {
-  "etag": "\"dcd58523c798968a8e0ad6a28da6e281\"",
-  "last_modified": "Mon, 28 Dec 2026 19:39:30 GMT",
-  "fetched_at": "2027-01-01T22:16:13+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:59+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_scutelnici": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 22:16:10 GMT",
-  "fetched_at": "2027-01-01T22:16:10+00:00",
-  "server": null
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:56+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_dambovita_finta": {
-  "etag": "\"205635c5e71af5e97c7f1685afd5676c\"",
-  "last_modified": "Thu, 31 Dec 2026 17:04:58 GMT",
-  "fetched_at": "2027-01-01T22:16:13+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:58+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_negreni": {
-  "etag": "\"e58ef4974a155df138c9f4522e4e95d4\"",
-  "last_modified": "Wed, 30 Dec 2026 15:12:06 GMT",
-  "fetched_at": "2027-01-01T22:16:11+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:17:56+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_constanta_adamclisi": {
-  "etag": "\"17eb8f7eef89331dc4c7b4235cf04625\"",
-  "last_modified": "Mon, 28 Dec 2026 12:15:40 GMT",
-  "fetched_at": "2027-01-01T22:16:19+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:05+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ialomita_ciulnita": {
-  "etag": "\"dbe0853ab22272327e4753bb0c9b9c4e\"",
-  "last_modified": "Tue, 29 Dec 2026 09:18:57 GMT",
-  "fetched_at": "2027-01-01T22:16:27+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:13+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_dolj_carcea": {
-  "etag": "\"ba02ae581fb43bd0a5771827f830ff62\"",
-  "last_modified": "Tue, 29 Dec 2026 11:24:15 GMT",
-  "fetched_at": "2027-01-01T22:16:21+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:07+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_harghita_galautas": {
-  "etag": "\"821ec4362a747853e1af53b3d175ceb6\"",
-  "last_modified": "Wed, 30 Dec 2026 13:42:38 GMT",
-  "fetched_at": "2027-01-01T22:16:24+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:11+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_galati_smardan": {
-  "etag": "\"dfbe17b9ed6d75553cc5fae145246a63\"",
-  "last_modified": "Tue, 29 Dec 2026 09:07:05 GMT",
-  "fetched_at": "2027-01-01T22:16:21+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:05+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ialomita_dridu": {
-  "etag": "\"208dc520369a65779098aa0a5525864e\"",
-  "last_modified": "Mon, 21 Dec 2026 21:28:22 GMT",
-  "fetched_at": "2027-01-01T22:16:29+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:15+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_iasi_oteleni": {
-  "etag": "\"26f19c038a401c110dab3406e21bd06b\"",
-  "last_modified": "Thu, 31 Dec 2026 12:45:00 GMT",
-  "fetched_at": "2027-01-01T22:16:31+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:17+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ilfov_stefanestii_de_jos": {
-  "etag": "\"0c21b77eaf109c62d1b997ca75c556fc\"",
-  "last_modified": "Wed, 30 Dec 2026 09:36:16 GMT",
-  "fetched_at": "2027-01-01T22:16:21+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:06+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_hodac": {
-  "etag": "\"f6d1e9d8e3aad0946f812df0e414a17d\"",
-  "last_modified": "Thu, 31 Dec 2026 07:41:44 GMT",
-  "fetched_at": "2027-01-01T22:16:34+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:21+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_cristesti": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 13:46:38 GMT",
-  "fetched_at": "2027-01-01T22:16:32+00:00",
-  "server": "LiteSpeed"
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:19+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_deda": {
-  "etag": "\"0cc2d86ee0a221ecae1e5709b9a326fe\"",
-  "last_modified": "Thu, 31 Dec 2026 16:34:36 GMT",
-  "fetched_at": "2027-01-01T22:16:23+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:07+00:00",
   "server": "Apache"
  },
  "pl_neamt_brusturi": {
-  "etag": "\"690bc220b15ecfbca38a1bcb89789f88\"",
-  "last_modified": "Tue, 22 Dec 2026 08:32:08 GMT",
-  "fetched_at": "2027-01-01T22:16:25+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:08+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ilfov_1_decembrie": {
-  "etag": "\"e6e26a86e7c23f1dcde4908a8c54e264\"",
-  "last_modified": "Thu, 31 Dec 2026 10:42:35 GMT",
-  "fetched_at": "2027-01-01T22:16:20+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:06+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_neamt_horia": {
-  "etag": "\"540f68d06435d22dbf4d2e4b0b92e486\"",
-  "last_modified": "Tue, 29 Dec 2026 07:26:00 GMT",
-  "fetched_at": "2027-01-01T22:16:38+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:25+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_fantanele": {
-  "etag": "\"f8301fec289f56fbb20de92ce06d6c44\"",
-  "last_modified": "Thu, 10 Dec 2026 18:22:54 GMT",
-  "fetched_at": "2027-01-01T22:16:39+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:25+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_satu_mare_lazuri": {
-  "etag": "\"bfcc341186e9b8cd5c506114bb0998b9\"",
-  "last_modified": "Tue, 22 Dec 2026 07:27:34 GMT",
-  "fetched_at": "2027-01-01T22:16:40+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:27+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_neamt_ruginoasa": {
-  "etag": "\"e3da5185216a8aa17c4cb06f8556162d\"",
-  "last_modified": "Wed, 30 Dec 2026 10:21:06 GMT",
-  "fetched_at": "2027-01-01T22:16:28+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:12+00:00",
   "server": "Apache"
  },
  "pl_timis_fibis": {
-  "etag": "\"eb0d6ca6ee95c6b51c9e2efc1cac0b58\"",
-  "last_modified": "Mon, 28 Dec 2026 10:57:17 GMT",
-  "fetched_at": "2027-01-01T22:16:45+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:31+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_fundu_moldovei": {
   "etag": "\"b86ab92f56487b5bc6987f0bd9e8afaa\"",
@@ -2445,63 +2445,63 @@
   "server": "cloudflare"
  },
  "pl_timis_giarmata": {
-  "etag": "\"e6f843c92e01be864b7542e77d88637b\"",
+  "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:16:47+00:00",
-  "server": "LiteSpeed"
+  "fetched_at": "2027-01-01T23:18:33+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_sucevita": {
-  "etag": "\"293a0ca1d194f3fe764aa0af408ef198\"",
-  "last_modified": "Tue, 29 Dec 2026 12:30:25 GMT",
-  "fetched_at": "2027-01-01T22:16:43+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:29+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_neamt_gadinti": {
-  "etag": "\"66ab786af6b165fcd26818cd3c434c12\"",
-  "last_modified": "Mon, 28 Dec 2026 11:12:06 GMT",
-  "fetched_at": "2027-01-01T22:16:37+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:23+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_sibiu_racovita": {
-  "etag": "\"384ec268c6500c80dc2e33be1957236c\"",
-  "last_modified": "Thu, 31 Dec 2026 11:26:10 GMT",
-  "fetched_at": "2027-01-01T22:16:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:26+00:00",
   "server": "Apache"
  },
  "pl_valcea_bujoreni": {
-  "etag": "\"81cb1afd8e788160147f09721a61583b\"",
-  "last_modified": "Fri, 18 Dec 2026 07:36:06 GMT",
-  "fetched_at": "2027-01-01T22:16:49+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:35+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_arges_valea_danului": {
-  "etag": "\"ed923601276c58865920e3a48885e7ac\"",
-  "last_modified": "Wed, 23 Dec 2026 06:47:39 GMT",
-  "fetched_at": "2027-01-01T22:16:54+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:41+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_vaslui_gherghesti": {
-  "etag": "\"9d09482e3961e6edfd15357bc72ce9e4\"",
-  "last_modified": "Tue, 29 Dec 2026 07:37:10 GMT",
-  "fetched_at": "2027-01-01T22:16:51+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:37+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_vrancea_vulturu": {
-  "etag": "\"aee8908c7485fa5db2e81b21d98bbe71\"",
-  "last_modified": "Mon, 28 Dec 2026 11:23:21 GMT",
-  "fetched_at": "2027-01-01T22:16:54+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:39+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_alba_cenade": {
-  "etag": "W/\"5f5e3af5d4abbd1cbd798bf11fbef924-br\"",
-  "last_modified": "Wed, 23 Dec 2026 08:41:30 GMT",
-  "fetched_at": "2027-01-01T22:16:42+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:28+00:00",
   "server": "cloudflare"
  },
  "pl_alba_vadu_motilor": {
-  "etag": "\"a4423cd4bb49a31eb5161a3013ee223a\"",
-  "last_modified": "Mon, 28 Dec 2026 11:39:27 GMT",
-  "fetched_at": "2027-01-01T22:16:42+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:28+00:00",
   "server": "Apache"
  },
  "pl_botosani_ibanesti": {
@@ -2535,28 +2535,28 @@
   "server": "Apache"
  },
  "pl_bacau_faraoani": {
-  "etag": "W/\"81837b5868a36b07aa4651d9b412d637-br\"",
-  "last_modified": "Mon, 28 Dec 2026 11:48:29 GMT",
-  "fetched_at": "2027-01-01T22:16:46+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:31+00:00",
   "server": "cloudflare"
  },
  "pl_buzau_posta_calnau": {
-  "etag": "\"990e8bb9f0890c00c6264f5c22dba801\"",
-  "last_modified": "Wed, 30 Dec 2026 12:45:15 GMT",
-  "fetched_at": "2027-01-01T22:17:05+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:51+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_tintesti": {
-  "etag": "\"6312bb9fe8476885d1c578fabe896f1a\"",
-  "last_modified": "Tue, 29 Dec 2026 18:29:23 GMT",
-  "fetched_at": "2027-01-01T22:17:07+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:53+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_brasov_tarlungeni": {
-  "etag": "\"1b04795dae0a44dc82fcf1b0776f43e3\"",
-  "last_modified": "Thu, 31 Dec 2026 07:46:06 GMT",
-  "fetched_at": "2027-01-01T22:17:03+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:49+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_brasov_beclean": {
   "etag": "\"e78ada54ca19a98a515662eefb443137\"",
@@ -2565,28 +2565,28 @@
   "server": "nginx"
  },
  "pl_calarasi_stefan_cel_mare": {
-  "etag": "\"617f0df85fa911ca21052730c0f11e5e\"",
-  "last_modified": "Tue, 29 Dec 2026 08:55:37 GMT",
-  "fetched_at": "2027-01-01T22:17:10+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:55+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_sandulesti": {
-  "etag": "\"c31dd967bbb278f611d582c5b8501b61\"",
-  "last_modified": "Mon, 16 Nov 2026 10:59:06 GMT",
-  "fetched_at": "2027-01-01T22:17:13+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:59+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bacau_buhoci": {
-  "etag": "\"5dfdff5ab2ec543edfe11f66f6d8f237\"",
-  "last_modified": "Wed, 23 Dec 2026 12:19:53 GMT",
-  "fetched_at": "2027-01-01T22:16:58+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:43+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_petrestii_de_jos": {
-  "etag": "\"9a342fa9ca4c63f35b29d50fc68395f7\"",
-  "last_modified": "Wed, 30 Dec 2026 08:43:56 GMT",
-  "fetched_at": "2027-01-01T22:17:12+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:57+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_cluj_savadisla": {
   "etag": "\"c5376d87de06253e09fc74ff7a63473f\"",
@@ -2602,8 +2602,8 @@
  },
  "pl_dambovita_nucet": {
   "etag": null,
-  "last_modified": "Wed, 02 Dec 2026 06:19:13 GMT",
-  "fetched_at": "2027-01-01T22:17:05+00:00",
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:18:50+00:00",
   "server": "cloudflare"
  },
  "pl_iasi_mironeasa": {
@@ -2613,22 +2613,22 @@
   "server": "Apache"
  },
  "pl_gorj_danesti": {
-  "etag": "\"b926b2ecd6ce7b65b7e524da3725e0eb\"",
-  "last_modified": "Tue, 22 Dec 2026 14:12:16 GMT",
-  "fetched_at": "2027-01-01T22:17:19+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:04+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_galati_scanteiesti": {
-  "etag": "\"e031e934943651981da7a43e870f358f\"",
-  "last_modified": "Mon, 28 Dec 2026 11:14:31 GMT",
-  "fetched_at": "2027-01-01T22:17:17+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:03+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_constanta_independenta": {
-  "etag": "\"e133e15ebffea58e9209f5b9b5545cf9\"",
-  "last_modified": "Thu, 24 Dec 2026 07:17:59 GMT",
-  "fetched_at": "2027-01-01T22:17:16+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:01+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_hunedoara_salasu_de_sus": {
   "etag": "\"8b9ac5c61ede8b96f8a056ef1669af43\"",
@@ -2651,134 +2651,134 @@
  "pl_cluj_municipiul_campia_turzii": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:17:25+00:00",
-  "server": "LiteSpeed"
+  "fetched_at": "2027-01-01T23:19:09+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_bihor_municipiul_oradea": {
-  "etag": "\"13e84348119be50cd139abf960446bc0\"",
-  "last_modified": "Fri, 01 Jan 2027 05:00:15 GMT",
-  "fetched_at": "2027-01-01T22:17:19+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:03+00:00",
   "server": "cloudflare"
  },
  "pl_caras_severin_oras_bocsa": {
-  "etag": "\"4b60b33fff89112645e6ec639524a76a\"",
-  "last_modified": "Tue, 22 Dec 2026 10:49:20 GMT",
-  "fetched_at": "2027-01-01T22:17:39+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:19+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_oras_sangeorgiu_de_padure": {
-  "etag": "\"2657a019f60b5c54dc5d7f8d9801eeaa\"",
-  "last_modified": "Fri, 18 Dec 2026 12:31:43 GMT",
-  "fetched_at": "2027-01-01T22:17:42+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:26+00:00",
   "server": "nginx"
  },
  "pl_arad_varfurile": {
-  "etag": "\"4b4cf82b392f2b2805ab29713e00f67e\"",
-  "last_modified": "Tue, 29 Dec 2026 08:46:44 GMT",
-  "fetched_at": "2027-01-01T22:18:00+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:41+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_arad_sistarovat": {
-  "etag": "\"00de8c23eba64a27ec1de91a27771675\"",
-  "last_modified": "Tue, 29 Dec 2026 09:25:01 GMT",
-  "fetched_at": "2027-01-01T22:17:58+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:40+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_arad_zimandu_nou": {
-  "etag": "\"53e2789f4ab3a23fa062280b003742f1\"",
-  "last_modified": "Fri, 29 May 2026 09:44:07 GMT",
-  "fetched_at": "2027-01-01T22:18:00+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:41+00:00",
   "server": "Apache"
  },
  "pl_arges_cosesti": {
-  "etag": "\"0710a6c3eb08eb55508ee4f2bcf2709e\"",
-  "last_modified": "Tue, 10 Feb 2026 14:42:41 GMT",
-  "fetched_at": "2027-01-01T22:18:02+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:48+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_braila_surdila_gaiseanca": {
-  "etag": "\"b690ce15863ce704a27ccee641034be2\"",
-  "last_modified": "Sat, 23 May 2026 06:37:04 GMT",
-  "fetched_at": "2027-01-01T22:18:07+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:51+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_beceni": {
-  "etag": "\"64ad49263a08334ff76e37dedce727c7\"",
-  "last_modified": "Mon, 28 Dec 2026 12:43:14 GMT",
-  "fetched_at": "2027-01-01T22:18:22+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:00+00:00",
+  "server": "nginx"
  },
  "pl_calarasi_alexandru_odobescu": {
-  "etag": "\"523d4e9672fa3a84153a3ecef2832b95\"",
-  "last_modified": "Mon, 21 Dec 2026 13:20:40 GMT",
-  "fetched_at": "2027-01-01T22:18:25+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:06+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_buzau_costesti": {
-  "etag": "\"6acc5876bf2744d23f80eb648a60719e\"",
-  "last_modified": "Wed, 23 Dec 2026 12:52:22 GMT",
-  "fetched_at": "2027-01-01T22:18:22+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:02+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_brasov_homorod": {
-  "etag": "\"41cf8dd5d0865c70e07e214382768f17\"",
-  "last_modified": "Mon, 07 Dec 2026 16:20:03 GMT",
-  "fetched_at": "2027-01-01T22:18:20+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:00+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_calarasi_perisoru": {
-  "etag": "\"77962bc175c4eaaccf4906d033d9b802\"",
-  "last_modified": "Tue, 29 Dec 2026 07:42:26 GMT",
-  "fetched_at": "2027-01-01T22:18:30+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:11+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_caras_severin_gradinari": {
-  "etag": "\"866aeaf493d36318e57d69a4422dbeda\"",
-  "last_modified": "Wed, 09 Dec 2026 13:12:11 GMT",
-  "fetched_at": "2027-01-01T22:18:33+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:11+00:00",
   "server": "Apache"
  },
  "pl_constanta_corbu": {
   "etag": null,
-  "last_modified": "Thu, 19 Mar 2026 14:43:09 GMT",
-  "fetched_at": "2027-01-01T22:18:39+00:00",
-  "server": null
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:32+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_covasna_ilieni": {
-  "etag": "\"190ed17d8386d762fa18a9855bd1c14c\"",
-  "last_modified": "Wed, 16 Dec 2026 10:28:22 GMT",
-  "fetched_at": "2027-01-01T22:18:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:45+00:00",
   "server": "nginx"
  },
  "pl_constanta_dumbraveni": {
-  "etag": "\"61387a87aa927e52a48337c8a67941ac\"",
-  "last_modified": "Mon, 28 Dec 2026 12:04:52 GMT",
-  "fetched_at": "2027-01-01T22:18:41+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:43+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_covasna_moacsa": {
-  "etag": "\"ba7837dc16514403593caf9ff7cce161\"",
-  "last_modified": "Wed, 29 Jul 2026 09:37:10 GMT",
-  "fetched_at": "2027-01-01T22:18:43+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:46+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_constanta_cumpana": {
-  "etag": "\"7a2030fe821e44f7e4479d2d4e9438a3\"",
-  "last_modified": "Wed, 30 Dec 2026 08:31:51 GMT",
-  "fetched_at": "2027-01-01T22:18:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:44+00:00",
   "server": "nginx"
  },
  "pl_dambovita_i_l_caragiale": {
-  "etag": "\"2779c6e7c4b93289e15b61e7cd718860\"",
-  "last_modified": "Mon, 28 Dec 2026 11:26:16 GMT",
-  "fetched_at": "2027-01-01T22:18:47+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:50+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_dambovita_lucieni": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:18:50+00:00",
-  "server": "LiteSpeed"
+  "fetched_at": "2027-01-01T23:20:51+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_gorj_crasna": {
   "etag": "\"bc10e469d6591df3b2a28d1c9f3dc90f\"",
@@ -2789,115 +2789,115 @@
  "pl_iasi_braesti": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:19:00+00:00",
-  "server": null
+  "fetched_at": "2027-01-01T23:21:04+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_iasi_butea": {
-  "etag": "\"ceaeecf15222e5ed31c3dc5da990622c\"",
-  "last_modified": "Wed, 30 Dec 2026 13:52:20 GMT",
-  "fetched_at": "2027-01-01T22:19:01+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:04+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_harghita_ciumani": {
-  "etag": "\"5b40cfc89db5fa56a07ad37868668b71\"",
-  "last_modified": "Wed, 30 Dec 2026 10:39:30 GMT",
-  "fetched_at": "2027-01-01T22:19:02+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:03+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_hunedoara_cerbal": {
-  "etag": "\"5417f98ad80e7f14203118ad6d6418e9\"",
-  "last_modified": "Tue, 29 Dec 2026 15:00:51 GMT",
-  "fetched_at": "2027-01-01T22:19:02+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:03+00:00",
   "server": "Apache"
  },
  "pl_iasi_bivolari": {
-  "etag": "\"2541122446eb484b0fa578169e81567f\"",
-  "last_modified": "Mon, 28 Dec 2026 13:01:53 GMT",
-  "fetched_at": "2027-01-01T22:19:05+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:05+00:00",
+  "server": "nginx"
  },
  "pl_iasi_todiresti": {
-  "etag": "\"62a2c61a734abeb706474ffde8b7d129\"",
-  "last_modified": "Tue, 29 Dec 2026 12:24:37 GMT",
-  "fetched_at": "2027-01-01T22:19:08+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:07+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_mures_balauseri": {
-  "etag": "\"12679d46d8470ad24dfd2ad40e27e113\"",
-  "last_modified": "Fri, 18 Dec 2026 12:29:48 GMT",
-  "fetched_at": "2027-01-01T22:19:12+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:16+00:00",
   "server": "nginx"
  },
  "pl_mures_vargata": {
-  "etag": "\"5847c6f0e616b2fa2b719f2faaac6de8\"",
-  "last_modified": "Fri, 18 Dec 2026 12:32:50 GMT",
-  "fetched_at": "2027-01-01T22:19:14+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:25+00:00",
   "server": "nginx"
  },
  "pl_maramures_rona_de_sus": {
-  "etag": "\"2a26cfd380bc6d06b8b80bab8683a13d\"",
-  "last_modified": "Tue, 22 Dec 2026 09:30:58 GMT",
-  "fetched_at": "2027-01-01T22:19:11+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:15+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_neamt_bahna": {
-  "etag": "\"0e9f478e2a3b97a7e146dab6c898c17d\"",
-  "last_modified": "Fri, 01 Jan 2027 16:43:24 GMT",
-  "fetched_at": "2027-01-01T22:19:15+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:25+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_prahova_batrani": {
-  "etag": "\"cd3d6ec8f7705c67704fac51ac1babe7\"",
-  "last_modified": "Tue, 27 Oct 2026 11:29:13 GMT",
-  "fetched_at": "2027-01-01T22:19:18+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:37+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_prahova_baba_ana": {
-  "etag": "\"451072b06fe4c7874def43d846cfba77\"",
-  "last_modified": "Wed, 30 Dec 2026 07:34:34 GMT",
-  "fetched_at": "2027-01-01T22:19:19+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:35+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_salaj_benesat": {
-  "etag": "\"6226c29e0a8d9a85f024e0fb9124daef\"",
-  "last_modified": "Tue, 29 Dec 2026 09:44:40 GMT",
-  "fetched_at": "2027-01-01T22:19:20+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:39+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_satu_mare_viile_satu_mare": {
-  "etag": "\"d7994cbf8d5cea2e5129f131373daf5e\"",
-  "last_modified": "Wed, 30 Dec 2026 11:05:04 GMT",
-  "fetched_at": "2027-01-01T22:19:25+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:54+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_suceava_berchisesti": {
-  "etag": "\"c5a27d239c26cb9d1d03de0f6b1841c9\"",
-  "last_modified": "Tue, 29 Dec 2026 10:17:23 GMT",
-  "fetched_at": "2027-01-01T22:19:23+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:52+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_satu_mare_tarsolt": {
-  "etag": "\"56724cc0648692c6591a1198d04f9f30\"",
-  "last_modified": "Mon, 10 Aug 2026 18:56:46 GMT",
-  "fetched_at": "2027-01-01T22:19:23+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:52+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_sibiu_tilisca": {
-  "etag": "W/\"b82729fb5c24e66b4b52c0b5040bd9a4-br\"",
-  "last_modified": "Mon, 31 Aug 2026 06:27:03 GMT",
-  "fetched_at": "2027-01-01T22:19:27+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:54+00:00",
   "server": "cloudflare"
  },
  "pl_sibiu_chirpar": {
-  "etag": "W/\"b1dd4f1c1a005154a1f9ebc0c792bd9f-br\"",
-  "last_modified": "Thu, 05 Nov 2026 08:55:39 GMT",
-  "fetched_at": "2027-01-01T22:19:25+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:52+00:00",
   "server": "cloudflare"
  },
  "pl_sibiu_sadu": {
-  "etag": "\"4caa88821b5d9b2ed0e69d9308992552\"",
-  "last_modified": "Tue, 29 Dec 2026 13:35:09 GMT",
-  "fetched_at": "2027-01-01T22:19:26+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:21:52+00:00",
   "server": "Apache"
  },
  "pl_timis_giera": {
@@ -2907,40 +2907,40 @@
   "server": "nginx/1.18.0 (Ubuntu)"
  },
  "pl_timis_gavojdia": {
-  "etag": "\"9eaaa39c12618895523e47f23c88fc04\"",
-  "last_modified": "Mon, 28 Dec 2026 19:34:07 GMT",
-  "fetched_at": "2027-01-01T22:19:39+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:05+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_tulcea_valea_teilor": {
-  "etag": "\"26e7f054e415fb88019ab702b2aff060\"",
-  "last_modified": "Mon, 28 Dec 2026 12:34:23 GMT",
-  "fetched_at": "2027-01-01T22:19:40+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:06+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_tulcea_stejaru": {
-  "etag": "\"695a1136ea7c9550d0c36e937e44f723\"",
-  "last_modified": "Mon, 28 Dec 2026 09:33:22 GMT",
-  "fetched_at": "2027-01-01T22:19:41+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:06+00:00",
   "server": "nginx"
  },
  "pl_valcea_ionesti": {
-  "etag": "\"83ebccb9c3f7cc15346e7f9192b1ea1b\"",
-  "last_modified": "Fri, 18 Dec 2026 12:39:33 GMT",
-  "fetched_at": "2027-01-01T22:19:45+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:07+00:00",
   "server": "Apache"
  },
  "pl_vaslui_bacesti": {
-  "etag": "\"b30db2ba70195cb14cbfb03963cc68e4\"",
-  "last_modified": "Thu, 24 Dec 2026 07:18:30 GMT",
-  "fetched_at": "2027-01-01T22:19:50+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:16+00:00",
   "server": "Apache"
  },
  "pl_dambovita_baleni": {
-  "etag": "\"eb2dc24867b064de31e9d836eba4b7ea\"",
-  "last_modified": "Thu, 17 Dec 2026 13:03:03 GMT",
-  "fetched_at": "2027-01-01T22:18:44+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:20:48+00:00",
+  "server": "nginx/1.31.9"
  },
  "pl_ilfov_peris": {
   "etag": null,
@@ -2973,9 +2973,9 @@
   "server": "cloudflare"
  },
  "rasunetul": {
-  "etag": "W/\"1798841764-0-gzip\"",
-  "last_modified": "Fri, 01 Jan 2027 22:16:04 GMT",
-  "fetched_at": "2027-01-01T22:20:08+00:00",
+  "etag": "W/\"1798845364-0-gzip\"",
+  "last_modified": "Fri, 01 Jan 2027 23:16:04 GMT",
+  "fetched_at": "2027-01-01T23:22:37+00:00",
   "server": "cloudflare"
  },
  "bistriteanul": {
@@ -2997,58 +2997,58 @@
   "server": "nginx"
  },
  "argesulonline": {
-  "etag": "\"8b4c22ca9a7a5c43c34b9766ae6fb70a\"",
-  "last_modified": "Wed, 30 Dec 2026 17:05:20 GMT",
-  "fetched_at": "2027-01-01T22:20:07+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:34+00:00",
+  "server": "nginx/1.31.9"
  },
  "haromszek": {
   "etag": null,
-  "last_modified": "Fri, 1 Jan 2027 21:12:35 GMT",
-  "fetched_at": "2027-01-01T22:20:07+00:00",
+  "last_modified": "Fri, 1 Jan 2027 22:28:12 GMT",
+  "fetched_at": "2027-01-01T23:22:34+00:00",
   "server": "ESF"
  },
  "desteptarea": {
-  "etag": "\"a3e34aa67d552267f86d719c6ecbd32d\"",
-  "last_modified": "Fri, 01 Jan 2027 16:00:13 GMT",
-  "fetched_at": "2027-01-01T22:20:07+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:34+00:00",
+  "server": "nginx/1.31.9"
  },
  "stiridebuzau": {
-  "etag": "\"a8dac16b546d4a2150da91463a865ba8\"",
-  "last_modified": "Fri, 01 Jan 2027 09:47:58 GMT",
-  "fetched_at": "2027-01-01T22:20:09+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:36+00:00",
+  "server": "nginx/1.31.9"
  },
  "pandurul": {
   "etag": null,
   "last_modified": null,
-  "fetched_at": "2027-01-01T22:20:12+00:00",
+  "fetched_at": "2027-01-01T23:22:41+00:00",
   "server": "cloudflare"
  },
  "szekelyhon": {
-  "etag": "\"2df2-6640966bc145b\"",
-  "last_modified": "Fri, 01 Jan 2027 22:10:01 GMT",
-  "fetched_at": "2027-01-01T22:20:10+00:00",
+  "etag": "\"2df2-6640a3d6407b8\"",
+  "last_modified": "Fri, 01 Jan 2027 23:10:02 GMT",
+  "fetched_at": "2027-01-01T23:22:37+00:00",
   "server": null
  },
  "monitoruldegalati": {
-  "etag": "\"cae518226cc7c6ba5bdf229c742fa989\"",
-  "last_modified": "Fri, 01 Jan 2027 16:04:39 GMT",
-  "fetched_at": "2027-01-01T22:20:15+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:42+00:00",
+  "server": "nginx/1.31.9"
  },
  "focuspress": {
-  "etag": "\"d000671f548788b7b8e523b21ea06251\"",
-  "last_modified": "Fri, 01 Jan 2027 21:57:45 GMT",
-  "fetched_at": "2027-01-01T22:20:13+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:40+00:00",
+  "server": "nginx/1.31.9"
  },
  "resita": {
-  "etag": "\"1bae6128adefdb80aff83b3cadb98fdd\"",
-  "last_modified": "Thu, 31 Dec 2026 05:22:44 GMT",
-  "fetched_at": "2027-01-01T22:20:12+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:38+00:00",
+  "server": "nginx/1.31.9"
  },
  "gorjeanul": {
   "etag": "\"f972da96913c971c883a5a988629a076\"",
@@ -3069,9 +3069,9 @@
   "server": "cloudflare"
  },
  "servuspress": {
-  "etag": "\"f37c2b38b94bda4e2d078dd1932fc53f\"",
-  "last_modified": "Fri, 01 Jan 2027 12:00:53 GMT",
-  "fetched_at": "2027-01-01T22:20:15+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:43+00:00",
   "server": "cloudflare"
  },
  "deltanews": {
@@ -3081,16 +3081,16 @@
   "server": "cloudflare"
  },
  "presasm": {
-  "etag": "\"b5bed2637b171fe7a3ef5bf313431706\"",
-  "last_modified": "Fri, 01 Jan 2027 18:20:00 GMT",
-  "fetched_at": "2027-01-01T22:20:16+00:00",
-  "server": null
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:43+00:00",
+  "server": "nginx/1.31.9"
  },
  "olt": {
-  "etag": "\"edf455257044119fc0261b6920882d70\"",
-  "last_modified": "Thu, 31 Dec 2026 18:30:27 GMT",
-  "fetched_at": "2027-01-01T22:20:16+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:44+00:00",
+  "server": "nginx/1.31.9"
  },
  "monitoruldevrancea": {
   "etag": "W/\"10c270bfa72b704df9b6d86d7c237086-gzip\"",
@@ -3099,9 +3099,9 @@
   "server": "cloudflare"
  },
  "monitorulneamt": {
-  "etag": "W/\"cbfe50e373de5b5d9fe8d970cf5e80d6\"",
-  "last_modified": "Fri, 01 Jan 2027 15:18:49 GMT",
-  "fetched_at": "2027-01-01T22:20:17+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:45+00:00",
   "server": "cloudflare"
  },
  "estnews": {
@@ -3117,9 +3117,9 @@
   "server": "cloudflare"
  },
  "observatorulph": {
-  "etag": "W/\"ab1b61ed22a20491270a661751240851\"",
-  "last_modified": "Fri, 01 Jan 2027 17:57:44 GMT",
-  "fetched_at": "2027-01-01T22:20:20+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:22:47+00:00",
   "server": "cloudflare"
  },
  "curierul": {
@@ -3135,21 +3135,21 @@
   "server": "Apache"
  },
  "pl_mures_ibanesti": {
-  "etag": "\"7d75a61255e2ce1fc034daddf221c480\"",
-  "last_modified": "Tue, 29 Dec 2026 12:26:41 GMT",
-  "fetched_at": "2027-01-01T22:17:21+00:00",
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:04+00:00",
   "server": "nginx"
  },
  "pl_neamt_grumazesti": {
-  "etag": "\"e62b33943d01565290dec22ad4f579d2\"",
-  "last_modified": "Tue, 29 Dec 2026 21:09:17 GMT",
-  "fetched_at": "2027-01-01T22:17:22+00:00",
-  "server": "LiteSpeed"
+  "etag": null,
+  "last_modified": null,
+  "fetched_at": "2027-01-01T23:19:07+00:00",
+  "server": "nginx/1.31.9"
  },
  "stiripesurse": {
   "etag": null,
-  "last_modified": "Fri, 01 Jan 2027 14:49:14 GMT",
-  "fetched_at": "2027-01-01T14:49:14+00:00",
+  "last_modified": "Fri, 01 Jan 2027 23:22:56 GMT",
+  "fetched_at": "2027-01-01T23:23:21+00:00",
   "server": "cloudflare"
  }
 }
