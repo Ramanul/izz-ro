@@ -14,6 +14,7 @@ identitatea articolului cu formatarea pentru afisare. Ar trage randarea dupa el 
 """
 import re
 from collections import Counter
+from datetime import datetime, timezone
 
 from slugify import slugify
 
@@ -49,8 +50,28 @@ def publicitar_la_sursa(a: dict) -> bool:
                for s in (a.get("sources") or []))
 
 
+# Titluri asemanatoare inseamna acelasi eveniment doar aproape in timp. Fara limita, pe fereastra de
+# 90 de zile, masurat la 1.01.2027: 10.813 din 51.111 articole ascunse, din care 6.649 la peste 3
+# zile de cel care le ascundea (stiri diferite), iar paginile lor publicate deveneau 404.
+DEDUP_FEREASTRA_ORE = 72
+
+
+def _moment(a: dict) -> float | None:
+    try:
+        t = datetime.fromisoformat(a.get("published") or "")
+    except (ValueError, TypeError):
+        return None
+    return (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).timestamp()
+
+
+def _departe(t1: float | None, t2: float | None) -> bool:
+    """Data lipsa nu dovedeste distanta: ramane comportamentul vechi (pot fi dubluri)."""
+    return t1 is not None and t2 is not None and abs(t1 - t2) > DEDUP_FEREASTRA_ORE * 3600
+
+
 def _dedup(articles: list) -> list:
-    """Elimina articolele despre acelasi eveniment (titluri foarte asemanatoare).
+    """Elimina articolele despre acelasi eveniment (titluri foarte asemanatoare, publicate la cel
+    mult `DEDUP_FEREASTRA_ORE` unul de altul).
 
     Pastreaza varianta cea mai bogata: C inaintea B, mai multe surse, mai recent.
     Exceptie: anunturile oficiale (`e_anunt_oficial`) nu se unesc pe titlu — vezi acolo.
@@ -59,6 +80,7 @@ def _dedup(articles: list) -> list:
     ordered.sort(key=lambda a: (0 if a.get("model") == "C" else 1, -len(a.get("sources") or [])))
     kept: list[dict] = []
     kept_len: list[int] = []
+    kept_at: list[float | None] = []
     by_tok: dict[str, list[int]] = {}
     for a in ordered:
         tok = title_tokens(a.get("title") or a.get("original_title") or "")
@@ -66,12 +88,15 @@ def _dedup(articles: list) -> list:
         # eveniment. Nu se compara cu nimic si nu intra in index, deci raman amandoua.
         pe_titlu = bool(tok) and not e_anunt_oficial(a)
         is_dup = False
+        at = _moment(a)
         if pe_titlu:
             counts: Counter = Counter()
             for t in tok:
                 counts.update(by_tok.get(t, ()))
             nt = len(tok)
             for idx, inter in counts.items():
+                if _departe(at, kept_at[idx]):
+                    continue
                 if inter >= 4 or inter / (nt + kept_len[idx] - inter) >= 0.55:
                     is_dup = True
                     break
@@ -79,6 +104,7 @@ def _dedup(articles: list) -> list:
             new_idx = len(kept)
             kept.append(a)
             kept_len.append(len(tok))
+            kept_at.append(at)
             if pe_titlu:
                 for t in tok:
                     by_tok.setdefault(t, []).append(new_idx)

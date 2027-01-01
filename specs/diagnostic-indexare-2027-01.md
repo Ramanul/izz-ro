@@ -22,8 +22,9 @@
 - Cloudflare (audit log 8–16 dec., doar citire): nicio modificare de reguli WAF/bot. Ultima regulă
   proprie modificată: 8 nov. (blocare crawlere de antrenare și boți neverificați).
 
-## Propunere (decizie proprietar: schimbă numărul de pagini publicate)
-Limită de timp la `_dedup` (de ex. 72h). Ar readuce până la ~6.600 de pagini care există deja în stare.
+## Aplicat (aprobat de proprietar, 1 ianuarie)
+`_dedup` consideră dublură doar titluri publicate la cel mult 72h. Măsurat local: 44.846 pagini publicabile
+față de 39.931. Rămâne: în 72h o pagină publicată poate fi încă ascunsă, fără redirect sau canonical.
 
 ## De comparat în Search Console după update-ul Google din ianuarie
 Aceleași ferestre de 28 de zile, înainte (bază: 409 clicuri, 11.532 afișări) și după:
