@@ -96,7 +96,10 @@ def main() -> int:
 
     with open(ARTICLES, "w", encoding="utf-8") as f:
         # Acelasi format ca `state.save`, altfel tot fisierul apare ca diff.
-        f.write(state.serializeaza(arts))
+        if isinstance(arts, dict):
+            json.dump(arts, f, ensure_ascii=False, separators=(",", ":"))
+        else:
+            f.write(state.serializeaza(arts))
     vechi = set()
     if os.path.exists(REDIRECTS):
         with open(REDIRECTS, encoding="utf-8") as f:
