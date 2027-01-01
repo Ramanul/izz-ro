@@ -144,7 +144,9 @@ def attach_recent(groups: list, candidates: list) -> list:
 # statea pe site ca 4 articole B separate. Regruparea compara articolele DEJA publicate intre
 # ele, pe titlul AI, cu praguri mai stricte decat `_strict_match` (citite pe perechi reale:
 # la jac 0,40-0,44 lipituri gresite frecvente; la >=0,6 niciuna la citire). Revizuit cu Argon.
-REGRUPARE_MAX_PE_RULARE = 3
+# 3 lasa in urma, masurat pe 10 ferestre de 24h pana la 1.01.2027, in medie ~8 grupuri/zi
+# (1-14) care ies din fereastra si raman articole B separate; 9 = cel mult 3 apeluri AI din 40.
+REGRUPARE_MAX_PE_RULARE = 9
 REGRUPARE_ESECURI_MAX = 2   # un articol prezent in 2 grupuri esuate nu mai intra in regrupare
 _NUMAR = re.compile(r"\d+(?:[.,]\d+)?")
 # „Guvernul a aprobat X" vs „Guvernul nu a aprobat X": Jaccard mare, aceleasi entitati, sens opus.

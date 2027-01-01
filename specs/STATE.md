@@ -13,7 +13,7 @@
 > Where the rest lives: `specs/regim-reguli.md` — unified audit closure ·
 > `specs/registru.tsv` — decisions · `CLAUDE.md` — canonical contract.
 
-**Updated:** 2026-12-23 (verificări repornite, oglindă ușoară, căutare pe felii).
+**Updated:** 2027-01-01 (grupare sinteze, diagnoza indexare).
 
 ## Open
 - **PR deschis:** #635 (retenție, neactivat: cere aprobarea explicită a proprietarului).
@@ -23,7 +23,8 @@
 - **Fallback 404→oglindă LIVE (#566 merged, 8 nov):** ratarea invocă Workerul; expirate 200 din oglindă.
 - **Ținut deoparte (7 nov):** 3 commit-uri de artă (78f36f734, 4e59cc2c4, 2ec6ce903) nu sunt pe main; copie în backup-5-commits. Lotul local de 989 fișiere stagiate rămâne neatins.
 - **Garda contradicțiilor penalty (eroare Mbappé, CM 2026):** sinteză spunea „transformat penalty-ul”, sursele spuneau „ratat/apărat de Bono”. Fix în `generator/verifica_sinteza.py` (`contradicție_cheie_penalty`, advisory) + teste regresie + `specs/studiu-caz-penalty-mbappe.md`; PR deschisa din `arena/e234d218-izz-ro`.
-- **Rebranding „Hârtie curată" — #542 merged 7 nov, LIVE:** fazele 0–7 (Newsreader/Inter, masthead, card 7→4, articol, coperți, o foaie de stil, harta pe alamă, utilitare fără emoji, portrete re-encodate). Prima pagină 593→139 KB brut / 109→36,7 KB gzip; articol max 553→193 KB (`analiza/rebranding/PROPUNERE.md` §8, `specs/masuratori-frontend.md`).
+- **Rebranding „Hârtie curată” — #542 LIVE** (merged) (`analiza/rebranding/PROPUNERE.md`, `specs/masuratori-frontend.md`).
+- **Indexare, decizie proprietar:** `_dedup` fără limită de timp ascunde 10.813 din 51.111 articole (`specs/diagnostic-indexare-2027-01.md`, cu ce se compară în Search Console). De verificat pe live: 404 la articolele absorbite în sinteze.
 - **Transformarea «prin prisma cărților» (`specs/plan-paradigma-izz.md`):** E0–E4 pe main (#511 merged · #512 merged · #521 merged); D6 fără profilare (#515 merged); `href` extern prin `guard.url_ostil` (#516 merged). `SILENCE_REJECTION_THRESHOLD` rămâne 0,34 (leagă 1 din 74). Prima pagină are capăt și numeralele iau „de” (#592 merged 12 nov, live). Curățenia urmelor vechi din browsere: după 2027-01-31 [IZZ-0437].
 - **PWA + alerte push [IZZ-0430/0431] — PE MAIN (#434 merged):** fără namespace KV + 4 secrete (`infra/PUSH-SETUP.md`), rutele dau 503.
 - **Media pe carduri [IZZ-0403/0404 → IZZ-0416]:** portrete PD/CC0, siluete de județ, `covers.py`; marcaj AI Act la prima expunere [IZZ-0420/0423]. Pozele noi apar pe măsură ce `fetch_leadphotos`/`fetch_eventphotos` rulează în build.
