@@ -209,4 +209,3 @@ def test_balan_vama_ambigue_no_false_locality_match():
 
     t_comuna = "Festival in comuna Vama din judetul Suceava"
     assert geo.loc_din_titlu(t_comuna, "SUCEAVA") == "Vama"
-

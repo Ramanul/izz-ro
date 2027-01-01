@@ -184,4 +184,3 @@ def test_citirile_raman_permise_dupa_intarire():
     ]
     for comanda in permise:
         assert garda._bash_scrie_control_plane(comanda) is None, comanda
-
