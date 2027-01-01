@@ -36,13 +36,13 @@ def test_salvarea_nu_lasa_fisier_temporar(stare):
 
 
 def test_scrierea_esuata_NU_distruge_starea_veche(stare, monkeypatch):
-    """Miezul atomicitatii: daca serializarea crapa, pe disc ramane versiunea INTREAGA veche."""
+    """Miezul atomicitatii: daca scrierea crapa, pe disc ramane versiunea INTREAGA veche."""
     state.save(_articole(200))
     vechi = stare.read_text(encoding="utf-8")
 
     def _crapa(*a, **k):
         raise OSError("disc plin")
-    monkeypatch.setattr(state.json, "dump", _crapa)
+    monkeypatch.setattr(state.os, "fsync", _crapa)  # dupa scrierea in .tmp, inainte de replace
     with pytest.raises(OSError):
         state.save(_articole(200, prefix="b"))
     assert stare.read_text(encoding="utf-8") == vechi, "starea veche a fost stricata"
