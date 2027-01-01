@@ -165,13 +165,28 @@ def test_reamintirea_pleaca_cel_mult_o_data_la_12_ore(monkeypatch, ore, comentea
 
     def gh(*a):
         apeluri.append(a)
-        return f"638\t{(acum - timedelta(hours=ore)).isoformat()}\n" if a[1] == "list" else ""
+        if a[1] == "list":
+            return f"638\t{(acum - timedelta(days=60)).isoformat()}\n"
+        return f"{(acum - timedelta(hours=ore)).isoformat()}\n" if a[0] == "api" else ""
 
     monkeypatch.setattr(dt, "_gh", gh)
     assert REAMINTESTE("Ramanul/izz-ro", acum, "text") is comenteaza
-    assert [a[1] for a in apeluri] == (["list", "comment"] if comenteaza else ["list"])
+    assert "--paginate" in apeluri[1]
+    assert [a[1] for a in apeluri] == ["list", "--paginate"] + (["comment"] if comenteaza else [])
 
 
 def test_fara_alerta_deschisa_nu_se_comenteaza(monkeypatch):
     monkeypatch.setattr(dt, "_gh", lambda *a: "")
     assert REAMINTESTE("Ramanul/izz-ro", datetime.now(timezone.utc), "text") is False
+
+
+def test_si_detectorul_care_nu_poate_verifica_reaminteste(monkeypatch, tmp_path):
+    def crapa(repo, acum):
+        raise RuntimeError("gh a picat")
+
+    trimise = []
+    monkeypatch.setattr(dt, "constata", crapa)
+    monkeypatch.setattr(dt, "reaminteste", lambda repo, acum, text: trimise.append(text) or True)
+    monkeypatch.chdir(tmp_path)
+    assert dt.main() == 2
+    assert len(trimise) == 1 and "gh a picat" in trimise[0]

@@ -130,15 +130,28 @@ def reaminteste(repo: str, acum: datetime, text: str) -> bool:
     Workflow-ul doar editează corpul issue-ului, iar o editare nu notifică pe nimeni.
     """
     iesire = _gh("issue", "list", "--repo", repo, "--state", "open", "--search",
-                 f"{TITLU_ALERTA} in:title", "--json", "number,createdAt,comments", "--jq",
-                 '.[0] | select(. != null) | [.number, ([.createdAt] + [.comments[].createdAt] | max)] | @tsv')
+                 f"{TITLU_ALERTA} in:title", "--json", "number,createdAt", "--jq",
+                 '.[0] | select(. != null) | [.number, .createdAt] | @tsv')
     if not iesire.strip():
         return False  # prima alertă: o deschide workflow-ul, cu mențiunea în corp
-    numar, ultimul = iesire.split()
+    numar, deschisa = iesire.split()
+    # `gh issue list --json comments` da doar prima pagina (100): dupa ~50 de zile de alerta
+    # deschisa, „ultimul comentariu" ar fi ramas inghetat si am fi comentat la fiecare rulare.
+    comentarii = _gh("api", "--paginate", f"repos/{repo}/issues/{numar}/comments",
+                     "--jq", ".[].created_at").split()
+    ultimul = max([deschisa, *comentarii])
     if _varsta_ore(ultimul, acum) < REAMINTIRE_ORE:
         return False
     _gh("issue", "comment", numar, "--repo", repo, "--body", text)
     return True
+
+
+def _incearca_reamintirea(repo: str, acum: datetime, text: str) -> None:
+    """Reamintirea nu are voie sa schimbe codul de iesire al detectorului."""
+    try:
+        reaminteste(repo, acum, text)
+    except (RuntimeError, ValueError) as exc:
+        print(f"reamintirea nu a plecat: {exc}")
 
 
 def constata(repo: str, acum: datetime) -> list[str]:
@@ -179,6 +192,7 @@ def main() -> int:
             + _antet(repo) + mesaj + "\n",
             encoding="utf-8",
         )
+        _incearca_reamintirea(repo, acum, _antet(repo) + mesaj)
         return 2
     if not probleme:
         print("OK: mecanismele programate au rulat în plafon.")
@@ -189,10 +203,7 @@ def main() -> int:
     alerta = ("## Tăcere pipeline — " + acum.isoformat(timespec="seconds") + "\n\n"
               + _antet(repo) + "\n".join(f"- {p}" for p in probleme) + "\n")
     Path("alerta.md").write_text(alerta, encoding="utf-8")
-    try:
-        reaminteste(repo, acum, alerta)
-    except (RuntimeError, ValueError) as exc:
-        print(f"reamintirea nu a plecat: {exc}")
+    _incearca_reamintirea(repo, acum, alerta)
     return 1
 
 
