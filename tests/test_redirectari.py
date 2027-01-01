@@ -32,3 +32,11 @@ def test_nu_suprascrie_o_pagina_publicata_si_nu_trimite_in_gol():
     rep = _a("a", "/a", redirect_de_la=["local/b"])
     alt = _a("b", "/b")
     assert redirectari.planifica([rep, alt], [(_a("c", "/c"), {"url": "/disparut"})]) == {}
+
+
+def test_scrie_nu_calca_peste_un_fisier_si_ignora_caile_straine(tmp_path):
+    (tmp_path / "local" / "a").mkdir(parents=True)
+    (tmp_path / "local" / "a" / "index.html").write_text("pagina buna", encoding="utf-8")
+    plan = {"local/a": ("https://izz.ro/local/b/", ""), "../afara": ("https://izz.ro/local/b/", "")}
+    assert redirectari.scrie(str(tmp_path), plan) == 0
+    assert (tmp_path / "local" / "a" / "index.html").read_text(encoding="utf-8") == "pagina buna"

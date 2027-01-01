@@ -9,8 +9,11 @@ from __future__ import annotations
 
 import html
 import os
+import re
 
 from . import config
+
+_CALE = re.compile(r"[\w-]+/[\w-]+")
 
 
 def cale(a: dict) -> str:
@@ -70,9 +73,14 @@ def planifica(publicate: list, ascunse: list) -> dict:
 
 
 def scrie(out_dir: str, plan: dict) -> int:
+    scrise = 0
     for veche, (destinatie, publicat) in plan.items():
         tinta = os.path.join(out_dir, *veche.split("/"), "index.html")
+        # doar `categorie/slug`, si niciodata peste un fisier deja randat
+        if not _CALE.fullmatch(veche) or os.path.exists(tinta):
+            continue
         os.makedirs(os.path.dirname(tinta), exist_ok=True)
         with open(tinta, "w", encoding="utf-8") as f:
             f.write(pagina(destinatie, publicat))
-    return len(plan)
+        scrise += 1
+    return scrise
