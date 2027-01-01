@@ -69,11 +69,12 @@ def _departe(t1: float | None, t2: float | None) -> bool:
     return t1 is not None and t2 is not None and abs(t1 - t2) > DEDUP_FEREASTRA_ORE * 3600
 
 
-def _dedup(articles: list) -> list:
+def _dedup(articles: list, ascunse: list | None = None) -> list:
     """Elimina articolele despre acelasi eveniment (titluri foarte asemanatoare, publicate la cel
     mult `DEDUP_FEREASTRA_ORE` unul de altul).
 
     Pastreaza varianta cea mai bogata: C inaintea B, mai multe surse, mai recent.
+    `ascunse`, daca e dat, primeste perechile (articol scos, cel care l-a inlocuit).
     Exceptie: anunturile oficiale (`e_anunt_oficial`) nu se unesc pe titlu — vezi acolo.
     """
     ordered = sorted(articles, key=lambda a: a.get("published") or "", reverse=True)
@@ -99,6 +100,8 @@ def _dedup(articles: list) -> list:
                     continue
                 if inter >= 4 or inter / (nt + kept_len[idx] - inter) >= 0.55:
                     is_dup = True
+                    if ascunse is not None:
+                        ascunse.append((a, kept[idx]))
                     break
         if not is_dup:
             new_idx = len(kept)

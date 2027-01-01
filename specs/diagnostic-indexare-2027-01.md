@@ -24,7 +24,8 @@
 
 ## Aplicat (aprobat de proprietar, 1 ianuarie)
 `_dedup` consideră dublură doar titluri publicate la cel mult 72h. Măsurat local: 44.846 pagini publicabile
-față de 39.931. Rămâne: în 72h o pagină publicată poate fi încă ascunsă, fără redirect sau canonical.
+față de 39.931. Adresa ascunsă în 72h, ca și cea a unui articol absorbit într-o sinteză (de acum înainte), primește
+o pagină de mutare (`generator/redirectari.py`). Absorbirile anterioare nu au fost consemnate.
 
 ## De comparat în Search Console după update-ul Google din ianuarie
 Aceleași ferestre de 28 de zile, înainte (bază: 409 clicuri, 11.532 afișări) și după:

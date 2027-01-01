@@ -24,7 +24,7 @@
 - **Ținut deoparte (7 nov):** 3 commit-uri de artă (78f36f734, 4e59cc2c4, 2ec6ce903) nu sunt pe main; copie în backup-5-commits. Lotul local de 989 fișiere stagiate rămâne neatins.
 - **Garda contradicțiilor penalty:** `generator/verifica_sinteza.py` (advisory), `specs/studiu-caz-penalty-mbappe.md`; PR din `arena/e234d218-izz-ro`.
 - **Rebranding „Hârtie curată” — #542 LIVE** (merged) (`analiza/rebranding/PROPUNERE.md`, `specs/masuratori-frontend.md`).
-- **Indexare (`specs/diagnostic-indexare-2027-01.md`):** `_dedup` limitat la 72h (aprobat 1 ian). Rămase: export Search Console (Pagini) în `data/pagini_pastrate.txt`; 404 la absorbite și la dubluri sub 72h (canonical/redirect).
+- **Indexare (`specs/diagnostic-indexare-2027-01.md`):** `_dedup` limitat la 72h (aprobat 1 ian). `data/pagini_pastrate.txt`: 300 pagini cu clicuri (2 ian, manual). Rămas: probă live după build; Absorbitele și dublurile au pagini de mutare (`generator/redirectari.py`).
 - **Transformarea «prin prisma cărților» (`specs/plan-paradigma-izz.md`):** E0–E4 pe main (#511 merged · #512 merged · #521 merged); D6 fără profilare (#515 merged); `href` extern prin `guard.url_ostil` (#516 merged). `SILENCE_REJECTION_THRESHOLD` rămâne 0,34 (leagă 1 din 74). Prima pagină are capăt și numeralele iau „de” (#592 merged 12 nov, live). Curățenia urmelor vechi din browsere: după 2027-01-31 [IZZ-0437].
 - **PWA + alerte push [IZZ-0430/0431] — PE MAIN (#434 merged):** fără namespace KV + 4 secrete (`infra/PUSH-SETUP.md`), rutele dau 503.
 - **Media pe carduri [IZZ-0403/0404 → IZZ-0416]:** portrete PD/CC0, siluete de județ, `covers.py`; marcaj AI Act la prima expunere [IZZ-0420/0423]. Pozele noi apar pe măsură ce `fetch_leadphotos`/`fetch_eventphotos` rulează în build.
