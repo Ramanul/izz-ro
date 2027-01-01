@@ -309,3 +309,13 @@ def test_titlu_de_exact_limita_nu_e_trunchiat():
         assert len(text) == limita
         assert _titlu_scurt(text, limita) == text, f"taiat la exact {limita} caractere"
         assert _titlu_scurt(text, limita - 1).endswith("…"), "cu un caracter peste, TREBUIE taiat"
+
+
+def test_titluri_la_fel_la_saptamani_distanta_raman_doua_stiri():
+    """„Evenimentele zilei de 14 noiembrie" nu ascunde pagina celor din 25 decembrie."""
+    titlu = "Evenimentele istorice marcante ale zilei din judetul Salaj"
+    a = {"title": titlu, "model": "B", "published": "2026-11-14T08:00:00+00:00", "url": "/a"}
+    b = {"title": titlu, "model": "B", "published": "2026-12-25T08:00:00+00:00", "url": "/b"}
+    aproape = dict(b, url="/c", published="2026-12-26T08:00:00+00:00")
+    assert len(render._dedup([a, b])) == 2
+    assert len(render._dedup([b, aproape])) == 1
