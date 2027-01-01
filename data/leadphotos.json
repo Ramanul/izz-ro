@@ -83372,12 +83372,6 @@
   "motiv_loc": "loc_neeligibil",
   "motiv_ent": "ent_licenta_sau_format"
  },
- "d59381f8db9a3b20": {
-  "miss": true,
-  "v": 3,
-  "motiv_loc": "loc_neeligibil",
-  "motiv_ent": "ent_nenotabila"
- },
  "35344eb511678d29": {
   "miss": true,
   "v": 3,
@@ -83519,5 +83513,143 @@
   "name": "Eforie",
   "kind": "locality",
   "qid": "Q586387"
+ },
+ "cf21c252d28c0507": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_p18"
+ },
+ "900e9a860903069c": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "072efb0d5c2bca09": {
+  "cover": "leads/edi-iordanescu.c.jpg",
+  "art": "leads/edi-iordanescu.jpg",
+  "webp": "leads/edi-iordanescu.webp",
+  "artist": "Biser Todorov",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Edward_yordanescu.jpg",
+  "name": "Edi Iordănescu",
+  "kind": "entity"
+ },
+ "6e5ce2c6bd36915e": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "8f5de9bf605fee25": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_nenotabila"
+ },
+ "8e0c4758dec25db5": {
+  "cover": "leads/simona-halep.c.jpg",
+  "art": "leads/simona-halep.jpg",
+  "webp": "leads/simona-halep.webp",
+  "artist": "si.robi",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Halep_RG18_(25)_(42929445712).jpg",
+  "name": "Simona Halep",
+  "kind": "entity"
+ },
+ "6edfbc9a1805a3d1": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "90d7dd88eb23e356": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "dad30cc75b8fee7d": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "a8ccf51493fff358": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_qid"
+ },
+ "a2c09b5c94ece791": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_licenta_sau_format"
+ },
+ "ea7b74abb6113b68": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f1d7aad7266e7c6c": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f0e01dfd50634c68": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_neeligibil",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "f60e20fc4b1d98bc": {
+  "cover": "leads/loc-Q837170.c.jpg",
+  "art": "leads/loc-Q837170.jpg",
+  "webp": "leads/loc-Q837170.webp",
+  "artist": "Cezar Suceveanu",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Primaria_din_Gura_Humorului3.jpg",
+  "name": "Gura Humorului",
+  "kind": "locality"
+ },
+ "d5ba1251c3148c52": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "b733d8e10adba5d1": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "7f2c0f843eb83aac": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "2788aab7458575e2": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "5e899d23e6827117": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_negasit_sau_fara_imagine",
+  "motiv_ent": "ent_fara_entitati"
+ },
+ "9a437e73386bf1fe": {
+  "miss": true,
+  "v": 3,
+  "motiv_loc": "loc_dimensiune_sau_format",
+  "motiv_ent": "ent_fara_entitati"
  }
 }
