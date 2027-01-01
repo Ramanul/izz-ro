@@ -18,6 +18,7 @@ import json
 import os
 import subprocess
 import sys
+from datetime import datetime, timezone
 
 import pytest
 
@@ -32,6 +33,25 @@ OUT = os.path.join(ROOT, "output")
 # monkeypatch.setenv("IZZ_FETCH_DEEP", "1"). Verificarea reală a etapei rămâne la
 # test_fetch_deep.py (care parchează granita `fetch._deschide`) și la `--dry-run`.
 os.environ.setdefault("IZZ_FETCH_DEEP", "0")
+
+
+# Numerele de ajutor expira la `valabilitate_zile` dupa `verificat_la`: pe site e voit, in
+# teste ar fi oprit publicarea in iunie 2027 fara nicio schimbare de cod. In teste sunt mereu
+# proaspat verificate; vechimea datelor reale o avertizeaza verifica-ajutor.yml inainte de expirare.
+@pytest.fixture(autouse=True)
+def _ajutor_proaspat(monkeypatch):
+    from generator import ajutor
+
+    incarca = ajutor._incarca
+    azi = datetime.now(timezone.utc).date().isoformat()
+
+    def proaspat():
+        cfg = dict(incarca())
+        cfg["intrari"] = [dict(e, verificat_la=azi) if e.get("verificat_la") else e
+                          for e in cfg.get("intrari") or []]
+        return cfg
+
+    monkeypatch.setattr(ajutor, "_incarca", proaspat)
 
 
 # --- garzile care citesc stare COMISA si MUTABILA -----------------------------------

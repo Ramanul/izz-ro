@@ -31,15 +31,27 @@ jobs:
         id: verifica
         run: |
           python3 - <<'PY'
+          import datetime
           import re
           import urllib.request
           import yaml
 
           cfg = yaml.safe_load(open("content/ajutor.yaml", encoding="utf-8"))
           esecuri = []
+          # Pe site intrarea dispare la `valabilitate_zile` dupa `verificat_la`. Rulam lunar, deci 45 de zile
+          # inainte inseamna un avertisment cu cel putin 14 zile inainte de disparitie.
+          limita = int((cfg.get("politica") or {}).get("valabilitate_zile", 190)) - 45
+          azi = datetime.date.today()
           for e in cfg.get("intrari") or []:
               if e.get("stare") != "activ":
                   continue
+              verificat = str(e.get("verificat_la") or "")[:10]
+              try:
+                  veche = (azi - datetime.date.fromisoformat(verificat)).days > limita
+              except ValueError:
+                  veche = True  # lipsa sau scrisa gresit: pe site nu apare, deci se anunta
+              if veche:
+                  esecuri.append(f"- `{e['id']}`: verificat_la {verificat or 'lipsa'} — reverifica si actualizeaza data, altfel dispare de pe site")
               url = e.get("url_oficial")
               if not url:
                   esecuri.append(f"- `{e['id']}`: stare activ fara url_oficial")
