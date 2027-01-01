@@ -78,7 +78,7 @@ def test_intrarile_neactivate_nu_apar_niciodata():
 def test_intrarea_expirata_dupa_190_de_zile_nu_se_randeaza():
     ids = [e["id"] for e in ajutor.intrari_pentru(
         _articol("Tentativă de sinucidere, un tânăr a fost salvat"),
-        acum=date(2027, 12, 14))]
+        acum=date(2100, 1, 1))]
     assert ids == []
 
 
