@@ -43,6 +43,8 @@ URL_SSH = f"git@github.com:{masurare.REPO}.git"
 ZILE_MINIME = 21
 MAX_FRACTIE = 0.30
 LOT_ADUCERE = 4000
+# Paginile cu clicuri (export din Search Console), una pe linie: nu se taie niciodata.
+LISTA_PASTRATE = os.path.join(RADACINA, "data", "pagini_pastrate.txt")
 
 _CATEGORIE = "|".join(config.CATEGORIES)
 _NUME_IMAGINE = r"(?:cover\.jpg|art\.jpg|art\.webp|art-card\.webp|photo\.jpg|photo\.webp)"
@@ -58,6 +60,7 @@ CARD = re.compile(r'<a class="card-media card-media--fullbleed"[^>]*><picture>.*
 COPERTA = re.compile(rf"https://izz\.ro/({_CATEGORIE})/{_SLUG}/cover\.jpg(?:\?v=[0-9a-f]+)?")
 DATA = re.compile(rb'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})'
                   rb'|article:published_time"\s+content="(\d{4}-\d{2}-\d{2})')
+SURSE = re.compile(rb'<div class="sources-box">.*?<ul>(.*?)</ul>', re.S)
 CALE_SIGURA = re.compile(r"[\x21\x23-\x7e]+")
 
 # Fara descarcari ascunse: o imagine ceruta din greseala trebuie sa dea eroare, nu 3 GB de trafic.
@@ -75,6 +78,25 @@ def rescrie_pagina(html: str) -> str:
 
     html = CARD.sub(fara_imagine, FIGURA.sub(fara_imagine, html))
     return COPERTA.sub(lambda m: f"https://izz.ro/og/{m.group(1)}.jpg", html)
+
+
+def citeste_lista(cale: str) -> set[str]:
+    """`categorie/slug` pentru fiecare rand; accepta si adrese intregi. Lipsa fisierului = gol."""
+    if not os.path.exists(cale):
+        return set()
+    with open(cale, encoding="utf-8-sig") as f:
+        randuri = (r.strip() for r in f)
+        cai = (re.sub(r"^https?://[^/]+|[?#].*$", "", r).removesuffix("index.html")
+               for r in randuri if r and not r.startswith("#"))
+        return {c.strip("/") for c in cai}
+
+
+def e_pastrata(cale: str, continut: bytes, lista: set[str]) -> bool:
+    """Pagina din lista sau sinteza cu cel putin doua surse: ramane in arhiva."""
+    if cale.removesuffix("/index.html") in lista:
+        return True
+    surse = SURSE.search(continut)
+    return bool(surse) and surse.group(1).count(b"<li") >= 2
 
 
 def data_pagina(continut: bytes) -> str | None:
@@ -241,9 +263,10 @@ def taie_la_plafon(sursa: str, aplica: bool, marimi: dict[str, int], azi: date,
         articole = {c: s for c, s in listeaza(depozit, parinte).items() if ARTICOL.fullmatch(c)}
         aduce(depozit, sorted(set(articole.values())))
         pagini = []
+        lista = citeste_lista(LISTA_PASTRATE)
         for cale, continut in citeste(depozit, articole):
             data = data_pagina(continut)
-            if data:
+            if data and not e_pastrata(cale, continut, lista):
                 pagini.append((data, cale, marimi.get(cale, len(continut))))
         alese, eliberat = alege_de_taiat(pagini, de_eliberat, azi)
         directoare = [cale.rsplit("/", 1)[0] for cale in alese]

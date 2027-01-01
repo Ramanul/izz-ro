@@ -20,7 +20,7 @@ def test_pagina_din_lista_e_pastrata():
 
 def test_lista_accepta_adrese_si_cai(tmp_path):
     f = tmp_path / "pastrate.txt"
-    f.write_text("# comentariu\nhttps://izz.ro/local/a/\n/sport/b\n\n", encoding="utf-8")
+    f.write_text("# comentariu\nhttps://izz.ro/local/a/?utm_source=x#y\n/sport/b/index.html\n\n", encoding="utf-8")
     assert co.citeste_lista(str(f)) == {"local/a", "sport/b"}
     assert co.citeste_lista(str(tmp_path / "lipsa.txt")) == set()
 
