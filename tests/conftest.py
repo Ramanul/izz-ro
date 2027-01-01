@@ -37,7 +37,7 @@ os.environ.setdefault("IZZ_FETCH_DEEP", "0")
 
 # Numerele de ajutor expira la `valabilitate_zile` dupa `verificat_la`: pe site e voit, in
 # teste ar fi oprit publicarea in iunie 2027 fara nicio schimbare de cod. In teste sunt mereu
-# proaspat verificate; prospetimea datelor reale o urmareste verifica-ajutor.yml.
+# proaspat verificate; vechimea datelor reale o avertizeaza verifica-ajutor.yml inainte de expirare.
 @pytest.fixture(autouse=True)
 def _ajutor_proaspat(monkeypatch):
     from generator import ajutor
