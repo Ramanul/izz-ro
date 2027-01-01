@@ -22,7 +22,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from slugify import slugify
 
 from . import (ajutor, anonimizare, config, covers, dossiers, editorial, fetch_deep, geo, guard,
-               htmlart, intrebari, memorie, pagefind_index, publication, source_publishers, ton)
+               htmlart, intrebari, memorie, pagefind_index, publication, redirectari, source_publishers, ton)
 from .select import (_dedup, _dedup_sources, _diversify, _entity_index,
                      _pick_hero, _quality_gate, anunt_oficial_fara_corp, dupa_acoperire, filtru_cautare_rapida,
                      publicitar_la_sursa, titlu_afisare, editorial_selection_comparison)
@@ -1298,7 +1298,8 @@ def _write_static_arhiva() -> None:
 
 def build(articles: list, mod: dict | None = None) -> None:
     env = _env()
-    articles = _dedup(articles)
+    ascunse: list = []
+    articles = _dedup(articles, ascunse)
     before = len(articles)
     articles = [a for a in articles if _quality_gate(a)]
     skipped = before - len(articles)
@@ -1886,6 +1887,9 @@ def build(articles: list, mod: dict | None = None) -> None:
            env.get_template("offline.html").render(**_base_ctx("/offline/")))
     _render_azi(env, by_date)
     _render_sub_prag(env)
+    # Adresele publicate ramase fara articol: dupa pagini, ca sa nu calce peste niciuna.
+    plan = redirectari.planifica(by_date, [(a, k) for a, k in ascunse if _quality_gate(a)])
+    logging.info("redirectari: %d pagini de mutare", redirectari.scrie(OUT_DIR, plan))
     _write_sitemap(by_date)
     _write_robots()
     _write_llms()

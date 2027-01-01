@@ -14,7 +14,7 @@ try:
 except ImportError:
     pass
 
-from . import fetch, state, cluster, moderation, config, guard, eventdata
+from . import fetch, state, cluster, moderation, config, guard, eventdata, redirectari
 from . import dialectic, diacritice, jurnal_triage, memorie, publication, raport_copiere, fetch_deep
 from .providers import gemini as gemini_prov
 from .process import (get_provider, process_single, process_clusters_batch, process_batch,
@@ -254,6 +254,8 @@ def process_new(new_items: list, provider, budget: int, existing: list | None = 
         processed.append(rep)
         surse_brute[rep.get("url") or ""] = diacritice.text_grup(g)
         if not rep.get("skip"):
+            # adresele celor absorbiti raman pe reprezentant; randarea le redirecteaza
+            rep["redirect_de_la"] = redirectari.cai_absorbite(g)
             folded.update(a["url"] for a in g if a["url"] != rep["url"])
 
     de_reluat: list = []                       # (grup, motiv, titlu respins) — vezi mai jos

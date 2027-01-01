@@ -1,0 +1,34 @@
+"""O adresa deja publicata nu devine 404 cand articolul e ascuns ca dublura sau absorbit."""
+from generator import redirectari, select
+
+
+def _a(slug, url, **kw):
+    d = {"slug": slug, "url": url, "category": "local", "model": "B",
+         "published": "2026-12-30T10:00:00+00:00", "title": "Accident grav pe drumul national din Botosani azi"}
+    d.update(kw)
+    return d
+
+
+def test_dublura_ascunsa_trimite_la_articolul_pastrat(tmp_path):
+    ascunse: list = []
+    pastrate = select._dedup([_a("nou", "/n", published="2026-12-31T10:00:00+00:00"), _a("vechi", "/v")], ascunse)
+    plan = redirectari.planifica(pastrate, ascunse)
+    assert list(plan) == ["local/vechi"]
+    assert redirectari.scrie(str(tmp_path), plan) == 1
+    text = (tmp_path / "local" / "vechi" / "index.html").read_text(encoding="utf-8")
+    assert 'content="0; url=https://izz.ro/local/nou/"' in text
+    assert 'rel="canonical" href="https://izz.ro/local/nou/"' in text
+
+
+def test_absorbitul_pastreaza_adresa_si_lantul():
+    grup = [_a("sinteza", "/s", redirect_de_la=["local/mai-vechi"]), _a("stire", "/b"), _a(None, "/nepublicat")]
+    assert redirectari.cai_absorbite(grup) == ["local/mai-vechi", "local/sinteza", "local/stire"]
+    rep = _a("sinteza", "/s", redirect_de_la=redirectari.cai_absorbite(grup))
+    plan = redirectari.planifica([rep], [])
+    assert sorted(plan) == ["local/mai-vechi", "local/stire"]
+
+
+def test_nu_suprascrie_o_pagina_publicata_si_nu_trimite_in_gol():
+    rep = _a("a", "/a", redirect_de_la=["local/b"])
+    alt = _a("b", "/b")
+    assert redirectari.planifica([rep, alt], [(_a("c", "/c"), {"url": "/disparut"})]) == {}
