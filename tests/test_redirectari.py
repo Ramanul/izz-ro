@@ -40,3 +40,9 @@ def test_scrie_nu_calca_peste_un_fisier_si_ignora_caile_straine(tmp_path):
     plan = {"local/a": ("https://izz.ro/local/b/", ""), "../afara": ("https://izz.ro/local/b/", "")}
     assert redirectari.scrie(str(tmp_path), plan) == 0
     assert (tmp_path / "local" / "a" / "index.html").read_text(encoding="utf-8") == "pagina buna"
+
+
+def test_pagina_de_mutare_are_imagine_sociala():
+    """Garda `og_image_audit` trece prin toate paginile randate, si prin cele de mutare."""
+    text = redirectari.pagina("https://izz.ro/local/a/", "2026-12-30")
+    assert 'property="og:image" content="https://izz.ro/static/og-image.png"' in text

@@ -35,10 +35,13 @@ def cai_absorbite(grup: list) -> list:
 def pagina(destinatie: str, publicat: str) -> str:
     """`publicat` ramane in pagina ca oglinda sa o poata imbatrani ca pe orice articol."""
     url = html.escape(destinatie, quote=True)
+    imagine = html.escape(f"{config.SITE['url']}/static/og-image.png", quote=True)
     return (
         '<!doctype html><html lang="ro"><head><meta charset="utf-8">'
         f'<meta http-equiv="refresh" content="0; url={url}">'
         f'<link rel="canonical" href="{url}">'
+        f'<meta property="og:image" content="{imagine}">'
+        '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
         f'<meta property="article:published_time" content="{html.escape(publicat, quote=True)}">'
         "<title>Articol mutat</title></head>"
         f'<body data-pagefind-ignore><a href="{url}">Articolul s-a mutat aici.</a></body></html>\n'
