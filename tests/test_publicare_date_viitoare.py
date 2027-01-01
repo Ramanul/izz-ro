@@ -12,10 +12,13 @@ from datetime import datetime, timedelta, timezone
 from generator.render import _fara_date_viitoare
 
 ACUM = datetime.now(timezone.utc)
+# Relativ la ceas, niciodata o data fixa: "2027-01-01" scris de mana a intrat in marja de
+# 48 h pe 2026-12-30, testul a picat si publicarea s-a oprit (suita e blocanta, IZZ-0415).
+DEPARTE = ACUM + timedelta(days=90)
 
 
 def test_articolul_din_viitor_nu_se_publica():
-    rau = {"url": "https://ex.ro/a", "published": "2027-01-01T00:00:00+00:00"}
+    rau = {"url": "https://ex.ro/a", "published": DEPARTE.isoformat()}
     ok = {"url": "https://ex.ro/b",
           "published": (ACUM - timedelta(days=1)).isoformat()}
     out = _fara_date_viitoare([ok, rau])
@@ -39,7 +42,8 @@ def test_fara_published_ramane_in_lista():
 
 
 def test_data_naiva_se_trateaza_ca_utc():
-    rau = {"url": "https://ex.ro/n", "published": "2027-01-01T00:00:00"}  # fara offset
+    rau = {"url": "https://ex.ro/n",
+           "published": DEPARTE.replace(tzinfo=None).isoformat()}  # fara offset
     out = _fara_date_viitoare([rau])
     assert out == []
 
