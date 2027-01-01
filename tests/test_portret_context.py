@@ -150,3 +150,13 @@ def test_incadrarea_comisa_acopera_portretele_de_pe_disc():
         pytest.skip("data/portrete_incadrare.json lipseste")
     lipsa = t.de_incadrat()
     assert len(lipsa) <= 25, f"{len(lipsa)} portrete fara incadrare: pasul din build.yml nu ruleaza"
+
+
+def test_fiecare_medalion_cu_decupaj_are_regula_css():
+    """`--pw/--px/--py` fara regula CSS se ignora tacut: cardul taia capul oamenilor."""
+    css = open(os.path.join(ROOT, "static", "styles.css"), encoding="utf-8").read()
+    for tpl, cutie in (("_art.html", "art-portret-wrap"), ("_card.html", "card-face")):
+        sursa = open(os.path.join(ROOT, "templates", tpl), encoding="utf-8").read()
+        assert "art-portret--fata" in sursa and cutie in sursa
+        assert f".{cutie} .art-portret--fata" in css, f"{tpl}: decupajul pe fata e ignorat"
+    assert "position: relative" in css.split("\n.card-face {", 1)[1].split("}", 1)[0]
