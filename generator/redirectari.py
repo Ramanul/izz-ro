@@ -44,7 +44,7 @@ def pagina(destinatie: str, publicat: str) -> str:
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
         f'<meta property="article:published_time" content="{html.escape(publicat, quote=True)}">'
         "<title>Articol mutat</title></head>"
-        f'<body data-pagefind-ignore><a href="{url}">Articolul s-a mutat aici.</a></body></html>\n'
+        f'<body data-pagefind-ignore><main><h1>Articol mutat</h1><p><a href="{url}">Articolul s-a mutat aici.</a></p></main></body></html>\n'
     )
 
 

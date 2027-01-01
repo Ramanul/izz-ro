@@ -1,5 +1,6 @@
 """O adresa deja publicata nu devine 404 cand articolul e ascuns ca dublura sau absorbit."""
 from generator import redirectari, select
+from tools import a11y_static
 
 
 def _a(slug, url, **kw):
@@ -46,3 +47,11 @@ def test_pagina_de_mutare_are_imagine_sociala():
     """Garda `og_image_audit` trece prin toate paginile randate, si prin cele de mutare."""
     text = redirectari.pagina("https://izz.ro/local/a/", "2026-12-30")
     assert 'property="og:image" content="https://izz.ro/static/og-image.png"' in text
+
+
+def test_pagina_de_mutare_trece_poarta_de_accesibilitate(tmp_path):
+    """`tools/a11y_static.py` cade pe orice pagina fara un singur h1 si lang=ro."""
+    p = tmp_path / "index.html"
+    p.write_text(redirectari.pagina("https://izz.ro/local/a/", "2026-12-30"), encoding="utf-8")
+    r = a11y_static.verifica(str(p))
+    assert r["tari"] == [] and r["slabe"] == []
