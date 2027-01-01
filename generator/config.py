@@ -391,6 +391,9 @@ CLUSTER_BATCH_SIZE = 3
                                # articole/rulare. Cere maxOutputTokens marit (gemini.py, 4096) ca
                                # lotul JSON sa nu se trunchieze -> altfel pierdere tacuta de lot.
 TITLE_MAX_WORDS = 22           # titlu: soft-cap care transmite faptul complet (nu mai taie la 12)
+# Cate anunturi oficiale fara continut se completeaza din pagina institutiei la o rulare.
+# La ~12 rulari pe zi, cele ~4.100 ramase se inchid in aproximativ o saptamana.
+ANUNT_EXTRAS_PE_RULARE = int(os.getenv("ANUNT_EXTRAS_PE_RULARE", "60"))
 TEASER_MAX_WORDS = 40          # B: teaser scurt ("extras foarte scurt")
 SYNTHESIS_MAX_WORDS = 90       # C: sinteză multi-sursă (doar pentru clustere importante)
 CLUSTER_MIN_SOURCES = 2        # >=2 surse pe același eveniment -> candidat pentru C

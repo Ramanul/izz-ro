@@ -15,6 +15,7 @@ except ImportError:
     pass
 
 from . import fetch, state, cluster, moderation, config, guard, eventdata
+from . import anunt_extras
 from . import dialectic, diacritice, jurnal_triage, memorie, publication, raport_copiere, fetch_deep
 from .providers import gemini as gemini_prov
 from .process import (get_provider, process_single, process_clusters_batch, process_batch,
@@ -732,6 +733,8 @@ def run(dry_run: bool = False) -> dict:
             # Pe tot corpusul salvat, nu doar pe vizibile: un articol tinut de moderare
             # isi pastreaza slugul cand revine, si nu il recalculeaza din titlu.
             render.assign_slugs(combined)
+            completate = anunt_extras.completeaza(combined, config.ANUNT_EXTRAS_PE_RULARE)
+            print(f"Anunturi oficiale completate din pagina sursa: {completate}")
         state.save(combined)
         # E4: deciziile încheiate, confirmate de ≥2 origini, intră în memoria subiectelor
         # (12 luni, separată de fereastra TTL); corecțiile și retragerile o curăță.
