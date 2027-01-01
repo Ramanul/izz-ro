@@ -218,9 +218,10 @@ def process_new(new_items: list, provider, budget: int, existing: list | None = 
     # pastreze prioritatea la buget, si plafonate.
     regrupate = cluster.regrupeaza_publicate([a for a in recent_publicate if a["url"] not in clustered])
     regrupate.sort(key=_cluster_rank, reverse=True)
+    gasite = len(regrupate)
     regrupate = regrupate[:cluster.REGRUPARE_MAX_PE_RULARE]
     if regrupate:
-        print(f">> Regrupare post-AI: {len(regrupate)} grupuri din articole deja publicate "
+        print(f">> Regrupare post-AI: {len(regrupate)} din {gasite} grupuri din articole deja publicate "
               f"({sum(len(g) for g in regrupate)} articole)")
     syn += regrupate
     singles.sort(key=lambda a: (a.get("published") or "", _tie(a.get("url", ""))), reverse=True)
@@ -257,6 +258,7 @@ def process_new(new_items: list, provider, budget: int, existing: list | None = 
 
     de_reluat: list = []                       # (grup, motiv, titlu respins) — vezi mai jos
     incercate: set = set()                     # id(grup) pentru care s-a facut efectiv un apel
+    apel_cazut: set = set()                    # id(grup) al carui apel a picat tehnic (429, timeout)
     for chunk in dialectic.loturi(syn, cbs):
         if used >= budget:
             break  # restul clusterelor -> reluate la rularea urmatoare
@@ -266,6 +268,8 @@ def process_new(new_items: list, provider, budget: int, existing: list | None = 
         incercate.update(id(g) for g in chunk)
         for g, rep, motiv in zip(chunk, reps, motive or [None] * len(chunk)):
             if rep is None:
+                if motiv and motiv[0] == "apel_esuat":
+                    apel_cazut.add(id(g))
                 # esec/nemapat -> cluster amanat; membrii raman nefolded si se reiau data viitoare
                 if provider is not None and motiv and motiv[0] in MOTIVE_REINCERCABILE:
                     de_reluat.append((g, motiv[0], motiv[1]))
@@ -319,7 +323,8 @@ def process_new(new_items: list, provider, budget: int, existing: list | None = 
     # Un grup regrupat care a primit apel si n-a devenit sinteza nu se reia la nesfarsit: membrii
     # (articole deja in stare) poarta semnatura esecului pana cand grupul se schimba (Argon).
     for g in regrupate:
-        if provider is not None and id(g) in incercate and not any(a["url"] in folded for a in g):
+        if (provider is not None and id(g) in incercate and id(g) not in apel_cazut
+                and not any(a["url"] in folded for a in g)):
             cluster.marcheaza_esec_regrupare(g)
             dialectic.numara("regrupare_esuata")
 

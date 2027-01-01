@@ -4,7 +4,7 @@ Cazurile vin din proba pe 3 zile de stare reala: ce trebuia sa se lipeasca (BCE 
 s-a lipit gresit la prima versiune (Tezaur/FIDELIS, Reghecampf/Becali)."""
 from datetime import datetime, timedelta, timezone
 
-from generator import cluster
+from generator import cluster, main
 
 
 def _a(url, title, ents, dom, model="B", ore=1, **kw):
@@ -103,3 +103,18 @@ def test_articol_din_doua_grupuri_esuate_iese_din_regrupare():
         cluster.marcheaza_esec_regrupare(arts)
     arts.append(_a("/5", "Spania și Olanda candidează pentru șefia Băncii Centrale Europene", BCE, "digi24.ro"))
     assert cluster.regrupeaza_publicate(arts) == []
+
+
+class _ProviderCazut:
+    """Orice apel pica, ca la 429/timeout pe toate cheile."""
+
+    def complete(self, *args, **kwargs):
+        raise RuntimeError("429")
+
+
+def test_apelul_picat_tehnic_nu_arde_grupul():
+    """O eroare de retea nu spune nimic despre grup: la rularea urmatoare se reia."""
+    arts = _bce()[:2]
+    main.process_new([], _ProviderCazut(), 40, existing=arts)
+    assert not any(a.get("regrupare_esuata") for a in arts)
+    assert len(cluster.regrupeaza_publicate(arts)) == 1
