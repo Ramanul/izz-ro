@@ -1,5 +1,5 @@
 """Felia 3 (D3 Fable): schemă, activare doar pe verificare oficială, potrivire."""
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
