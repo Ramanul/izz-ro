@@ -99,7 +99,7 @@ def _centru_y(y: float, fh: float, s: float) -> float:
 
     Cand capul abia incape, se centreaza capul intreg: crestetul nu se castiga pe seama barbiei.
     """
-    sus, jos = max(y - CRESTET * fh, 0.0), y + fh
+    sus, jos = y - CRESTET * fh, y + fh   # `sus` poate fi < 0: cap taiat deja in poza
     return min(y + fh / 2 + COBORARE * fh, max(sus - AER * s + s / 2, (sus + jos) / 2))
 
 
