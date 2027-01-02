@@ -42,7 +42,13 @@ MODEL = os.path.join(ROOT, "tools", "modele", "face_detection_yunet_2023mar.onnx
 FATA_MIN_PX = 48          # latimea minima a fetei, in pixeli din fisierul sursa
 GRUP_RAPORT = 0.6         # a doua fata >= 60% din prima -> poza de grup, nu portret
 LATURA_PE_FATA = 2.6      # medalionul cuprinde ~2.6 latimi de fata: cap + umeri
+LATURA_PE_INALTIME = 2.15 # la profil cutia fetei e ingusta: atunci conteaza inaltimea ei
 COBORARE = 0.10           # centrul decupajului coboara 10% din inaltimea fetei (barbie, guler)
+# YuNet da FATA (frunte-barbie), nu CAPUL. Centrat doar pe ea, medalionul taia crestetul:
+# Paolo Di Canio si Irina Begu pe /sport/, 2027-01-02. Calibrat pe cele 2.222 de portrete.
+CRESTET = 0.36            # crestetul si parul urca 36% din inaltimea fetei peste cutia ei
+AER = 0.06                # spatiu liber peste crestet, din latura decupajului
+CEAFA = 0.8               # la profil, centrul se muta spre ceafa cu 0.8 din abaterea nasului
 SCOR_MIN = 0.6
 
 
@@ -88,12 +94,25 @@ def de_incadrat(tot: bool = False) -> dict[str, str]:
             if (gata.get(rel) or {}).get("sha256") != _sha(p)}
 
 
-def decide(W: int, H: int, fete: list[tuple[float, float, float, float]]) -> dict:
-    """Regula pura (testabila fara OpenCV): fete = [(x, y, w, h)] in pixeli sursa."""
+def _centru_y(y: float, fh: float, s: float) -> float:
+    """Centrul vertical al unui decupaj de latura `s` care nu taie crestetul.
+
+    Cand capul abia incape, se centreaza capul intreg: crestetul nu se castiga pe seama barbiei.
+    """
+    sus, jos = max(y - CRESTET * fh, 0.0), y + fh
+    return min(y + fh / 2 + COBORARE * fh, max(sus - AER * s + s / 2, (sus + jos) / 2))
+
+
+def decide(W: int, H: int, fete: list[tuple[float, ...]]) -> dict:
+    """Regula pura (testabila fara OpenCV): fete = [(x, y, w, h[, abatere])] in pixeli sursa.
+
+    `abatere` = cat iese nasul fata de mijlocul ochilor (semn: incotro priveste omul).
+    """
     if not fete:
         return {"fete": 0}
     fete = sorted(fete, key=lambda f: -f[2] * f[3])
-    x, y, fw, fh = fete[0]
+    x, y, fw, fh = fete[0][:4]
+    abatere = fete[0][4] if len(fete[0]) > 4 else 0.0
     rez = {"fete": len(fete)}
     if len(fete) >= 2 and fete[1][2] >= GRUP_RAPORT * fw:
         rez["respins"] = "grup"
@@ -101,16 +120,17 @@ def decide(W: int, H: int, fete: list[tuple[float, float, float, float]]) -> dic
     if fw < FATA_MIN_PX:
         rez["respins"] = "fata-mica"
         return rez
-    cx, cy = x + fw / 2, y + fh / 2 + COBORARE * fh
-    s = min(max(LATURA_PE_FATA * fw, 1.0), W, H)
+    s = min(max(LATURA_PE_FATA * fw, LATURA_PE_INALTIME * fh, 1.0), W, H)
+    cx, cy = x + fw / 2 - CEAFA * abatere, _centru_y(y, fh, s)
     X = min(max(cx - s / 2, 0.0), W - s)
     Y = min(max(cy - s / 2, 0.0), H - s)
     # Decupaj exact pentru medalion: imaginea are latimea W/s din cutie si e mutata cu X/s, Y/s.
     rez["taiere"] = {"pw": round(float(W / s * 100), 2), "px": round(float(-X / s * 100), 2),
                      "py": round(float(-Y / s * 100), 2)}
-    # Pentru `object-fit: cover` intr-un patrat (fara zoom): fata cat mai aproape de centru.
+    # Pentru `object-fit: cover` intr-un patrat (fara zoom): acelasi cap intreg.
     W, H = int(W), int(H)
     m = min(W, H)
+    cy = _centru_y(y, fh, m)
     px = 50.0 if W == m else min(max((cx - m / 2) / (W - m), 0.0), 1.0) * 100
     py = 50.0 if H == m else min(max((cy - m / 2) / (H - m), 0.0), 1.0) * 100
     rez["poz"] = f"{px:.0f}% {py:.0f}%"
@@ -127,7 +147,9 @@ def _detecteaza(path: str):
     mare = cv2.resize(im, (W * k, H * k), interpolation=cv2.INTER_CUBIC) if k > 1 else im
     det = cv2.FaceDetectorYN.create(MODEL, "", (W * k, H * k), SCOR_MIN, 0.3, 50)
     _, f = det.detect(mare)
-    fete = [] if f is None else [tuple(float(v) / k for v in r[:4]) for r in f]
+    # r = x, y, w, h, ochi drept (x, y), ochi stang (x, y), nas (x, y), ...
+    fete = [] if f is None else [
+        tuple(float(v) / k for v in (*r[:4], r[8] - (r[4] + r[6]) / 2)) for r in f]
     return W, H, fete
 
 

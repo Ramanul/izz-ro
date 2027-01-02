@@ -126,6 +126,29 @@ def test_decupajul_nu_iese_din_imagine():
     assert tai["px"] >= -(tai["pw"] - 100) - 0.01, "imaginea ar lasa gol in dreapta medalionului"
 
 
+@pytest.mark.parametrize("nume, W, H, fata", [
+    ("paolo-di-canio", 330, 505, (92, 93, 148, 226, 12.5)),   # crestetul era sub marginea de sus
+    ("irina-begu", 330, 440, (89, 41, 53, 89, -13)),          # profil: crestet si ceafa taiate
+    ("dorin-goian", 330, 444, (111, 87, 137, 190, 22.5)),
+    ("thierry-breton", 330, 440, (80, 100, 170, 225, 0)),     # cap cat cadrul: nici barbia nu se taie
+])
+def test_decupajul_cuprinde_capul_nu_doar_fata(nume, W, H, fata):
+    """Detectorul da fruntea-barbia; medalionul trebuie sa arate si crestetul."""
+    t = _tool()
+    tai = t.decide(W, H, [fata])["taiere"]
+    s = W / tai["pw"] * 100
+    sus, jos = -tai["py"] * s / 100, -tai["py"] * s / 100 + s
+    _, y, _, fh, _ = fata
+    assert sus <= max(y - 0.3 * fh, 0), f"{nume}: crestetul e taiat"
+    assert jos >= y + fh, f"{nume}: barbia e taiata"
+
+
+def test_profilul_lasa_loc_cefei():
+    t = _tool()
+    stanga, drept = (t.decide(330, 440, [(139, 100, 53, 89, a)])["taiere"] for a in (-13, 0))
+    assert stanga["px"] < drept["px"], "priveste spre stanga: decupajul se muta spre dreapta"
+
+
 def test_medalionul_foloseste_decupajul(monkeypatch):
     s = {"tpl": "arc", "pal": 0, "eticheta": "Externe", "sub": "", "treapta": 0, "data": None,
          "portret": {"img": "portraits/x.jpg", "name": "X",
