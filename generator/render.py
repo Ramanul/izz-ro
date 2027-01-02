@@ -1298,13 +1298,14 @@ def _write_static_arhiva() -> None:
 
 def build(articles: list, mod: dict | None = None) -> None:
     env = _env()
-    ascunse: list = []
-    articles = _dedup(articles, ascunse)
     before = len(articles)
+    # Filtrul inaintea dedup-ului: un articol nepublicabil nu are voie sa ascunda unul bun.
     articles = [a for a in articles if _quality_gate(a)]
     skipped = before - len(articles)
     if skipped:
         logging.info("quality_gate: excluded %d/%d articles (no usable body or missing source)", skipped, before)
+    ascunse: list = []
+    articles = _dedup(articles, ascunse)
     for a in articles:
         _dedup_sources(a)
         # Anunt oficial fara corp -> forma „titlu + link". Teaserul se goleste AICI, o data,
@@ -1888,7 +1889,7 @@ def build(articles: list, mod: dict | None = None) -> None:
     _render_azi(env, by_date)
     _render_sub_prag(env)
     # Adresele publicate ramase fara articol: dupa pagini, ca sa nu calce peste niciuna.
-    plan = redirectari.planifica(by_date, [(a, k) for a, k in ascunse if _quality_gate(a)])
+    plan = redirectari.planifica(by_date, ascunse)
     logging.info("redirectari: %d pagini de mutare", redirectari.scrie(OUT_DIR, plan))
     _write_sitemap(by_date)
     _write_robots()

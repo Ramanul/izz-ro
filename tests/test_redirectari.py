@@ -1,5 +1,7 @@
 """O adresa deja publicata nu devine 404 cand articolul e ascuns ca dublura sau absorbit."""
-from generator import redirectari, select
+import pytest
+
+from generator import redirectari, render, select
 from tools import a11y_static
 
 
@@ -55,3 +57,19 @@ def test_pagina_de_mutare_trece_poarta_de_accesibilitate(tmp_path):
     p.write_text(redirectari.pagina("https://izz.ro/local/a/", "2026-12-30"), encoding="utf-8")
     r = a11y_static.verifica(str(p))
     assert r["tari"] == [] and r["slabe"] == []
+
+
+def test_un_articol_nepublicabil_nu_ascunde_unul_bun(monkeypatch):
+    """Altfel cel bun dispare si nici pagina de mutare nu apare: tinta nu se publica."""
+    slab = _a("slab", "/s", published="2026-12-31T10:00:00+00:00", teaser="", original_link="https://e.ro/s")
+    bun = _a("bun", "/b", teaser="Doua masini s-au ciocnit.", original_link="https://e.ro/b")
+    vazute: list = []
+
+    def opreste(articles, ascunse=None):
+        vazute.extend(a["url"] for a in articles)
+        raise StopIteration
+
+    monkeypatch.setattr(render, "_dedup", opreste)
+    with pytest.raises(StopIteration):
+        render.build([slab, bun])
+    assert vazute == ["/b"]
